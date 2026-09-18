@@ -29,14 +29,24 @@
             --gradient-bg: linear-gradient(160deg, #0e0c0a 0%, #1f1a14 100%);
             --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
             --box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08), 0 6px 12px rgba(0, 0, 0, 0.04);
+
+            /* Vidrios de la Nave */
+            --ruby: #8a2f3f;
+            --ruby-light: #b8455a;
+            --emerald: #2f6d55;
+            --emerald-light: #458a70;
+            --sapphire: #2c5f8a;
+            --sapphire-light: #4380ac;
+            --amber: #c9822a;
+            --amber-light: #e0a24c;
         }
-        
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        
+
         body {
             font-family: 'Lato', sans-serif;
             font-weight: 300;
@@ -73,6 +83,54 @@
             z-index: 0;
         }
 
+        /* Resplandor cálido de vela detrás de la tarjeta, para que el fondo no se sienta negro */
+        .ambient-glow {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background:
+                radial-gradient(620px circle at 50% 38%, rgba(201, 130, 42, 0.18), transparent 70%),
+                radial-gradient(420px circle at 18% 82%, rgba(184, 154, 95, 0.10), transparent 70%),
+                radial-gradient(420px circle at 86% 14%, rgba(184, 154, 95, 0.08), transparent 70%);
+            animation: glowPulse 9s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { opacity: 0.75; }
+            50%      { opacity: 1; }
+        }
+
+        /* Motas de luz cálida que suben lentamente, como una vela */
+        .ember {
+            position: fixed;
+            bottom: -4%;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 214, 140, 0.9), transparent 70%);
+            filter: blur(0.5px);
+            pointer-events: none;
+            z-index: 1;
+            animation: drift 11s ease-in infinite;
+        }
+
+        .ember-1 { left: 16%; animation-delay: 0s; }
+        .ember-2 { left: 84%; animation-delay: 3.6s; }
+        .ember-3 { left: 50%; animation-delay: 7.2s; }
+
+        @keyframes drift {
+            0%   { transform: translateY(0) scale(0.8); opacity: 0; }
+            12%  { opacity: 0.8; }
+            85%  { opacity: 0.3; }
+            100% { transform: translateY(-92vh) scale(1.15); opacity: 0; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ambient-glow { animation: none; }
+            .ember { animation: none; opacity: 0; }
+        }
+
         @keyframes fadeUp {
             from { opacity: 0; transform: translateY(24px); }
             to   { opacity: 1; transform: translateY(0); }
@@ -87,8 +145,8 @@
             width: 100%;
             text-align: center;
             position: relative;
-            animation: fadeUp 0.8s cubic-bezier(0.25, 0.8, 0.25, 1) 0.1s both;
             z-index: 10;
+            animation: fadeUp 0.8s cubic-bezier(0.25, 0.8, 0.25, 1) 0.1s both;
         }
 
         /* Línea dorada superior */
@@ -194,7 +252,7 @@
         .benefit-item {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 18px;
             padding: 13px 0;
             border-bottom: 1px solid rgba(184, 154, 95, 0.15);
             transition: var(--transition);
@@ -204,15 +262,29 @@
             border-bottom: none;
         }
 
+        /* Tesela de vidrio en miniatura por beneficio */
         .benefit-icon {
-            width: 36px;
+            width: 30px;
+            height: 30px;
             flex-shrink: 0;
+            transform: rotate(45deg);
+            border-radius: 5px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--secondary-color);
-            font-size: 1rem;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), 0 2px 6px rgba(0, 0, 0, 0.15);
         }
+
+        .benefit-icon i {
+            transform: rotate(-45deg);
+            color: #fff8ec;
+            font-size: 0.85rem;
+        }
+
+        .benefit-item:nth-child(1) .benefit-icon { background: linear-gradient(135deg, var(--ruby), var(--ruby-light)); }
+        .benefit-item:nth-child(2) .benefit-icon { background: linear-gradient(135deg, var(--emerald), var(--emerald-light)); }
+        .benefit-item:nth-child(3) .benefit-icon { background: linear-gradient(135deg, var(--sapphire), var(--sapphire-light)); }
+        .benefit-item:nth-child(4) .benefit-icon { background: linear-gradient(135deg, var(--amber), var(--amber-light)); }
 
         .benefit-text {
             color: var(--text-color);
@@ -234,7 +306,7 @@
             letter-spacing: 0.16em;
             text-transform: uppercase;
             cursor: pointer;
-            transition: var(--transition);
+            transition: var(--transition), box-shadow 0.3s;
             position: relative;
             z-index: 2;
             min-height: 58px;
@@ -250,11 +322,17 @@
             background: transparent;
             color: var(--primary-color);
             border-color: var(--primary-color);
+            box-shadow: 0 0 0 1px rgba(184, 154, 95, 0.4), 0 0 0 5px rgba(184, 154, 95, 0.12);
+        }
+
+        .btn-register:active {
+            transform: scale(0.97);
         }
 
         .btn-register:disabled {
             opacity: 0.5;
             cursor: not-allowed;
+            transform: none;
         }
 
         .auth-divider {
@@ -428,74 +506,79 @@
             }
 
             .benefit-icon {
-                width: 45px;
-                height: 45px;
-                font-size: 1.2rem;
+                width: 34px;
+                height: 34px;
             }
 
             .benefit-text {
                 font-size: 0.95rem;
             }
         }
+
     </style>
 </head>
 <body>
+    <div class="ambient-glow" aria-hidden="true"></div>
+    <span class="ember ember-1" aria-hidden="true"></span>
+    <span class="ember ember-2" aria-hidden="true"></span>
+    <span class="ember ember-3" aria-hidden="true"></span>
+
     <!-- Contenedor principal de acceso -->
-    <div class="access-container">
-        <div class="ministry-logo">
-            <i class="fas fa-bible"></i>
-        </div>
-        
-        <h1>Acceso Exclusivo</h1>
-        <div class="subtitle">Ministerio "La Gloria es del Señor"</div>
-        <p>Para acceder a nuestros estudios bíblicos profundos y contenido exclusivo, necesitas registrarte como miembro de nuestra comunidad de fe.</p>
-        
-        <div class="verse-preview">
-            <div class="verse-text">"Lámpara es a mis pies tu palabra, y lumbrera a mi camino."</div>
-            <div class="verse-ref">Salmos 119:105</div>
-        </div>
-        
-        <div class="access-benefits">
-            <div class="benefit-item">
-                <div class="benefit-icon">
-                    <i class="fas fa-scroll"></i>
-                </div>
-                <div class="benefit-text">Estudios exegéticos profundos de las Escrituras</div>
+        <div class="access-container">
+            <div class="ministry-logo">
+                <i class="fas fa-bible"></i>
             </div>
-            <div class="benefit-item">
-                <div class="benefit-icon">
-                    <i class="fas fa-users"></i>
-                </div>
-                <div class="benefit-text">Comunidad de estudiantes de la Palabra</div>
+
+            <h1>Acceso Exclusivo</h1>
+            <div class="subtitle">Ministerio "La Gloria es del Señor"</div>
+            <p>Para acceder a nuestros estudios bíblicos profundos y contenido exclusivo, necesitas registrarte como miembro de nuestra comunidad de fe.</p>
+
+            <div class="verse-preview">
+                <div class="verse-text">"Lámpara es a mis pies tu palabra, y lumbrera a mi camino."</div>
+                <div class="verse-ref">Salmos 119:105</div>
             </div>
-            <div class="benefit-item">
-                <div class="benefit-icon">
-                    <i class="fas fa-bookmark"></i>
+
+            <div class="access-benefits">
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-scroll"></i>
+                    </div>
+                    <div class="benefit-text">Estudios exegéticos profundos de las Escrituras</div>
                 </div>
-                <div class="benefit-text">Seguimiento personalizado de tu progreso</div>
-            </div>
-            <div class="benefit-item">
-                <div class="benefit-icon">
-                    <i class="fas fa-crown"></i>
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="benefit-text">Comunidad de estudiantes de la Palabra</div>
                 </div>
-                <div class="benefit-text">Contenido exclusivo para miembros</div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-bookmark"></i>
+                    </div>
+                    <div class="benefit-text">Seguimiento personalizado de tu progreso</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="benefit-text">Contenido exclusivo para miembros</div>
+                </div>
             </div>
+
+            <button id="register-btn" class="btn-register">
+                <i class="fab fa-google"></i>
+                <span>Registrarse con Google</span>
+            </button>
+
+            <div class="auth-divider">
+                <span>o</span>
+            </div>
+
+            <button id="admin-access-btn" class="btn-admin-access">
+                <i class="fas fa-shield-alt"></i>
+                <span>Acceso de Administrador</span>
+            </button>
         </div>
-        
-        <button id="register-btn" class="btn-register">
-            <i class="fab fa-google"></i>
-            <span>Registrarse con Google</span>
-        </button>
-        
-        <div class="auth-divider">
-            <span>o</span>
-        </div>
-        
-        <button id="admin-access-btn" class="btn-admin-access">
-            <i class="fas fa-shield-alt"></i>
-            <span>Acceso de Administrador</span>
-        </button>
-    </div>
 
     <!-- Footer simple -->
     <div class="access-footer">
@@ -517,7 +600,7 @@
             // 🚀 INICIALIZAR PÁGINA DE ACCESO
             async init() {
                 console.log('🔐 Inicializando página de acceso exclusivo...');
-                
+
                 // 📊 ANALYTICS - Trackear vista de página
                 try {
                     trackPageView('Access Page');
@@ -525,16 +608,16 @@
                 } catch (error) {
                     console.warn('⚠️ Analytics no disponible:', error);
                 }
-                
+
                 // Verificar si ya está autenticado al cargar
                 this.setupAuthListener();
-                
+
                 // Configurar eventos de botones
                 this.setupButtons();
-                
+
                 // Verificar resultado de redirección
                 await handleRedirectResult();
-                
+
                 console.log('✅ Página de acceso inicializada completamente');
             },
 
@@ -569,18 +652,18 @@
                 if (this.isLoading) return;
 
                 console.log('🔐 Iniciando proceso de registro...');
-                
+
                 try {
                     this.showLoading(true);
-                    
+
                     // Intentar login con Google
                     const user = await loginWithGoogle();
-                    
+
                     if (user) {
                         console.log('✅ Registro exitoso:', user.displayName);
                         // La redirección se maneja automáticamente por el listener
                     }
-                    
+
                 } catch (error) {
                     console.error('❌ Error en registro:', error);
                     this.showError('Error al iniciar sesión. Por favor intenta nuevamente.');
@@ -631,7 +714,7 @@
                     font-family: 'Lato', sans-serif;
                     animation: slideInRight 0.5s ease-out;
                 `;
-                
+
                 notification.innerHTML = `
                     <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
                         <i class="fas fa-exclamation-triangle" style="font-size: 1.2rem;"></i>
@@ -639,22 +722,22 @@
                     </div>
                     <div style="font-size: 0.9rem; opacity: 0.9;">${message}</div>
                 `;
-                
+
                 document.body.appendChild(notification);
-                
+
                 // Auto-remover después de 5 segundos
                 setTimeout(() => {
                     notification.style.animation = 'slideOutRight 0.5s ease-out forwards';
                     setTimeout(() => notification.remove(), 500);
                 }, 5000);
-                
+
                 console.error('🚨 Error:', message);
             },
 
             // 🚀 REDIRIGIR A PÁGINA PRINCIPAL
             redirectToMain() {
                 console.log('🚀 Redirigiendo a página principal...');
-                
+
                 // Mostrar notificación de éxito
                 const successNotification = document.createElement('div');
                 successNotification.style.cssText = `
@@ -672,7 +755,7 @@
                     backdrop-filter: blur(10px);
                     font-family: 'Lato', sans-serif;
                 `;
-                
+
                 successNotification.innerHTML = `
                     <div style="display: flex; align-items: center; gap: 12px;">
                         <i class="fas fa-check-circle" style="font-size: 1.2rem;"></i>
@@ -680,9 +763,9 @@
                     </div>
                     <div style="font-size: 0.9rem; opacity: 0.9; margin-top: 5px;">Redirigiendo al ministerio...</div>
                 `;
-                
+
                 document.body.appendChild(successNotification);
-                
+
                 // Pequeño delay para mejor UX
                 setTimeout(() => {
                     window.location.href = 'index.html';
@@ -698,7 +781,7 @@
 
         // 🌐 FUNCIONES GLOBALES PARA DEBUG
         window.AccessPage = AccessPage;
-        
+
         window.testLogin = () => {
             console.log('🧪 Probando login desde página de acceso...');
             AccessPage.handleRegister();
@@ -722,7 +805,7 @@
                 from { transform: translateX(100%); opacity: 0; }
                 to { transform: translateX(0); opacity: 1; }
             }
-            
+
             @keyframes slideOutRight {
                 from { transform: translateX(0); opacity: 1; }
                 to { transform: translateX(100%); opacity: 0; }
