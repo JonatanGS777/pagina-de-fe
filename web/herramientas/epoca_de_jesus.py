@@ -6,15 +6,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from convertir import SITIO, Pagina, Regla, convertir, por_clase, por_id  # noqa: E402
+from convertir import SITIO, Pagina, Regla, con_clase, convertir, hijo_de, por_clase, por_id  # noqa: E402
 
 CARPETA = "page/Época de Jesús"
-
-
-def con_clase(clases: str, quitar: str, extra: str) -> str:
-    """className fijo (sin `quitar`) más una parte que depende del estado."""
-    base = " ".join(c for c in clases.split() if c != quitar)
-    return f"`{base}${{{extra}}}`"
 
 
 def aparecer(prefijo: str, desplazamiento: int, segundos: float, retraso: str = "0") -> dict:
@@ -44,10 +38,6 @@ def pestanas(nombre_boton: str, clase_boton: str, atributo_boton: str,
             clase=lambda c, i, ctx: con_clase(c, "active", f"{activo(ctx, atributo_panel)} ? ' active' : ''"),
         ),
     ]
-
-
-def hijo_de(clase_padre: str, etiqueta: str):
-    return lambda n: n.etiqueta == etiqueta and n.padre is not None and clase_padre in n.padre.clases()
 
 
 # ── apologia-cristiana: preguntas en acordeón y bloques que aparecen ──

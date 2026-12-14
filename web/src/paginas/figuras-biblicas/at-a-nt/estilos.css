@@ -1,0 +1,370 @@
+/* Estilos de page/Figuras Bíblicas/at-a-nt.html, los mismos de la página vieja. */
+
+        :root {
+            --tinta:        #241c14;
+            --tinta-deep:   #17120c;
+            --pergamino:    #f0e8d8;
+            --pergamino-dk: #e3d8c2;
+            --piedra:       #5d473a;
+            --piedra-lt:    #8a6a52;
+            --piedra-pale:  rgba(93,71,58,0.07);
+            --cielo:        #3a4a5f;
+            --cielo-lt:     #5c7691;
+            --cielo-pale:   rgba(58,74,95,0.07);
+            --confluencia:  #b8934f;
+            --confluencia-lt: #d4b06e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Literata', serif;
+            font-weight: 300;
+            background: var(--pergamino);
+            color: var(--tinta);
+            line-height: 1.75;
+            overflow-x: hidden;
+        }
+
+        .ic { width: 1em; height: 1em; vertical-align: -0.15em; flex-shrink: 0; display: inline-block; }
+
+        /* ── HEADER ── */
+        .site-header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            height: 64px;
+            background: rgba(23,18,12,0.97);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(184,147,79,0.28);
+            padding: 0 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-logo { display: flex; align-items: center; gap: 1rem; text-decoration: none; }
+        .header-logo img { height: 36px; width: auto; opacity: 0.95; }
+
+        .header-logo-text {
+            font-family: 'Cormorant SC', serif;
+            font-weight: 600;
+            font-size: 0.86rem;
+            letter-spacing: 0.03em;
+            color: var(--pergamino);
+            line-height: 1.3;
+        }
+
+        .header-logo-text span { display: block; font-family: 'Literata', serif; font-size: 0.7rem; font-style: italic; font-weight: 400; color: rgba(240,232,216,0.5); }
+
+        .header-badge {
+            display: flex; align-items: center; gap: 0.55rem;
+            font-size: 0.72rem; font-weight: 500; letter-spacing: 0.06em;
+            color: var(--confluencia-lt);
+            border: 1px solid rgba(184,147,79,0.4);
+            padding: 0.4rem 0.9rem;
+        }
+
+        /* ── HERO: dos orillas ── */
+        .page-hero {
+            position: relative;
+            padding: 130px 2.5rem 0;
+            overflow: hidden;
+            background: var(--tinta-deep);
+        }
+
+        .hero-split {
+            position: absolute; inset: 0;
+            background:
+                linear-gradient(90deg, var(--piedra) 0%, var(--piedra) 48%, var(--confluencia) 50%, var(--cielo) 52%, var(--cielo) 100%);
+            opacity: 0.94;
+        }
+
+        .page-hero::after {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(180deg, rgba(23,18,12,0.55) 0%, rgba(23,18,12,0.75) 100%);
+        }
+
+        .hero-inner { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; text-align: center; padding-bottom: 4.5rem; }
+
+        .hero-tag {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            font-size: 0.68rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+            color: var(--confluencia-lt);
+            border: 1px solid rgba(212,176,110,0.4);
+            padding: 0.4rem 1.1rem;
+            margin-bottom: 2.2rem;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant SC', serif;
+            font-weight: 600;
+            font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+            color: var(--pergamino);
+            line-height: 1.15;
+            margin-bottom: 1rem;
+            letter-spacing: 0.01em;
+        }
+
+        .hero-sub {
+            font-family: 'Literata', serif;
+            font-style: italic;
+            font-size: 1.08rem;
+            color: rgba(240,232,216,0.75);
+            max-width: 640px;
+            margin: 0 auto 2.6rem;
+        }
+
+        .river-nav { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+        .river-nav a {
+            display: flex; align-items: center; gap: 0.6rem;
+            font-family: 'Literata', serif;
+            font-size: 0.88rem;
+            font-weight: 500;
+            text-decoration: none;
+            padding: 0.85rem 1.6rem;
+            border: 1px solid;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .river-nav a.orilla-at { color: var(--pergamino); border-color: rgba(240,232,216,0.4); }
+        .river-nav a.orilla-at:hover { background: var(--pergamino); color: var(--piedra); }
+        .river-nav a.orilla-nt { color: var(--pergamino); border-color: rgba(240,232,216,0.4); }
+        .river-nav a.orilla-nt:hover { background: var(--pergamino); color: var(--cielo); }
+
+        /* ── CONTAINER ── */
+        .container { width: 90%; max-width: 1220px; margin: 0 auto; }
+
+        /* ── TESTAMENT SECTION ── */
+        .testament-section { padding: 5.5rem 0 2rem; }
+        .testament-section--at { background: var(--pergamino); }
+        .testament-section--nt { background: var(--pergamino-dk); }
+
+        .testament-head { text-align: center; margin-bottom: 3rem; }
+
+        .testament-eyebrow {
+            display: inline-block;
+            font-size: 0.68rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+            margin-bottom: 0.9rem;
+        }
+        .testament-section--at .testament-eyebrow { color: var(--piedra); }
+        .testament-section--nt .testament-eyebrow { color: var(--cielo); }
+
+        .testament-head h2 {
+            font-family: 'Cormorant SC', serif;
+            font-weight: 600;
+            font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+            margin-bottom: 0.8rem;
+        }
+        .testament-section--at .testament-head h2 { color: var(--piedra); }
+        .testament-section--nt .testament-head h2 { color: var(--cielo); }
+
+        .testament-head p { font-size: 0.96rem; color: #55493e; max-width: 620px; margin: 0 auto; }
+
+        .testament-intro {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.6rem;
+            max-width: 980px;
+            margin: 0 auto 4rem;
+        }
+
+        .intro-card { background: #fff; border: 1px solid var(--pergamino-dk); padding: 1.8rem 2rem; }
+        .testament-section--at .intro-card { border-top: 3px solid var(--piedra); }
+        .testament-section--nt .intro-card { border-top: 3px solid var(--cielo); }
+
+        .intro-card h3 { font-family: 'Cormorant SC', serif; font-weight: 600; font-size: 1rem; margin-bottom: 1rem; }
+        .testament-section--at .intro-card h3 { color: var(--piedra); }
+        .testament-section--nt .intro-card h3 { color: var(--cielo); }
+
+        .intro-card ul { list-style: none; }
+        .intro-card li {
+            font-size: 0.86rem; color: #4a4038; line-height: 1.65;
+            padding: 0.5rem 0 0.5rem 1.1rem;
+            border-bottom: 1px dashed var(--pergamino-dk);
+            position: relative;
+        }
+        .intro-card li:last-child { border-bottom: none; }
+        .intro-card li::before { content: '·'; position: absolute; left: 0; opacity: 0.5; }
+
+        /* ── CATEGORY BLOCKS ── */
+        .category-block { max-width: 1100px; margin: 0 auto 3.4rem; }
+
+        .category-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.4rem; }
+
+        .category-icon {
+            width: 44px; height: 44px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+        .category-icon--at { background: var(--piedra-pale); color: var(--piedra); border: 1px solid rgba(93,71,58,0.2); }
+        .category-icon--nt { background: var(--cielo-pale); color: var(--cielo); border: 1px solid rgba(58,74,95,0.2); }
+
+        .category-title { font-family: 'Cormorant SC', serif; font-weight: 600; font-size: 1.28rem; color: var(--tinta); }
+        .category-sub { font-size: 0.76rem; color: #7a6c5c; margin-top: 0.15rem; }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 1px;
+            background: var(--pergamino-dk);
+        }
+
+        .book-card { background: #fff; padding: 1.3rem 1.4rem; transition: background 0.2s; }
+        .book-card:hover { background: var(--pergamino); }
+        .book-card--at { border-left: 3px solid var(--piedra); }
+        .book-card--nt { border-left: 3px solid var(--cielo); }
+
+        .book-title { font-family: 'Cormorant SC', serif; font-weight: 600; font-size: 1.02rem; color: var(--tinta); margin-bottom: 0.2rem; }
+        .book-subtitle { font-size: 0.72rem; font-style: italic; margin-bottom: 0.6rem; }
+        .book-card--at .book-subtitle { color: var(--piedra); }
+        .book-card--nt .book-subtitle { color: var(--cielo); }
+        .book-desc { font-size: 0.8rem; color: #5a5044; line-height: 1.62; }
+
+        /* ── TYPOLOGY (confluencia) ── */
+        .confluence-section {
+            background: linear-gradient(160deg, var(--tinta-deep) 0%, #221a2e 100%);
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        .confluence-section .testament-eyebrow { color: var(--confluencia-lt); }
+        .confluence-section .testament-head h2 { color: var(--pergamino); }
+        .confluence-section .testament-head p { color: rgba(240,232,216,0.6); }
+
+        .typo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .typo-card {
+            display: block;
+            background: rgba(240,232,216,0.04);
+            border: 1px solid rgba(184,147,79,0.22);
+            padding: 2rem 1.9rem;
+            text-decoration: none;
+            transition: border-color 0.25s, transform 0.25s, background 0.25s;
+        }
+
+        .typo-card:hover { border-color: var(--confluencia); transform: translateY(-3px); background: rgba(240,232,216,0.07); }
+
+        .typo-icon {
+            width: 46px; height: 46px;
+            border: 1px solid rgba(184,147,79,0.35);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--confluencia-lt);
+            font-size: 1.15rem;
+            margin-bottom: 1.3rem;
+        }
+
+        .typo-title { font-family: 'Cormorant SC', serif; font-weight: 600; font-size: 1.14rem; color: var(--pergamino); margin-bottom: 0.6rem; }
+        .typo-desc { font-size: 0.85rem; color: rgba(240,232,216,0.58); line-height: 1.7; margin-bottom: 1.3rem; }
+        .typo-link { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--confluencia-lt); }
+
+        /* ── RIVER TIMELINE ── */
+        .timeline-section { padding: 6rem 0; background: var(--pergamino); }
+
+        .river-line {
+            position: relative;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .river-line::before {
+            content: '';
+            position: absolute;
+            left: 50%; top: 0; bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--piedra) 0%, var(--confluencia) 50%, var(--cielo) 100%);
+            transform: translateX(-50%);
+        }
+
+        .river-item { position: relative; width: 50%; padding: 0 3rem 2.6rem; }
+        .river-item--at { left: 0; text-align: right; }
+        .river-item--nt { left: 50%; text-align: left; }
+
+        .river-node {
+            position: absolute; top: 0.3rem;
+            width: 12px; height: 12px; border-radius: 50%;
+            background: var(--confluencia);
+            border: 2px solid var(--pergamino);
+        }
+        .river-item--at .river-node { right: -6px; }
+        .river-item--nt .river-node { left: -6px; }
+
+        .river-date { display: block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; margin-bottom: 0.4rem; }
+        .river-item--at .river-date { color: var(--piedra); }
+        .river-item--nt .river-date { color: var(--cielo); }
+
+        .river-title { font-family: 'Cormorant SC', serif; font-weight: 600; font-size: 1.1rem; color: var(--tinta); margin-bottom: 0.5rem; }
+        .river-desc { font-size: 0.84rem; color: #55493e; line-height: 1.68; }
+
+        /* ── FOOTER ── */
+        .site-footer { background: var(--tinta-deep); border-top: 1px solid rgba(184,147,79,0.18); padding: 3.5rem 2.5rem 2rem; }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2.5rem;
+            max-width: 1220px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .footer-col h4 { font-family: 'Cormorant SC', serif; font-weight: 600; font-size: 0.92rem; color: var(--confluencia-lt); margin-bottom: 1.1rem; }
+        .footer-col p { font-size: 0.84rem; color: rgba(240,232,216,0.6); line-height: 1.7; }
+
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 0.65rem; }
+        .footer-links a {
+            display: flex; align-items: center; gap: 0.55rem;
+            font-size: 0.84rem; color: rgba(240,232,216,0.65); text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover { color: var(--confluencia-lt); }
+        .footer-links a .ic { color: var(--confluencia); flex-shrink: 0; }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(184,147,79,0.14);
+            padding-top: 1.6rem; text-align: center;
+            font-family: 'Cormorant SC', serif; font-weight: 600;
+            font-size: 0.86rem; color: rgba(240,232,216,0.4);
+            max-width: 1220px; margin: 0 auto;
+        }
+
+        /* ── REVEAL ── */
+        .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            .testament-intro { grid-template-columns: 1fr; }
+            .river-item, .river-item--at, .river-item--nt { width: 100%; left: 0; text-align: left; padding-left: 2.2rem; padding-right: 0; }
+            .river-line::before { left: 6px; }
+            .river-item--at .river-node, .river-item--nt .river-node { left: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .site-header { padding: 0 1.2rem; }
+            .header-logo-text { display: none; }
+            .page-hero { padding: 110px 1.2rem 0; }
+            .books-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .books-grid { grid-template-columns: 1fr; }
+        }
+
+        img[alt="Logo EMD"] {
+            border-radius: 50%; object-fit: cover;
+            border: 2px solid rgba(184,147,79,0.4);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+            transition: transform 0.3s cubic-bezier(0.25,0.8,0.25,1);
+        }
+        img[alt="Logo EMD"]:hover { transform: scale(1.05); }
+    

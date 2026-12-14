@@ -1,4 +1,18 @@
-window.BIBLICAL_GALLERY_SCENES = [
+// Las 125 escenas de la Galería bíblica (antes javascript/imagen-de-fe-data.js).
+
+export interface Escena {
+  id: number
+  title: string
+  testament: 'AT' | 'NT'
+  category: string
+  reference: string
+  description: string
+  /** Búsqueda que se usó para documentar la escena (no se muestra). */
+  query: string
+  size: 'wide' | 'tall' | 'standard'
+}
+
+export const ESCENAS: Escena[] = [
     {
         id: 1,
         title: "La creación de la luz",
