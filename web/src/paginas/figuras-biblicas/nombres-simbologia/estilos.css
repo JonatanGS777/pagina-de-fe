@@ -1,0 +1,608 @@
+/* Estilos de page/Figuras Bíblicas/nombres-simbologia.html, los mismos de la página vieja. */
+
+        :root {
+            --scroll-color: #d6bb82;
+            --text-primary: #3c241d;
+            --text-secondary: #6b4226;
+            --accent-red: #8e3939;
+            --accent-gold: #d6a929;
+            --accent-blue: #1e5296;
+            --background-light: #f7f1e3;
+            --category-adam: #f0d9a8;
+            --category-moises: #d9e6f2;
+            --category-david: #ecddf1;
+            --category-jesus: #f1e5d9;
+            --category-apostoles: #daebd9;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #0c0c0c;
+            font-family: 'EB Garamond', serif;
+            color: var(--text-primary);
+            overflow-x: hidden;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%23211603' fill-opacity='0.15'%3E%3Cpath opacity='.5' d='M96 95h4v1h-4v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9zm-1 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9z'/%3E%3Cpath d='M6 5V0H5v5H0v1h5v94h1V6h94V5H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        /* Header del sitio */
+        .site-header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 200;
+            height: 68px;
+            background: rgba(12, 12, 12, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(214, 169, 41, 0.25);
+            padding: 0 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .header-logo { display: flex; align-items: center; gap: 1rem; text-decoration: none; }
+        .header-logo img { height: 38px; width: auto; }
+        .header-logo-text {
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent-gold);
+            letter-spacing: 0.03em;
+            line-height: 1.3;
+        }
+        .header-logo-text span { display: block; font-family: 'EB Garamond', serif; font-size: 0.76rem; font-style: italic; font-weight: 400; color: rgba(247, 241, 227, 0.55); }
+        .header-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            font-family: 'Cinzel', serif;
+            font-size: 0.66rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: rgba(214, 169, 41, 0.8);
+            border: 1px solid rgba(214, 169, 41, 0.3);
+            padding: 0.5rem 1.1rem;
+        }
+        .header-badge .ic { width: 0.95em; height: 0.95em; color: var(--accent-gold); }
+
+        /* Insignia circular del logo EMD */
+        img[alt="Logo EMD"] {
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(214, 169, 41, 0.5);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), 0 0 0 4px rgba(214, 169, 41, 0.08);
+            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        img[alt="Logo EMD"]:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4), 0 0 0 5px rgba(214, 169, 41, 0.15);
+        }
+
+        /* Scroll Container */
+        .scroll-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: calc(68px + 2rem) auto 2rem;
+            padding: 2rem;
+            background-color: var(--background-light);
+            border-radius: 5px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23785529' fill-opacity='0.07' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        
+        .scroll-container::before, .scroll-container::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background-image: 
+                linear-gradient(90deg, var(--scroll-color) 0%, var(--scroll-color) 5%, transparent 5.1%, transparent 94.9%, var(--scroll-color) 95%, var(--scroll-color) 100%),
+                radial-gradient(circle at 2.5% 50%, transparent 9.5px, var(--scroll-color) 10px, var(--scroll-color) 15px, transparent 15.5px),
+                radial-gradient(circle at 97.5% 50%, transparent 9.5px, var(--scroll-color) 10px, var(--scroll-color) 15px, transparent 15.5px);
+        }
+        
+        .scroll-container::before {
+            top: 0;
+            border-top-left-radius: 5px;
+            border-top-right-radius: 5px;
+            transform-origin: top center;
+            transform: rotateX(5deg);
+        }
+        
+        .scroll-container::after {
+            bottom: 0;
+            border-bottom-left-radius: 5px;
+            border-bottom-right-radius: 5px;
+            transform-origin: bottom center;
+            transform: rotateX(-5deg);
+        }
+        
+        /* Header */
+        .scroll-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(123, 34, 64, 0.2);
+            position: relative;
+        }
+        
+        .scroll-header::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 10%;
+            width: 80%;
+            height: 10px;
+            background-image: repeating-linear-gradient(45deg, rgba(123, 34, 64, 0.1), rgba(123, 34, 64, 0.1) 10px, transparent 10px, transparent 20px);
+        }
+        
+        .main-title {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            color: var(--accent-red);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+            display: inline-block;
+        }
+        
+        /* La página vieja tenía un <svg> pegado dentro de «content:» (CSS inválido):
+           el navegador lo descartaba y estos adornos nunca se veían. Queda la regla
+           tal como la leía el navegador, sin «content», así que siguen sin verse. */
+        .main-title::before, .main-title::after {
+            height: 1em;
+            vertical-align: -0.15em;
+            margin-right: 0.32em;
+            flex-shrink: 0;
+            display: inline-block;
+            font-size: 4rem;
+            color: var(--accent-gold);
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .main-title::before {
+            left: -3rem;
+        }
+        
+        .main-title::after {
+            right: -3rem;
+        }
+        
+        .subtitle {
+            font-family: 'EB Garamond', serif;
+            font-size: 1.6rem;
+            font-style: italic;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .scroll-intro {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            text-align: justify;
+            column-count: 2;
+            column-gap: 3rem;
+            column-rule: 1px solid rgba(123, 34, 64, 0.1);
+        }
+        
+        /* Navigation */
+        .nav-container {
+            margin: 2rem 0;
+            position: relative;
+            text-align: center;
+        }
+        
+        .nav-scroll {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            background-color: rgba(214, 187, 130, 0.2);
+            border-radius: 50px;
+            padding: 1rem;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-item {
+            font-family: 'Cinzel', serif;
+            color: var(--text-secondary);
+            background-color: rgba(255, 255, 255, 0.7);
+            border: 1px solid var(--accent-gold);
+            border-radius: 30px;
+            padding: 0.5rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            background-color: var(--accent-gold);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+        }
+        
+        .search-container {
+            margin: 2rem auto;
+            display: flex;
+            max-width: 500px;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .search-input {
+            flex-grow: 1;
+            padding: 0.75rem 1.5rem;
+            border: 1px solid var(--scroll-color);
+            border-radius: 30px;
+            font-family: 'EB Garamond', serif;
+            font-size: 1rem;
+            outline: none;
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 2px rgba(214, 169, 41, 0.2);
+        }
+        
+        .search-btn {
+            background-color: var(--accent-gold);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: -40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .search-btn:hover {
+            background-color: var(--accent-red);
+        }
+        
+        /* Content Sections */
+        .scroll-section {
+            margin: 2rem 0;
+            display: none;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        
+        .scroll-section.active {
+            display: block;
+        }
+        
+        .category-heading {
+            display: flex;
+            align-items: center;
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            color: var(--accent-blue);
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .category-heading::before {
+            content: "";
+            flex-grow: 1;
+            height: 1px;
+            background-image: linear-gradient(to right, rgba(30, 82, 150, 0), rgba(30, 82, 150, 0.5));
+            margin-right: 1rem;
+        }
+        
+        .category-heading::after {
+            content: "";
+            flex-grow: 1;
+            height: 1px;
+            background-image: linear-gradient(to left, rgba(30, 82, 150, 0), rgba(30, 82, 150, 0.5));
+            margin-left: 1rem;
+        }
+        
+        .names-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .name-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .name-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .name-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-red), var(--accent-blue));
+            opacity: 0.7;
+        }
+        
+        .name-card.adam::before {
+            background: linear-gradient(90deg, #987921, #d4ad26);
+        }
+        
+        .name-card.moises::before {
+            background: linear-gradient(90deg, #215f98, #2680d4);
+        }
+        
+        .name-card.david::before {
+            background: linear-gradient(90deg, #752198, #9d26d4);
+        }
+        
+        .name-card.jesus::before {
+            background: linear-gradient(90deg, #98217e, #d426ba);
+        }
+        
+        .name-card.apostoles::before {
+            background: linear-gradient(90deg, #219851, #26d47e);
+        }
+        
+        .name-header {
+            padding: 1.5rem 1.5rem 0.5rem;
+        }
+        
+        .name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .original {
+            font-family: 'EB Garamond', serif;
+            font-style: italic;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+        
+        .name-content {
+            padding: 0.5rem 1.5rem 1.5rem;
+        }
+        
+        .meaning {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        
+        .biblical-ref {
+            font-size: 0.9rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+        
+        .name-footer {
+            padding: 1rem 1.5rem;
+            background-color: rgba(247, 241, 227, 0.5);
+            border-top: 1px solid rgba(123, 34, 64, 0.1);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .category-tag {
+            background-color: var(--accent-gold);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .category-tag.adam {
+            background-color: #b69121;
+        }
+        
+        .category-tag.moises {
+            background-color: #216fb6;
+        }
+        
+        .category-tag.david {
+            background-color: #8921b6;
+        }
+        
+        .category-tag.jesus {
+            background-color: #b62182;
+        }
+        
+        .category-tag.apostoles {
+            background-color: #21b660;
+        }
+        
+        /* Scripture highlight */
+        .scripture {
+            background-color: rgba(247, 241, 227, 0.7);
+            border-left: 5px solid var(--accent-gold);
+            padding: 2rem;
+            margin: 3rem 0;
+            position: relative;
+            font-style: italic;
+            font-size: 1.2rem;
+            text-align: center;
+            line-height: 1.8;
+        }
+        
+        .scripture::before {
+            content: "\201C";
+            position: absolute;
+            top: 0;
+            left: 10px;
+            font-size: 5rem;
+            color: rgba(214, 169, 41, 0.2);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+        
+        .scripture-ref {
+            font-style: normal;
+            font-weight: bold;
+            color: var(--accent-blue);
+            margin-top: 1rem;
+            display: block;
+        }
+        
+        /* Footer */
+        .scroll-footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(123, 34, 64, 0.2);
+        }
+        
+        .footer-logo {
+            font-family: 'Tangerine', cursive;
+            font-size: 3rem;
+            color: var(--accent-red);
+            margin-bottom: 1rem;
+        }
+        
+        .scroll-back {
+            display: inline-block;
+            margin-top: 1rem;
+            text-decoration: none;
+            color: var(--accent-blue);
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .scroll-back:hover {
+            color: var(--accent-red);
+            transform: translateX(-5px);
+        }
+        
+        .scroll-back i {
+            margin-right: 0.5rem;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+        
+        .float-animation {
+            animation: float 6s infinite ease-in-out;
+        }
+        
+        /* Initial loading animation */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(247, 241, 227, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.8s ease-out, visibility 0.8s;
+        }
+        
+        .loader {
+            width: 100px;
+            height: 100px;
+            border: 5px solid rgba(123, 34, 64, 0.1);
+            border-radius: 50%;
+            border-top: 5px solid var(--accent-gold);
+            animation: spin 1.5s linear infinite;
+            margin-bottom: 2rem;
+        }
+        
+        .loader-text {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .site-header {
+                padding: 0 1.2rem;
+            }
+
+            .header-logo-text {
+                display: none;
+            }
+
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            .main-title::before, .main-title::after {
+                display: none;
+            }
+            
+            .scroll-intro {
+                column-count: 1;
+            }
+            
+            .names-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+                gap: 1.5rem;
+            }
+            
+            .category-heading {
+                font-size: 1.8rem;
+            }
+            
+            .nav-scroll {
+                flex-direction: column;
+                gap: 0.5rem;
+                padding: 0.8rem;
+            }
+            
+            .nav-item {
+                width: 100%;
+            }
+        }
+    
