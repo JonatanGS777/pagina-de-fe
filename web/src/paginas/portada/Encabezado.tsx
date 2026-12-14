@@ -1,4 +1,4 @@
-import { useRef, useState, type MouseEvent } from 'react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { Menu } from 'lucide-react'
 import { useClicFuera } from '@/compartido/useClicFuera'
 import { MENU } from './datos'
@@ -15,6 +15,29 @@ export function Encabezado({ alTripleClicLogo }: Props) {
   const nav = useRef<HTMLElement>(null)
   const boton = useRef<HTMLButtonElement>(null)
   const clics = useRef({ cuenta: 0, reloj: 0 })
+  const cabecera = useRef<HTMLElement>(null)
+  // Arriba del todo el encabezado se funde con el cuadro; al bajar se vuelve
+  // una franja de madera oscura.
+  const [enCuadro, setEnCuadro] = useState(true)
+
+  useEffect(() => {
+    const alBajar = () => setEnCuadro(window.scrollY < 24)
+    alBajar()
+    window.addEventListener('scroll', alBajar, { passive: true })
+    return () => window.removeEventListener('scroll', alBajar)
+  }, [])
+
+  // La portada sube el cuadro por detrás del encabezado: necesita su alto.
+  useEffect(() => {
+    const el = cabecera.current
+    if (!el) return
+    const medir = () =>
+      document.documentElement.style.setProperty('--alto-encabezado', `${el.offsetHeight}px`)
+    medir()
+    const observador = new ResizeObserver(medir)
+    observador.observe(el)
+    return () => observador.disconnect()
+  }, [])
 
   const cerrar = () => setAbierto(false)
   useClicFuera([nav, boton], abierto, cerrar)
@@ -41,7 +64,7 @@ export function Encabezado({ alTripleClicLogo }: Props) {
   }
 
   return (
-    <header>
+    <header ref={cabecera} className={enCuadro ? 'en-cuadro' : 'en-madera'}>
       <div className="container header-content">
         <div className="logo" onClick={alClicLogo}>
           <img src="/images/EMD.png?v=2" alt="Logo EMD" />

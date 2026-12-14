@@ -1,4 +1,4 @@
-/* Estilos de la portada, los mismos que tenía index.html. */
+/* Estilos de la portada: encabezado, menú y paneles como en index.html; el contenido es el rediseño «Scriptorium». */
 
 :root {
     --primary-color: #2b1c0f;        /* Umbral cálido – autoridad al alba */
@@ -796,346 +796,447 @@ nav a:hover::after {
     opacity: 1;
 }
 
-/* ── Animaciones de entrada escalonadas ── */
-@keyframes fadeUp {
-    from { opacity: 0; transform: translateY(28px); }
-    to   { opacity: 1; transform: translateY(0); }
+/* ── Scriptorium a la luz de la ventana ──────────────────────────────
+   La portada es el cuarto del cuadro principal: penumbra, un rayo de luz
+   que entra por la ventana y baja contigo, y los estudios colgados como
+   óleos que se encienden al pasar bajo el rayo. */
+
+:root {
+    --cuarto: #1a120b;       /* penumbra del cuarto */
+    --muro: #241910;         /* pared en sombra */
+    --vela: #e8b64f;         /* oro de la luz */
+    --pergamino: #efe2c4;    /* hoja iluminada */
+    --sepia: #c9b48c;        /* texto en la penumbra */
+    --laton: #3a2a18;        /* placa de bronce */
 }
 
-@keyframes lineExpand {
-    from { width: 0; }
-    to   { width: 60px; }
+body {
+    background-color: var(--cuarto);
 }
 
-.hero {
-    height: 92vh;
-    min-height: 580px;
-    background-size: cover;
-    background-position: center top;
-    color: white;
-    display: flex;
-    align-items: center;
+.scriptorium {
     position: relative;
+    color: var(--pergamino);
+    background:
+        radial-gradient(ellipse 70% 50% at 85% 30%, rgba(232, 182, 79, 0.07), transparent 70%),
+        var(--cuarto);
+}
+
+/* El rayo: fijo en pantalla, entra arriba a la derecha (donde está la
+   ventana del cuadro) y se corre hacia la izquierda al bajar. */
+.rayo {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
     overflow: hidden;
 }
 
-/* Capa oscura base */
-.hero::before {
+.rayo::before,
+.rayo::after {
     content: '';
     position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        160deg,
-        rgba(20, 13, 6, 0.85) 0%,
-        rgba(30, 19, 9, 0.68) 55%,
-        rgba(58, 30, 8, 0.55) 100%
-    );
-    z-index: 1;
-}
-
-/* Resplandor de amanecer */
-.hero-glow {
-    position: absolute;
-    inset: 0;
-    background: var(--dawn-glow);
-    z-index: 2;
-    pointer-events: none;
+    top: -40vh;
+    height: 190vh;
+    transform-origin: top center;
+    transform: rotate(32deg);
     mix-blend-mode: screen;
 }
 
-.hero-rays {
-    position: absolute;
-    left: -10%;
-    bottom: -20%;
-    width: 70%;
-    max-width: 620px;
-    height: auto;
-    opacity: 0.55;
-    z-index: 2;
-    pointer-events: none;
+.rayo::before {
+    left: calc(78% - var(--avance, 0) * 52%);
+    width: clamp(14rem, 30vw, 30rem);
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(255, 210, 130, 0.07) 25%,
+        rgba(255, 226, 170, 0.13) 50%,
+        rgba(255, 210, 130, 0.07) 75%,
+        transparent);
+    filter: blur(22px);
 }
 
-/* Textura de grano sutil */
-.hero::after {
-    content: '';
+.rayo::after {
+    left: calc(84% - var(--avance, 0) * 52%);
+    width: clamp(3rem, 6vw, 6rem);
+    background: linear-gradient(90deg, transparent, rgba(255, 236, 196, 0.09), transparent);
+    filter: blur(10px);
+}
+
+/* ── Umbral: el cuadro entero, sin recortes de tarjeta ── */
+.umbral {
+    position: relative;
+    /* El cuadro sube por detrás del encabezado transparente. */
+    margin-top: calc(-1 * var(--alto-encabezado, 104px));
+    min-height: min(100svh, 56rem);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.umbral-cuadro {
     position: absolute;
     inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-    opacity: 0.5;
-    z-index: 3;
-    pointer-events: none;
-}
-
-.hero-content {
-    position: relative;
-    z-index: 4;
-    max-width: 720px;
-    padding-left: 0.5rem;
-}
-
-/* Línea decorativa dorada */
-.hero-rule {
-    display: block;
-    height: 1px;
-    background: var(--secondary-color);
-    margin-bottom: 2.2rem;
-    animation: lineExpand 0.9s cubic-bezier(0.25, 0.8, 0.25, 1) 0.1s both;
-}
-
-h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2.8rem, 6vw, 4.6rem);
-    font-weight: 600;
-    font-style: italic;
-    line-height: 1.12;
-    letter-spacing: 0.01em;
-    margin-bottom: 1.6rem;
-    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
-    animation: fadeUp 0.9s cubic-bezier(0.25, 0.8, 0.25, 1) 0.3s both;
-}
-
-.hero p {
-    font-family: 'Lato', sans-serif;
-    font-size: 1.1rem;
-    font-weight: 300;
-    line-height: 1.75;
-    margin-bottom: 2.8rem;
-    color: rgba(255, 255, 255, 0.80);
-    letter-spacing: 0.02em;
-    max-width: 560px;
-    animation: fadeUp 0.9s cubic-bezier(0.25, 0.8, 0.25, 1) 0.55s both;
-}
-
-.hero-buttons {
-    animation: fadeUp 0.9s cubic-bezier(0.25, 0.8, 0.25, 1) 0.8s both;
-}
-
-.btn {
-    display: inline-block;
-    background-color: var(--secondary-color);
-    color: var(--dark-color);
-    padding: 0.85rem 2.2rem;
-    border-radius: 2px;
-    text-decoration: none;
-    font-family: 'Lato', sans-serif;
-    font-weight: 700;
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    transition: var(--transition);
-    margin-right: 1rem;
-    margin-bottom: 1rem;
-    border: 1px solid var(--secondary-color);
-}
-
-.btn:hover {
-    background-color: transparent;
-    color: var(--secondary-color);
-    transform: translateY(-2px);
-}
-
-.btn-outline {
-    background-color: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    color: rgba(255, 255, 255, 0.85);
-}
-
-.btn-outline:hover {
-    border-color: var(--secondary-color);
-    color: var(--secondary-color);
-    background-color: transparent;
-}
-
-.sections {
-    padding: 6rem 0;
-}
-
-.section-title {
-    text-align: center;
-    margin-bottom: 4rem;
-    position: relative;
-    font-family: 'Cormorant Garamond', serif;
-}
-
-.section-title h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 2.6rem;
-    font-weight: 600;
-    font-style: italic;
-    display: inline-block;
-    position: relative;
-    color: var(--text-color);
-    margin-bottom: 1rem;
-    letter-spacing: 0.02em;
-}
-
-.section-title h2::after {
-    content: '';
-    position: absolute;
-    bottom: -10px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 50px;
-    height: 3px;
-    background-color: var(--secondary-color);
-}
-
-.section-title p {
-    color: #555;
-    max-width: 700px;
-    margin: 0 auto;
-    font-weight: 300;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 2.5rem;
-}
-
-.card {
-    background-color: white;
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: var(--box-shadow);
-    transition: var(--transition);
-    position: relative;
-}
-
-.card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-}
-
-.card-img {
-    height: 220px;
-    overflow: hidden;
-}
-
-.card-img img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.8s;
+    object-position: 70% 40%;
 }
 
-.card:hover .card-img img {
-    transform: scale(1.1);
-}
-
-.card-content {
-    padding: 2rem;
-}
-
-.card-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.7rem;
-    font-weight: 600;
-    font-style: italic;
-    margin-bottom: 1rem;
-    color: var(--text-color);
-}
-
-.card-text {
-    margin-bottom: 1.8rem;
-    color: #555;
-}
-
-.bible-verse {
-    background-color: rgba(123, 34, 64, 0.05);
-    padding: 3rem;
-    border-radius: 16px;
-    margin: 6rem 0;
-    position: relative;
-    box-shadow: var(--box-shadow);
-}
-
-.bible-verse::before {
-    content: '\201C';
-    font-size: 6rem;
+.umbral-sombra {
     position: absolute;
-    top: -30px;
-    left: 30px;
-    color: var(--primary-color);
-    opacity: 0.2;
-    font-family: Georgia, serif;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(26, 18, 11, 0.92) 0%, rgba(26, 18, 11, 0.7) 38%, rgba(26, 18, 11, 0.05) 70%),
+        linear-gradient(0deg, var(--cuarto) 0%, transparent 22%);
 }
 
-.verse-text {
-    font-style: italic;
-    font-size: 1.4rem;
-    margin-bottom: 1.5rem;
-    text-align: center;
+.umbral-texto {
+    position: relative;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: calc(var(--alto-encabezado, 104px) + 5rem) 15px 8rem;
+}
+
+.umbral h1 {
+    font-family: 'Cormorant Garamond', serif;
     font-weight: 300;
-    line-height: 1.8;
+    color: var(--pergamino);
+    margin-bottom: 1.75rem;
+    max-width: 46rem;
 }
 
-.verse-ref {
-    text-align: right;
-    font-weight: 600;
-    color: var(--primary-color);
-    font-size: 1.1rem;
+.umbral-saludo {
+    display: block;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+    color: var(--vela);
+    margin-bottom: 0.6rem;
+    letter-spacing: 0.01em;
 }
 
-.features {
+.umbral-nombre {
+    display: block;
+    font-size: clamp(3rem, 7.4vw, 6.4rem);
+    line-height: 0.98;
+    letter-spacing: -0.015em;
+    max-width: 9.5em;
+    text-wrap: balance;
+}
+
+.umbral p {
+    max-width: 34rem;
+    font-size: 1.15rem;
+    line-height: 1.75;
+    color: var(--sepia);
+    margin-bottom: 2.5rem;
+}
+
+.umbral-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    align-items: center;
+}
+
+.boton {
+    display: inline-block;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    padding: 0.95rem 1.9rem;
+    border-radius: 2px;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.boton-oro {
+    background: var(--vela);
+    color: #1a120b;
+}
+
+.boton-oro:hover {
+    background: #f3cd78;
+}
+
+.boton-linea {
+    color: var(--pergamino);
+    padding-inline: 0.25rem;
+    border-bottom: 1px solid rgba(232, 182, 79, 0.55);
+    border-radius: 0;
+}
+
+.boton-linea:hover {
+    color: var(--vela);
+    border-color: var(--vela);
+}
+
+/* ── Cabeceras de sección ── */
+.cabecera {
+    max-width: 40rem;
+    margin-bottom: 3.5rem;
+}
+
+.cabecera h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    line-height: 1.1;
+    color: var(--pergamino);
+    margin-bottom: 0.75rem;
+}
+
+.cabecera p {
+    color: var(--sepia);
+    font-size: 1.05rem;
+}
+
+/* ── Salón: los estudios cuelgan en escalera, siguiendo la diagonal
+   del rayo ── */
+.salon,
+.principios {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 6rem 15px;
+}
+
+.salon {
+    scroll-margin-top: 6rem;
+}
+
+.pared {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 2.5rem;
-    margin-top: 3rem;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
 }
 
-.feature {
-    text-align: center;
-    padding: 2.5rem 2rem;
-    background-color: white;
-    border-radius: 16px;
-    box-shadow: var(--box-shadow);
-    transition: var(--transition);
-    position: relative;
-    z-index: 1;
-    overflow: hidden;
+.cuadro:nth-child(2) {
+    margin-top: 5rem;
 }
 
-.feature::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
+.cuadro:nth-child(3) {
+    margin-top: 10rem;
+}
+
+.marco {
+    display: block;
+    padding: 12px;
+    background: linear-gradient(135deg, #5e3f19 0%, #c79a4a 22%, #7a5424 48%, #d8b064 72%, #5a3b16 100%);
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 230, 170, 0.35),
+        0 2px 0 #120c07,
+        0 34px 50px -24px rgba(0, 0, 0, 0.85);
+}
+
+.marco img {
+    display: block;
     width: 100%;
-    height: 5px;
-    background: var(--gradient-bg);
-    transition: var(--transition);
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    box-shadow: 0 0 0 3px #2a1a0a, inset 0 0 40px rgba(0, 0, 0, 0.6);
+    filter: brightness(0.5) saturate(0.7);
+    transition: filter 1.4s ease;
 }
 
-.feature:hover {
-    transform: translateY(-10px);
+.cuadro.encendido .marco img {
+    filter: none;
 }
 
-.feature:hover::before {
-    height: 100%;
-    opacity: 0.05;
-    z-index: -1;
+.placa {
+    margin: 1.5rem 0.75rem 0;
+    padding: 1.25rem 1.4rem 1.4rem;
+    background: linear-gradient(180deg, #3d2c19, var(--laton));
+    border: 1px solid rgba(201, 154, 74, 0.45);
+    box-shadow: inset 0 1px 0 rgba(255, 230, 170, 0.12);
 }
 
-.feature svg {
-    width: 3rem;
-    height: 3rem;
-    color: var(--secondary-color);
-    margin-bottom: 1.5rem;
-    transition: var(--transition);
-}
-
-.feature:hover svg {
-    transform: scale(1.2);
-}
-
-.feature h3 {
+.placa h3 {
     font-family: 'Cormorant Garamond', serif;
     font-weight: 600;
-    font-style: italic;
+    font-size: 1.6rem;
+    line-height: 1.15;
+    color: var(--vela);
+    margin-bottom: 0.5rem;
+}
+
+.placa p {
+    color: var(--sepia);
+    font-size: 0.98rem;
+    line-height: 1.65;
     margin-bottom: 1rem;
-    color: var(--primary-color);
-    font-size: 1.4rem;
+}
+
+.placa a {
+    color: var(--pergamino);
+    font-weight: 700;
+    font-size: 0.92rem;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(232, 182, 79, 0.55);
+    padding-bottom: 2px;
+}
+
+.placa a:hover {
+    color: var(--vela);
+    border-color: var(--vela);
+}
+
+/* El cuadro mayor, el primero de la escalera, lleva el título más grande. */
+.cuadro-mayor .placa h3 {
+    font-size: 1.9rem;
+}
+
+/* ── Verso: una hoja que la luz vuelve legible ── */
+.verso {
+    width: min(90%, 46rem);
+    margin: 2rem auto 4rem;
+    padding: 3.5rem clamp(1.75rem, 5vw, 4rem) 3rem;
+    background:
+        radial-gradient(ellipse at 30% 20%, rgba(255, 250, 235, 0.55), transparent 60%),
+        radial-gradient(ellipse at 80% 90%, rgba(160, 120, 60, 0.25), transparent 55%),
+        #e6d3aa;
+    color: #2b1c0f;
+    transform: rotate(-0.6deg);
+    box-shadow: 0 30px 60px -25px rgba(0, 0, 0, 0.9);
+    filter: brightness(0.66);
+    transition: filter 1.4s ease;
+}
+
+.verso.encendido {
+    filter: none;
+}
+
+.verso blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+    line-height: 1.5;
+    text-wrap: pretty;
+}
+
+.verso figcaption {
+    margin-top: 1.5rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #6b4a22;
+    text-align: right;
+}
+
+/* ── Principios: sin tarjetas, en columnas sobre la pared ── */
+.principios ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2.5rem;
+}
+
+.principios li {
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(201, 154, 74, 0.35);
+}
+
+.principios li svg {
+    width: 1.7rem;
+    height: 1.7rem;
+    color: var(--vela);
+    margin-bottom: 1rem;
+}
+
+.principios h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 1.45rem;
+    color: var(--pergamino);
+    margin-bottom: 0.5rem;
+}
+
+.principios p {
+    color: var(--sepia);
+    font-size: 0.98rem;
+    line-height: 1.7;
+}
+
+/* Foco de teclado visible sobre la penumbra. */
+.scriptorium a:focus-visible {
+    outline: 2px solid var(--vela);
+    outline-offset: 4px;
+}
+
+@media (max-width: 960px) {
+    .pared {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .cuadro-mayor {
+        grid-column: 1 / -1;
+    }
+
+    .cuadro:nth-child(2) {
+        margin-top: 0;
+    }
+
+    .cuadro:nth-child(3) {
+        margin-top: 4rem;
+    }
+
+    .principios ul {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .umbral {
+        min-height: 0;
+        align-items: flex-end;
+    }
+
+    .umbral-cuadro {
+        object-position: 78% 30%;
+    }
+
+    .umbral-sombra {
+        background: linear-gradient(0deg, var(--cuarto) 8%, rgba(26, 18, 11, 0.82) 55%, rgba(26, 18, 11, 0.3) 100%);
+    }
+
+    .umbral-texto {
+        padding: calc(var(--alto-encabezado, 80px) + 8rem) 15px 4rem;
+    }
+
+    .salon,
+    .principios {
+        padding: 4rem 15px;
+    }
+
+    .pared {
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+    }
+
+    .cuadro:nth-child(3) {
+        margin-top: 0;
+    }
+
+    .principios ul {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rayo::before,
+    .rayo::after {
+        left: 60%;
+    }
+
+    .marco img,
+    .verso {
+        filter: none;
+        transition: none;
+    }
 }
 
 footer {
@@ -1518,5 +1619,79 @@ button.community-toggle {
        el ancho del enlace. */
     nav .menu-item-has-children > a:hover::after {
         width: 22px;
+    }
+}
+
+/* Pie del scriptorium */
+footer {
+    background-color: #120c07;
+    border-top: 1px solid rgba(201, 154, 74, 0.25);
+}
+
+.footer-col h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 1.45rem;
+    padding-bottom: 0;
+    color: var(--vela);
+}
+
+.footer-col h4::after {
+    content: none;
+}
+
+.footer-col p,
+.footer-col li {
+    color: var(--sepia);
+}
+
+.footer-col a {
+    color: #b3a07c;
+}
+
+.social-links a {
+    background-color: #2a1d12;
+    border: 1px solid rgba(201, 154, 74, 0.3);
+}
+
+.social-links a:hover {
+    color: #1a120b;
+}
+
+.copyright {
+    border-top-color: rgba(201, 154, 74, 0.2);
+    color: #8f7f62;
+}
+
+/* Encabezado: fundido con el cuadro arriba, franja de madera al bajar. */
+header {
+    transition: background-color 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
+    /* Sin esto el degradado se repite en la línea del borde inferior. */
+    background-origin: border-box;
+}
+
+header.en-cuadro {
+    background-color: transparent;
+    background-image: linear-gradient(180deg, rgba(18, 12, 7, 0.72), rgba(18, 12, 7, 0));
+    border-bottom-color: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+header.en-madera {
+    background-color: rgba(36, 24, 14, 0.96);
+    background-image: linear-gradient(180deg, rgba(255, 220, 160, 0.05), rgba(0, 0, 0, 0.12));
+    border-bottom: 1px solid rgba(201, 154, 74, 0.5);
+    box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.7);
+}
+
+header.en-cuadro .logo-text,
+header.en-cuadro nav > ul > li > a {
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    header {
+        transition: none;
     }
 }

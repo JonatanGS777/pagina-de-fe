@@ -8,6 +8,7 @@ import { Encabezado } from './Encabezado'
 import { PanelUsuario } from './PanelUsuario'
 import { PiePagina } from './PiePagina'
 import { TARJETAS } from './datos'
+import { useLuz } from './useLuz'
 
 const abrirAdmin = () => {
   window.location.href = '/admin.html'
@@ -53,6 +54,7 @@ export function Portada() {
   // undefined: todavía no se sabe; null: sin sesión.
   const [usuario, setUsuario] = useState<User | null | undefined>(undefined)
   const [cargaVisible, setCargaVisible] = useState(true)
+  const luz = useLuz()
 
   useEffect(() => {
     // Solo en desarrollo (npm run dev) y con ?demo: muestra la portada con un
@@ -87,87 +89,88 @@ export function Portada() {
           <BarraComunidad />
           <Encabezado alTripleClicLogo={abrirAdmin} />
 
-          <main>
-            <section className="hero" style={{ backgroundImage: "url('/images/hero-escrituras-antiguas.jpg')" }}>
-              <div className="hero-glow" />
-              <svg className="hero-rays" viewBox="0 0 400 400" aria-hidden="true">
-                <g stroke="#e8b64f" strokeWidth="1.4" opacity="0.7">
-                  <line x1="40" y1="400" x2="10" y2="0" />
-                  <line x1="90" y1="400" x2="90" y2="-10" />
-                  <line x1="140" y1="400" x2="180" y2="0" />
-                  <line x1="190" y1="400" x2="270" y2="10" />
-                  <line x1="240" y1="400" x2="360" y2="30" />
-                </g>
-                <circle cx="40" cy="400" r="220" fill="none" stroke="#e8b64f" strokeWidth="1" opacity="0.25" />
-              </svg>
-              <div className="container hero-content">
-                <span className="hero-rule" />
-                <h1>
-                  Bienvenido al Ministerio
-                  <br />
-                  "La Gloria es del Señor"
+          <div className="rayo" aria-hidden="true" />
+          <main className="scriptorium">
+            <section className="umbral" aria-labelledby="titulo-portada">
+              <img
+                className="umbral-cuadro"
+                src="/images/hero-escrituras-antiguas.jpg"
+                alt=""
+                fetchPriority="high"
+              />
+              <div className="umbral-sombra" />
+              <div className="umbral-texto">
+                <h1 id="titulo-portada">
+                  <span className="umbral-saludo">Bienvenido al Ministerio</span>
+                  <span className="umbral-nombre">"La Gloria es del Señor"</span>
                 </h1>
                 <p>
                   Un espacio dedicado a la enseñanza de la Palabra de Dios para edificación, exhortación y
                   consuelo de la Iglesia del Señor.
                 </p>
-                <div className="hero-buttons">
-                  <a href="#estudios" className="btn">
+                <div className="umbral-acciones">
+                  <a href="#estudios" className="boton boton-oro">
                     Conoce más
                   </a>
-                  <a href="/nuestras-ensenanzas/index.html" className="btn btn-outline">
+                  <a href="/nuestras-ensenanzas/index.html" className="boton boton-linea">
                     Nuestras enseñanzas
                   </a>
                 </div>
               </div>
             </section>
 
-            <section className="sections">
-              <div className="container">
-                <div className="section-title" id="estudios">
-                  <h2>Nuestros estudios bíblicos</h2>
-                  <p>Descubre recursos profundos para conocer mejor la Palabra de Dios</p>
-                </div>
-                <div className="grid">
-                  {TARJETAS.map((tarjeta) => (
-                    <div className="card" key={tarjeta.titulo}>
-                      <div className="card-img">
-                        <img src={tarjeta.imagen} alt={tarjeta.titulo} loading="lazy" />
-                      </div>
-                      <div className="card-content">
-                        <h3 className="card-title">{tarjeta.titulo}</h3>
-                        <p className="card-text">{tarjeta.texto}</p>
-                        <a href={tarjeta.href} className="btn">
-                          Leer más
-                        </a>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <figure className="bible-verse">
-                  <blockquote className="verse-text">
-                    "Y todo lo que hagáis, hacedlo de corazón, como para el Señor y no para los hombres;
-                    sabiendo que del Señor recibiréis la recompensa de la herencia, porque a Cristo el Señor
-                    servís."
-                  </blockquote>
-                  <figcaption className="verse-ref">Colosenses 3:23-24</figcaption>
-                </figure>
-
-                <div className="section-title">
-                  <h2>Por qué elegirnos</h2>
-                  <p>Comprometidos con la enseñanza bíblica y la vida en el Espíritu</p>
-                </div>
-                <div className="features">
-                  {CARACTERISTICAS.map(({ Icono, titulo, texto }) => (
-                    <div className="feature" key={titulo}>
-                      <Icono aria-hidden />
-                      <h3>{titulo}</h3>
-                      <p>{texto}</p>
-                    </div>
-                  ))}
-                </div>
+            <section className="salon" id="estudios" aria-labelledby="titulo-estudios">
+              <div className="cabecera">
+                <h2 id="titulo-estudios">Nuestros estudios bíblicos</h2>
+                <p>Descubre recursos profundos para conocer mejor la Palabra de Dios</p>
               </div>
+              <div className="pared">
+                {TARJETAS.map((tarjeta, i) => (
+                  <article
+                    key={tarjeta.titulo}
+                    ref={luz.iluminar(`cuadro-${i}`)}
+                    className={`cuadro${i === 0 ? ' cuadro-mayor' : ''}${luz.encendido(`cuadro-${i}`) ? ' encendido' : ''}`}
+                  >
+                    <a className="marco" href={tarjeta.href} tabIndex={-1} aria-hidden="true">
+                      <img src={tarjeta.imagen} alt="" loading="lazy" />
+                    </a>
+                    <div className="placa">
+                      <h3>{tarjeta.titulo}</h3>
+                      <p>{tarjeta.texto}</p>
+                      <a href={tarjeta.href} aria-label={`Leer más: ${tarjeta.titulo}`}>
+                        Leer más
+                      </a>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <figure
+              ref={luz.iluminar('verso')}
+              className={`verso${luz.encendido('verso') ? ' encendido' : ''}`}
+            >
+              <blockquote>
+                "Y todo lo que hagáis, hacedlo de corazón, como para el Señor y no para los hombres; sabiendo
+                que del Señor recibiréis la recompensa de la herencia, porque a Cristo el Señor servís."
+              </blockquote>
+              <figcaption>Colosenses 3:23-24</figcaption>
+            </figure>
+
+            <section className="principios" aria-labelledby="titulo-principios">
+              <div className="cabecera">
+                <h2 id="titulo-principios">Por qué elegirnos</h2>
+                <p>Comprometidos con la enseñanza bíblica y la vida en el Espíritu</p>
+              </div>
+              <ul>
+                {CARACTERISTICAS.map(({ Icono, titulo, texto }) => (
+                  <li key={titulo}>
+                    <Icono aria-hidden />
+                    <h3>{titulo}</h3>
+                    <p>{texto}</p>
+                  </li>
+                ))}
+              </ul>
             </section>
           </main>
 
