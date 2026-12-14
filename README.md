@@ -828,6 +828,20 @@ El rediseño sigue los principios de la [Frontend Design Skill](#frontend-design
 
 ---
 
+## Migración a React (`web/`)
+
+Desde el 2026-12-13 las páginas se pasan a React una por una, sin cambiar sus direcciones.
+
+- **`web/`** es un proyecto Vite de varias páginas (React 19, TypeScript, Tailwind v4, Lucide). Cada archivo `.html` dentro de `web/` es una página, con la **misma ruta que tendrá en producción** (por ejemplo `web/page/Época de Jesús/apologia-cristiana.html`). `web/entradas.ts` las encuentra solas; no hay que registrarlas.
+- **Build:** `deploy/build.sh` copia el sitio viejo, compila `/comunidad` y al final copia `web/dist` encima. Una página de React reemplaza así a su versión vieja con la misma URL, y el log del build dice cuáles reemplazó.
+- **Cada página guarda su identidad visual.** Lo único compartido es `web/src/compartido/montar.tsx`. Al pasar una página se borra su HTML viejo en el mismo PR.
+- **Desarrollo:** `npm --prefix web run dev`. En desarrollo se sirven también las imágenes del sitio viejo (`/images/...`, fotos dentro de `page/`), así las rutas son las mismas que en producción.
+- **Pruebas:** `npm --prefix web test` (también corre en el build de Vercel).
+- **`/base-react`** es una página interna (noindex) que comprueba que la parte en React se publica.
+- **Orden del plan:** fase 0 base, fase 1 portada, fase 2 secciones de contenido (piloto: Época de Jesús), fase 3 admin, acceso, perfil y temas (Firebase), fase 4 borrar lo viejo.
+
+---
+
 ## Estructura del proyecto
 
 ```
