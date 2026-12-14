@@ -15,7 +15,7 @@ mkdir -p dist
 #    (se copia aparte ya compilada), el respaldo del foro legado y .git.
 for item in *; do
   case "$item" in
-    dist|deploy|comunidad-app|_archive|.git) continue ;;
+    dist|deploy|comunidad-app|web|_archive|.git) continue ;;
   esac
   cp -a "$item" dist/
 done
@@ -26,4 +26,21 @@ npm --prefix comunidad-app run build
 mkdir -p dist/comunidad
 cp -a comunidad-app/dist/. dist/comunidad/
 
-echo "✅ Build combinado listo en ./dist (sitio legado + /comunidad)"
+# 3. Compilar web/ (páginas ya pasadas a React) y copiarla encima del sitio
+#    legado. Cada página de React tiene la misma ruta que su versión vieja,
+#    así que la reemplaza sin cambiar la dirección.
+npm --prefix web ci
+npm --prefix web test
+npm --prefix web run build
+reemplazadas=0
+while IFS= read -r -d '' pagina; do
+  relativa="${pagina#web/dist/}"
+  if [ -e "dist/$relativa" ]; then
+    echo "   React reemplaza: $relativa"
+    reemplazadas=$((reemplazadas + 1))
+  fi
+done < <(find web/dist -name '*.html' -print0)
+cp -a web/dist/. dist/
+echo "   Páginas viejas reemplazadas por React: $reemplazadas"
+
+echo "✅ Build combinado listo en ./dist (sitio legado + /comunidad + React)"
