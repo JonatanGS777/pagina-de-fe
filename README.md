@@ -838,6 +838,8 @@ Desde el 2026-12-13 las páginas se pasan a React una por una, sin cambiar sus d
 - **Desarrollo:** `npm --prefix web run dev`. En desarrollo se sirven también las imágenes del sitio viejo (`/images/...`, fotos dentro de `page/`), así las rutas son las mismas que en producción.
 - **Pruebas:** `npm --prefix web test` (también corre en el build de Vercel).
 - **`/base-react`** es una página interna (noindex) que comprueba que la parte en React se publica.
+- **Portada (fase 1, 2026-12-13):** `web/index.html` reemplaza al `index.html` viejo con el mismo diseño y el mismo comportamiento: sin sesión manda a `/access.html`; panel de usuario, barra de Comunidad, menú y acceso de administración (botón, pie y triple clic en el logo). Se borraron `index.html`, `comunidad.js` y `js/main.js`, que solo usaba la portada. Cambios: los contadores de Comunidad cuentan en Firestore todos los temas y comentarios (antes leía hasta 100 y 1000, y mostraba 3 y 12 inventados si fallaba; ahora muestra «–»); Firestore y la analítica cargan aparte; se arreglaron 3 errores del menú del celular (el fondo oscuro solo cubría el encabezado, el «+» salía debajo del título y el botón de usuario quedaba encima del menú). En desarrollo, `http://localhost:5173/?demo` muestra la portada con un usuario de prueba sin iniciar sesión (Vite lo quita del build).
+- **Firebase en `web/`:** las variables `VITE_FIREBASE_*` son las mismas de `/comunidad` (ya están en Vercel; para desarrollo, `web/.env.local`, que no se sube).
 - **Orden del plan:** fase 0 base, fase 1 portada, fase 2 secciones de contenido (piloto: Época de Jesús), fase 3 admin, acceso, perfil y temas (Firebase), fase 4 borrar lo viejo.
 
 ---
@@ -846,7 +848,6 @@ Desde el 2026-12-13 las páginas se pasan a React una por una, sin cambiar sus d
 
 ```
 Página de Fe/
-├── index.html                          # Página principal
 ├── access.html                         # Acceso / Login con Google
 ├── 404.html
 ├── admin.html
@@ -857,14 +858,16 @@ Página de Fe/
 ├── comunidad-app/                      # Foro (React 19 + Vite + TS), montado en /comunidad
 │   ├── src/                            # Ver comunidad-app/README.md para datos y fases
 │   └── dist/                           # Salida de build, copiada a dist/comunidad/ (deploy/build.sh)
+├── web/                                # Páginas ya pasadas a React (ver «Migración a React»)
+│   ├── index.html                      # Portada (React desde 2026-12-13)
+│   └── src/                            # compartido/ (Firebase, sesión) y paginas/<página>/
 ├── deploy/
-│   └── build.sh                        # Build combinado: sitio estático + comunidad-app
+│   └── build.sh                        # Build combinado: sitio estático + comunidad-app + web
 ├── _archive/
 │   └── comunidad-legacy/               # Foro plano retirado (forum.html/topic.html/favorites.html), ver historial 2026-08-21
 ├── js/
 │   ├── firebase-config.js
 │   ├── auth.js
-│   ├── main.js
 │   ├── profile.js
 │   ├── analytics.js
 │   └── debug-helper.js
@@ -891,7 +894,7 @@ Página de Fe/
 
 | Archivo | Estado |
 |---------|--------|
-| `index.html` | Completado — reskin "Amanecer en el Templo" (preserva auth/comunidad en vivo), ver historial 2026-08-20 |
+| `index.html` | En React (`web/index.html`) desde 2026-12-13, mismo diseño "Amanecer en el Templo" |
 | `access.html` | Completado |
 | `auth/profile.html` | Completado — estilo propio "ficha de miembro" (credencial con marco de foto, campos de credencial, placa de logros, bitácora de actividad con línea de tiempo) + Alpine.js como capa reactiva; ver historial 2026-08-24 |
 | `css/auth.css` | Completado |
