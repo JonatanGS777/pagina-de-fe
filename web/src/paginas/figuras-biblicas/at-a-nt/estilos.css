@@ -368,3 +368,211 @@
         }
         img[alt="Logo EMD"]:hover { transform: scale(1.05); }
     
+
+        /* ══ Rediseño «dos corrientes»: estante, puente de arcos y río que fluye ══ */
+        .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+        /* Corrientes del inicio: el agua corre hacia el centro. */
+        .corrientes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+        .corriente { fill: none; stroke-width: 2; stroke-dasharray: 2 14; stroke-linecap: round; animation: fluir 3.2s linear infinite; }
+        .corriente-at { stroke: rgba(201,160,120,0.55); }
+        .corriente-nt { stroke: rgba(140,170,205,0.55); }
+        .corriente-oro { stroke: var(--confluencia-lt); stroke-width: 3; stroke-dasharray: 3 12; }
+        .hero-inner { position: relative; z-index: 2; }
+        @keyframes fluir { to { stroke-dashoffset: -64; } }
+
+        /* ── Biblioteca ── */
+        .biblioteca { padding: 5.5rem 0 4.5rem; background: linear-gradient(180deg, var(--pergamino) 0%, var(--pergamino-dk) 100%); scroll-margin-top: 1rem; }
+        .biblioteca-cabecera, .puente-cabecera, .rio-cabecera { text-align: center; max-width: 44rem; margin: 0 auto 2.2rem; }
+        .biblioteca-cabecera h2, .puente-cabecera h2, .rio-cabecera h2, .seguir h2 {
+            font-family: 'Cormorant SC', serif; font-weight: 600; font-size: clamp(1.9rem, 3.8vw, 2.7rem); color: var(--tinta); margin-bottom: 0.6rem;
+        }
+        .biblioteca-cabecera p, .rio-cabecera p { color: var(--piedra); }
+        .puente-lema, .rio-lema, .estante-lema { font-family: 'Cormorant SC', serif; font-size: 1.05rem; letter-spacing: 0.08em; color: var(--confluencia); margin-bottom: 0.3rem; }
+
+        .biblioteca-mandos { display: grid; gap: 0.9rem; margin-bottom: 2rem; }
+        .buscador { position: relative; max-width: 26rem; }
+        .buscador svg { position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); width: 1.05rem; height: 1.05rem; color: var(--piedra-lt); }
+        .buscador input {
+            width: 100%; font: inherit; font-size: 1rem; padding: 0.65rem 1rem 0.65rem 2.5rem; border-radius: 999px;
+            border: 1px solid rgba(93,71,58,0.25); background: #fbf7ee; color: var(--tinta);
+        }
+        .buscador input:focus-visible { outline: 2px solid var(--confluencia); outline-offset: 2px; }
+        .filtros { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        .filtros button {
+            font: inherit; font-size: 0.86rem; cursor: pointer; padding: 0.35rem 0.85rem; border-radius: 999px;
+            border: 1px solid rgba(93,71,58,0.25); background: transparent; color: var(--tinta);
+        }
+        .filtros button[aria-pressed="true"] { background: var(--tono, var(--tinta)); border-color: var(--tono, var(--tinta)); color: var(--pergamino); }
+        .filtros button:focus-visible { outline: 2px solid var(--confluencia); outline-offset: 2px; }
+        .cuenta { font-size: 0.88rem; color: var(--piedra); }
+
+        .sala > * { min-width: 0; }
+        .sala { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: 2.2rem; align-items: start; }
+        .estantes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.6rem; }
+        .estante, .grupo-lomos { min-width: 0; }
+        .grupo-lomos { flex-shrink: 0; }
+        .estante-cabecera { margin-bottom: 1rem; }
+        .estante-cabecera h3 { font-family: 'Cormorant SC', serif; font-weight: 600; font-size: 1.6rem; color: var(--tinta); }
+        .estante-cabecera p:last-child { color: var(--piedra); font-size: 0.95rem; max-width: 40rem; }
+        .estante-nt .estante-lema { color: var(--cielo-lt); }
+
+        /* Cada fila del estante termina en una tabla de madera. */
+        .tabla { display: flex; flex-wrap: wrap; gap: 0 1.1rem; }
+        .grupo-lomos { display: flex; flex-direction: column; width: min-content; }
+        .lomos {
+            display: flex; align-items: flex-end; gap: 2px; height: 196px; padding: 0 4px;
+            border-bottom: 12px solid #6b4a2f; box-shadow: 0 10px 14px -10px rgba(36,28,20,0.6);
+            background: linear-gradient(180deg, transparent 60%, rgba(36,28,20,0.06));
+        }
+        .grupo-nombre { font-size: 0.76rem; color: var(--piedra-lt); padding: 0.4rem 0.2rem 1.2rem; max-width: 100%; }
+        .lomo {
+            position: relative; flex-shrink: 0; cursor: pointer; padding: 0; border: none; border-radius: 2px 2px 0 0;
+            background:
+                linear-gradient(180deg, transparent 10px, rgba(212,176,110,0.75) 10px 12px, transparent 12px calc(100% - 14px), rgba(212,176,110,0.75) calc(100% - 14px) calc(100% - 12px), transparent calc(100% - 12px)),
+                linear-gradient(90deg, rgba(0,0,0,0.25), rgba(255,255,255,0.12) 35%, rgba(0,0,0,0.18)),
+                var(--tono);
+            color: #f3e9d4; box-shadow: inset -1px 0 0 rgba(0,0,0,0.3);
+            transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1), opacity 0.3s ease, filter 0.3s ease;
+        }
+        .lomo span {
+            position: absolute; inset: 16px 0; display: flex; align-items: center; justify-content: center;
+            writing-mode: vertical-rl; font-family: 'Cormorant SC', serif; font-weight: 600; font-size: 0.86rem; letter-spacing: 0.04em; white-space: nowrap;
+        }
+        .lomo:hover { transform: translateY(-6px); }
+        .lomo.sacado { transform: translateY(-26px); box-shadow: 0 10px 18px rgba(36,28,20,0.45), 0 0 0 2px var(--confluencia-lt); }
+        .lomo.apagado { opacity: 0.22; filter: saturate(0.3); }
+        .lomo:focus-visible { outline: 2px solid var(--confluencia); outline-offset: 3px; }
+
+        .notas { margin-top: 0.4rem; border-top: 1px solid rgba(93,71,58,0.18); padding-top: 0.8rem; }
+        .notas summary { cursor: pointer; font-size: 0.95rem; color: var(--piedra); }
+        .notas summary:focus-visible { outline: 2px solid var(--confluencia); outline-offset: 2px; }
+        .notas-columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; margin-top: 1rem; }
+        .notas h4 { font-family: 'Cormorant SC', serif; font-weight: 600; font-size: 1.05rem; margin-bottom: 0.5rem; }
+        .notas ul { list-style: none; display: grid; gap: 0.45rem; }
+        .notas li { font-size: 0.92rem; padding-left: 1rem; position: relative; }
+        .notas li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 5px; height: 5px; border-radius: 50%; background: var(--confluencia); }
+
+        /* El atril con el libro sacado. */
+        .atril {
+            position: sticky; top: 1.5rem; background: #fbf7ee; border: 1px solid rgba(93,71,58,0.18); border-top: 5px solid var(--tono, var(--piedra));
+            padding: 1.6rem 1.6rem 1.2rem; box-shadow: 0 18px 36px -18px rgba(36,28,20,0.45);
+        }
+        .atril-lugar { font-size: 0.82rem; color: var(--piedra-lt); margin-bottom: 0.4rem; }
+        .atril h3 { font-family: 'Cormorant SC', serif; font-weight: 700; font-size: 2.3rem; line-height: 1; color: var(--tono, var(--tinta)); }
+        .atril-subtitulo { font-style: italic; color: var(--piedra); margin: 0.4rem 0 0.9rem; }
+        .atril-texto { font-size: 1rem; line-height: 1.7; }
+        .atril-puentes { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px dashed rgba(184,147,79,0.5); }
+        .atril-puentes h4 { display: flex; align-items: center; gap: 0.45rem; font-family: 'Cormorant SC', serif; font-weight: 600; font-size: 1rem; color: var(--confluencia); margin-bottom: 0.5rem; }
+        .atril-puentes h4 svg { width: 1.05rem; height: 1.05rem; }
+        .atril-puentes ul { list-style: none; display: grid; gap: 0.35rem; }
+        .atril-puentes button {
+            width: 100%; text-align: left; font: inherit; font-size: 0.92rem; cursor: pointer; padding: 0.45rem 0.6rem;
+            background: rgba(184,147,79,0.1); border: 1px solid transparent; border-radius: 3px; color: var(--tinta);
+        }
+        .atril-puentes button:hover { border-color: var(--confluencia); }
+        .atril-puentes small { display: block; font-size: 0.78rem; color: var(--piedra-lt); }
+        .atril-mandos { display: flex; align-items: center; justify-content: space-between; margin-top: 1.2rem; font-size: 0.85rem; color: var(--piedra-lt); }
+        .atril-mandos button {
+            display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 50%; cursor: pointer;
+            border: 1px solid rgba(93,71,58,0.3); background: transparent; color: var(--tinta);
+        }
+        .atril-mandos button:hover { border-color: var(--confluencia); color: var(--confluencia); }
+        .atril-mandos svg { width: 1.1rem; height: 1.1rem; }
+        .atril button:focus-visible { outline: 2px solid var(--confluencia); outline-offset: 2px; }
+
+        /* ── Puente de arcos ── */
+        .puente { padding: 5.5rem 0 5rem; background: linear-gradient(180deg, #1c160f, #1d2430); color: var(--pergamino); scroll-margin-top: 1rem; }
+        .puente-cabecera h2 { color: var(--pergamino); }
+        .puente-cabecera p:last-child { color: rgba(240,232,216,0.75); }
+        .arcos svg { display: block; width: 100%; height: auto; overflow: visible; }
+        .arco-trazo { fill: none; stroke: url(#corriente); stroke-width: 1.6; opacity: 0.55; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s ease, opacity 0.3s ease, stroke-width 0.3s ease; }
+        .arcos.dibujado .arco-trazo { stroke-dashoffset: 0; }
+        .arco.resaltado .arco-trazo { opacity: 1; stroke-width: 2.6; }
+        .arco.activo .arco-trazo { stroke: var(--confluencia-lt); stroke-width: 3.4; opacity: 1; }
+        .arco-toque { fill: none; stroke: transparent; stroke-width: 14; cursor: pointer; }
+        .marca rect { fill: rgba(240,232,216,0.25); }
+        .marca-at.con-puente rect { fill: var(--piedra-lt); }
+        .marca-nt.con-puente rect { fill: var(--cielo-lt); }
+        .marca.marcado rect { fill: var(--confluencia-lt); }
+        .marca text { font-size: 11px; fill: rgba(240,232,216,0.6); font-family: 'Literata', serif; }
+        .marca.marcado text { fill: var(--confluencia-lt); font-weight: 700; }
+        .silencio { stroke: rgba(240,232,216,0.18); stroke-dasharray: 3 5; }
+        .silencio-texto { font-size: 12px; font-style: italic; fill: rgba(240,232,216,0.45); }
+
+        .puente-detalle { max-width: 50rem; margin: 2rem auto 1.6rem; text-align: center; }
+        .puente-figura { font-family: 'Cormorant SC', serif; font-weight: 600; font-size: clamp(1.6rem, 3vw, 2.1rem); color: var(--confluencia-lt); margin-bottom: 1rem; }
+        .orillas { display: grid; grid-template-columns: 1fr 3rem 1fr; align-items: center; }
+        .orilla {
+            display: grid; gap: 0.2rem; text-align: center; font: inherit; cursor: pointer; padding: 1rem;
+            border-radius: 4px; border: 1px solid rgba(240,232,216,0.15); color: var(--pergamino);
+        }
+        .orilla-at { background: rgba(93,71,58,0.45); }
+        .orilla-nt { background: rgba(58,74,95,0.55); }
+        .orilla:hover { border-color: var(--confluencia-lt); }
+        .orilla:focus-visible { outline: 2px solid var(--confluencia-lt); outline-offset: 2px; }
+        .orilla small { font-size: 0.78rem; color: rgba(240,232,216,0.65); }
+        .orilla strong { font-family: 'Cormorant SC', serif; font-size: 1.35rem; }
+        .orilla span { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; font-size: 0.82rem; color: rgba(240,232,216,0.7); }
+        .orilla span svg { width: 0.95rem; height: 0.95rem; }
+        .orillas-union { height: 2px; background: linear-gradient(90deg, var(--piedra-lt), var(--confluencia-lt), var(--cielo-lt)); }
+        .puente-nota { margin-top: 1.1rem; font-size: 1.05rem; color: rgba(240,232,216,0.85); }
+        .puente-lista { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; max-width: 62rem; margin: 0 auto; }
+        .puente-lista button {
+            font: inherit; font-size: 0.86rem; cursor: pointer; padding: 0.35rem 0.8rem; border-radius: 999px;
+            background: transparent; border: 1px solid rgba(240,232,216,0.22); color: rgba(240,232,216,0.8);
+        }
+        .puente-lista button[aria-pressed="true"] { background: var(--confluencia); border-color: var(--confluencia); color: var(--tinta-deep); }
+        .puente-lista button:focus-visible { outline: 2px solid var(--confluencia-lt); outline-offset: 2px; }
+
+        /* ── Río de la revelación ── */
+        .rio { padding: 5.5rem 0 5rem; }
+        .rio-cabecera p:last-child { color: var(--piedra); }
+        .cauce { position: relative; max-width: 60rem; margin: 0 auto; }
+        .cauce-dibujo { position: absolute; left: calc(50% - 60px); top: 0; width: 120px; height: 100%; }
+        .cauce-seco { fill: none; stroke: rgba(93,71,58,0.14); stroke-width: 10; stroke-linecap: round; }
+        .cauce-agua { fill: none; stroke: url(#agua); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1; }
+        .momentos { list-style: none; position: relative; display: grid; gap: 2.2rem; padding: 1rem 0 2rem; }
+        .momento { display: grid; grid-template-columns: 1fr 3rem 1fr; align-items: center; }
+        .momento-texto { grid-column: 1; text-align: right; opacity: 0.35; transform: translateX(-10px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .momento.derecha .momento-texto { grid-column: 3; text-align: left; transform: translateX(10px); }
+        .momento-nodo {
+            grid-column: 2; grid-row: 1; justify-self: center; width: 18px; height: 18px; border-radius: 50%;
+            background: var(--pergamino); border: 3px solid rgba(93,71,58,0.3); transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+        }
+        .momento .momento-texto { grid-row: 1; }
+        .momento.alcanzado .momento-texto { opacity: 1; transform: none; }
+        .momento-at.alcanzado .momento-nodo { background: var(--piedra-lt); border-color: var(--pergamino); box-shadow: 0 0 0 4px rgba(138,106,82,0.25); }
+        .momento-nt.alcanzado .momento-nodo { background: var(--cielo-lt); border-color: var(--pergamino); box-shadow: 0 0 0 4px rgba(92,118,145,0.25); }
+        .momento-fecha { font-size: 0.85rem; color: var(--confluencia); font-weight: 600; }
+        .momento h3 { font-family: 'Cormorant SC', serif; font-weight: 600; font-size: 1.35rem; color: var(--tinta); margin: 0.1rem 0 0.3rem; }
+        .momento p:last-child { font-size: 0.96rem; color: var(--piedra); }
+
+        .seguir { padding: 1rem 0 5rem; }
+        .seguir h2 { text-align: center; margin-bottom: 2rem; }
+
+        @media (max-width: 1000px) {
+            .sala { grid-template-columns: 1fr; }
+            .atril { position: static; order: -1; }
+        }
+        @media (max-width: 700px) {
+            .tabla { flex-wrap: nowrap; overflow-x: auto; padding: 30px 0 6px; scrollbar-width: thin; }
+            .notas-columnas { grid-template-columns: 1fr; }
+            .filtros { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -1rem; padding: 0 1rem; }
+            .filtros button { white-space: nowrap; }
+            .atril { scroll-margin-top: 1rem; }
+            .orillas { grid-template-columns: 1fr; gap: 0.6rem; }
+            .orillas-union { display: none; }
+            /* En el celular el puente se recorre de lado, con su tamaño de lectura. */
+            .arcos { overflow-x: auto; margin: 0 -1rem; padding: 0 1rem; scrollbar-width: thin; }
+            .arcos svg { width: 820px; max-width: none; }
+            .cauce-dibujo { left: -30px; }
+            .momento, .momento.derecha { grid-template-columns: 2.4rem 1fr; }
+            .momento .momento-texto, .momento.derecha .momento-texto { grid-column: 2; text-align: left; transform: none; }
+            .momento-nodo { grid-column: 1; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .corriente { animation: none; }
+            .lomo, .arco-trazo, .momento-texto, .momento-nodo { transition: none; }
+            .arco-trazo { stroke-dashoffset: 0; }
+        }
