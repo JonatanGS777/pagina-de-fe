@@ -260,3 +260,126 @@
             }
         }
     
+
+        /* ══ Rediseño: plano de arquitecto que se recorre y lecturas que iluminan el plano ══ */
+        .unidades { display: inline-flex; border: 1px solid rgba(207,227,240,0.35); border-radius: 999px; overflow: hidden; }
+        .unidades button {
+            font-family: var(--font-mono); font-size: 0.78rem; padding: 0.35rem 0.9rem; cursor: pointer;
+            background: transparent; color: var(--blueprint-ln); border: none;
+        }
+        .unidades button[aria-pressed="true"] { background: var(--gold); color: var(--blueprint-dk); }
+        .unidades button:focus-visible { outline: 2px solid var(--gold-light); outline-offset: -2px; }
+        .unidades-hero { margin-top: 1.2rem; }
+
+        .recorrido { scroll-margin-top: 70px; }
+        .mesa-plano {
+            display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-areas: "plano ficha" "pasos ficha";
+            column-gap: 2rem; row-gap: 0.8rem; align-items: start; margin-top: 2rem;
+        }
+        .mesa-plano > * { min-width: 0; }
+        .plano-marco { grid-area: plano; }
+        .ficha { grid-area: ficha; }
+        .pasos-recorrido { grid-area: pasos; }
+        .plano-marco { background: var(--blueprint); padding: 1rem; border: 1px solid var(--blueprint-dk); box-shadow: 0 20px 40px -24px rgba(8,41,67,0.7); }
+        .plano-barra { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; }
+        .caminar {
+            display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+            padding: 0.45rem 0.9rem; background: var(--gold); color: var(--blueprint-dk); border: none; border-radius: 2px;
+        }
+        .caminar:disabled { opacity: 0.5; cursor: default; }
+        .caminar svg { width: 1rem; height: 1rem; }
+        .caminar:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+
+        .plano { display: block; width: 100%; height: auto; }
+        .cuadricula { stroke: rgba(207,227,240,0.08); stroke-width: 1; }
+        .muro { fill: rgba(207,227,240,0.05); stroke: var(--blueprint-ln); stroke-width: 1.6; }
+        .atrio { stroke-dasharray: 6 4; stroke-width: 1.2; fill: transparent; }
+        .portico { fill: rgba(207,227,240,0.08); }
+        .debir { fill: rgba(224,196,105,0.1); }
+        .pieza { fill: rgba(207,227,240,0.15); stroke: var(--blueprint-ln); stroke-width: 1.2; }
+        .pieza.bronce { fill: rgba(196,140,80,0.25); stroke: #e3b37a; }
+        .pieza.oro { fill: rgba(224,196,105,0.55); stroke: var(--gold-light); }
+        .pieza-interior { fill: none; stroke: rgba(227,179,122,0.6); stroke-width: 1; }
+        .pieza-interior.agua { fill: rgba(140,190,220,0.3); }
+        .columna { fill: var(--blueprint-dk); stroke: var(--gold-light); stroke-width: 2; }
+        .velo { stroke: #c98a8a; stroke-width: 3; stroke-dasharray: 100; transition: stroke-dasharray 0.9s ease, opacity 0.9s ease; }
+        .velo.rasgado { stroke-dasharray: 38 24; }
+        .rotulo { font-family: var(--font-mono); font-size: 12px; fill: var(--blueprint-ln); letter-spacing: 0.04em; pointer-events: none; }
+        .rotulo.chico { font-size: 10px; fill: rgba(207,227,240,0.8); }
+        .cotas line { stroke: var(--gold-light); stroke-width: 1; }
+        .cotas text { font-family: var(--font-mono); font-size: 11px; fill: var(--gold-light); }
+        .rosa path { fill: var(--gold-light); }
+        .rosa text { font-family: var(--font-mono); font-size: 10px; fill: var(--gold-light); }
+
+        .zona.interactiva { cursor: pointer; outline: none; }
+        .zona.interactiva:hover .muro, .zona.interactiva:hover .pieza { stroke: var(--gold-light); }
+        .zona.interactiva:focus-visible .muro, .zona.interactiva:focus-visible .pieza { stroke: #fff; stroke-width: 2.6; }
+        .zona.elegida .muro { stroke: var(--gold-light); stroke-width: 2.6; fill: rgba(224,196,105,0.14); }
+        .zona.elegida .pieza { stroke: #fff; filter: drop-shadow(0 0 4px rgba(224,196,105,0.9)); }
+        .zona.elegida .rotulo { fill: var(--gold-light); }
+
+        .caminante { transition: transform 1.1s cubic-bezier(0.45, 0, 0.2, 1); pointer-events: none; }
+        .caminante-halo { fill: rgba(224,196,105,0.25); animation: latido 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+        .caminante-punto { fill: var(--gold-light); stroke: var(--blueprint-dk); stroke-width: 2; }
+        @keyframes latido { 50% { transform: scale(1.5); opacity: 0.4; } }
+
+        .pasos-recorrido { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; background: var(--blueprint); padding: 0.6rem; }
+        .pasos-recorrido button {
+            display: grid; grid-template-columns: 3rem 1fr; gap: 0.5rem; align-items: center; width: 100%; text-align: left; cursor: pointer;
+            font-family: var(--font-body); font-size: 0.82rem; line-height: 1.25; padding: 0.3rem; color: var(--blueprint-ln);
+            background: rgba(8,41,67,0.6); border: 1px solid rgba(207,227,240,0.15);
+        }
+        .pasos-recorrido img { width: 3rem; height: 2.2rem; object-fit: cover; opacity: 0.6; }
+        .pasos-recorrido button.pasado img { opacity: 0.85; }
+        .pasos-recorrido button[aria-current="step"] { border-color: var(--gold-light); background: rgba(224,196,105,0.15); }
+        .pasos-recorrido button[aria-current="step"] img { opacity: 1; }
+        .pasos-recorrido button:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 1px; }
+
+        .ficha { position: sticky; top: 5.5rem; animation: aparecer 0.45s ease both; }
+        .ficha-lamina { margin-bottom: 1rem; }
+        .ficha-lamina img { aspect-ratio: 4 / 3; object-fit: cover; }
+        .ficha .component-title { font-size: 2rem; margin-bottom: 0.2rem; }
+        .ficha .component-desc, .ficha .component-sym { margin-top: 1rem; }
+        .ficha-mandos { display: flex; align-items: center; justify-content: space-between; margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--paper-dk); }
+        .ficha-mandos button {
+            display: grid; place-items: center; width: 2.4rem; height: 2.4rem; cursor: pointer; border-radius: 50%;
+            border: 1px solid var(--blueprint); background: transparent; color: var(--blueprint);
+        }
+        .ficha-mandos button:disabled { opacity: 0.3; cursor: default; }
+        .ficha-mandos button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+        .ficha-mandos svg { width: 1.1rem; height: 1.1rem; }
+        .ficha .component-3d-link { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0; }
+        .ficha .component-3d-link svg { width: 1rem; height: 1rem; }
+        @keyframes aparecer { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+        .lecturas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.4rem; text-align: left; margin-bottom: 2.4rem; }
+        .lecturas-plano { position: sticky; top: 6rem; align-self: start; background: var(--blueprint-dk); padding: 0.8rem; border: 1px solid rgba(207,227,240,0.15); }
+        .lecturas-pie { font-family: var(--font-mono); font-size: 0.78rem; color: var(--gold-light); margin-top: 0.6rem; }
+        .lecturas-lista { list-style: none; display: grid; gap: 1rem; padding: 10vh 0; }
+        .lecturas-lista .typology-card { border: 1px solid rgba(207,227,240,0.12); opacity: 0.55; transition: opacity 0.4s ease, border-color 0.4s ease; }
+        .lecturas-lista .typology-card.activa { opacity: 1; border-color: var(--gold-light); }
+        .lectura-boton { display: block; width: 100%; text-align: left; background: none; border: none; cursor: pointer; padding: 0; color: inherit; }
+        .lectura-boton:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 4px; }
+
+        .plano.enfoque-luz .muro, .plano.enfoque-luz .pieza, .plano.enfoque-luz .columna, .plano.enfoque-luz .rotulo, .plano.enfoque-luz .velo { opacity: 0.12; transition: opacity 1.2s ease; }
+        .plano .muro, .plano .pieza, .plano .rotulo { transition: opacity 0.6s ease, stroke 0.3s ease, fill 0.3s ease; }
+        .plano.enfoque-hekal .hekal, .plano.enfoque-debir .debir { stroke: var(--gold-light); stroke-width: 2.6; fill: rgba(224,196,105,0.18); }
+        .plano.enfoque-conjunto .muro { stroke: var(--gold-light); }
+        .casa.resplandor .muro { stroke: var(--gold-light); stroke-width: 2.6; fill: rgba(224,196,105,0.16); }
+        .gloria { pointer-events: none; animation: brillar 3s ease-in-out infinite; }
+        .gloria.total { animation: none; opacity: 0.85; }
+        @keyframes brillar { 50% { opacity: 0.6; } }
+
+        @media (max-width: 960px) {
+            .mesa-plano { grid-template-columns: 1fr; grid-template-areas: "plano" "ficha" "pasos"; }
+            .lecturas { grid-template-columns: 1fr; }
+            .plano-lienzo { overflow-x: auto; scrollbar-width: thin; }
+            .plano-lienzo .plano { min-width: 620px; }
+            .ficha, .lecturas-plano { position: static; }
+            .lecturas-plano { position: sticky; top: 4.5rem; z-index: 2; }
+            .lecturas-lista { padding: 1rem 0; }
+            .pasos-recorrido { grid-template-columns: 1fr 1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .caminante, .velo, .ficha, .gloria, .caminante-halo { transition: none; animation: none; }
+        }
