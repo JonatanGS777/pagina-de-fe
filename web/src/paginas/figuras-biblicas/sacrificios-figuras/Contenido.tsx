@@ -1,6 +1,10 @@
 // Convertido de page/Figuras Bíblicas/sacrificios-figuras.html con web/herramientas/convertir.py.
 // Desde aquí se edita a mano: ya no se vuelve a generar.
+// Rediseño: altar con el reparto de cada sacrificio, «una vez para siempre» y un índice flotante.
+import { Altar } from './Altar'
 import type { EstadoReveal } from './estado'
+import { Indice } from './Indice'
+import { UnaVez } from './UnaVez'
 
 export function Contenido({ p }: { p: EstadoReveal }) {
   return (
@@ -114,135 +118,7 @@ export function Contenido({ p }: { p: EstadoReveal }) {
               Cada sacrificio revelaba un aspecto específico de la obra redentora que Cristo cumpliría perfectamente en la cruz.
             </p>
           </div>
-          <div className="offering-grid">
-            <div className={`offering-card reveal${p.v.visto('r-2') ? ' visible' : ''}`} ref={p.v.observar('r-2')}>
-              <div className="offering-head">
-                <div className="offering-icon">
-                  <svg className="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" />
-                  </svg>
-                </div>
-                <h3 className="offering-title">
-                  El holocausto
-                </h3>
-              </div>
-              <p className="offering-desc">
-                El holocausto (heb.{" "}
-                <em>
-                  olah
-                </em>
-                , "lo que asciende") era una ofrenda totalmente consumida por el fuego, simbolizando la entrega total y la propiciación perfecta.
-              </p>
-              <div className="offering-highlight">
-                "Cristo nos amó y se entregó a sí mismo por nosotros, ofrenda y sacrificio a Dios en olor fragante."
-              </div>
-              <p className="offering-desc">
-                Prefigura a Cristo en su entrega absoluta al Padre y su carácter de sacrificio propiciatorio aceptable. La completa consunción simbolizaba dedicación total a Dios.
-              </p>
-              <div className="offering-ref">
-                Levítico 1:3–4, 9 · Efesios 5:2
-              </div>
-            </div>
-            <div className={`offering-card reveal${p.v.visto('r-3') ? ' visible' : ''}`} ref={p.v.observar('r-3')}>
-              <div className="offering-head">
-                <div className="offering-icon">
-                  <svg className="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3" />
-                    <path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" />
-                    <path d="M5 21h14" />
-                  </svg>
-                </div>
-                <h3 className="offering-title">
-                  La ofrenda vegetal
-                </h3>
-              </div>
-              <p className="offering-desc">
-                Compuesta de harina fina, aceite e incienso, sin levadura ni miel. Representaba la vida perfecta sin corrupción, ofrecida como tributo de gratitud.
-              </p>
-              <div className="offering-highlight">
-                "Yo soy el pan de vida; el que a mí viene nunca tendrá hambre."
-              </div>
-              <p className="offering-desc">
-                Prefigura a Cristo en su humanidad perfecta y su ofrecimiento como pan de vida. La ausencia de levadura apunta a la vida sin pecado de Cristo.
-              </p>
-              <div className="offering-ref">
-                Levítico 2:1–3 · Juan 6:35
-              </div>
-            </div>
-            <div className={`offering-card reveal${p.v.visto('r-4') ? ' visible' : ''}`} ref={p.v.observar('r-4')}>
-              <div className="offering-head">
-                <div className="offering-icon">
-                  <svg className="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762" />
-                  </svg>
-                </div>
-                <h3 className="offering-title">
-                  El sacrificio de paz
-                </h3>
-              </div>
-              <p className="offering-desc">
-                Una comida sagrada compartida entre Dios, el sacerdote y el oferente, simbolizando la paz y comunión restaurada.
-              </p>
-              <div className="offering-highlight">
-                "Justificados por la fe, tenemos paz para con Dios por medio de nuestro Señor Jesucristo."
-              </div>
-              <p className="offering-desc">
-                Tipifica a Cristo como nuestro pacificador y mediador de comunión, quien nos reconcilió con el Padre mediante su sangre.
-              </p>
-              <div className="offering-ref">
-                Levítico 3:1–5 · Romanos 5:1
-              </div>
-            </div>
-            <div className={`offering-card reveal${p.v.visto('r-5') ? ' visible' : ''}`} ref={p.v.observar('r-5')}>
-              <div className="offering-head">
-                <div className="offering-icon">
-                  <svg className="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
-                  </svg>
-                </div>
-                <h3 className="offering-title">
-                  Sacrificio por el pecado
-                </h3>
-              </div>
-              <p className="offering-desc">
-                Ofrenda expiatoria para pecados involuntarios, donde el inocente cargaba con la culpa de otros mediante la imposición de manos.
-              </p>
-              <div className="offering-highlight">
-                "Jehová cargó en él el pecado de todos nosotros."
-              </div>
-              <p className="offering-desc">
-                El tipo más claro de la muerte expiatoria de Cristo como nuestro sustituto penal, llevando nuestros pecados en su cuerpo.
-              </p>
-              <div className="offering-ref">
-                Levítico 4:3–7 · Isaías 53:6
-              </div>
-            </div>
-            <div className={`offering-card reveal${p.v.visto('r-6') ? ' visible' : ''}`} ref={p.v.observar('r-6')}>
-              <div className="offering-head">
-                <div className="offering-icon">
-                  <svg className="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10" />
-                    <path d="m9 12 2 2 4-4" />
-                  </svg>
-                </div>
-                <h3 className="offering-title">
-                  Ofrenda por la culpa
-                </h3>
-              </div>
-              <p className="offering-desc">
-                Sacrificio de restitución que requería no solo la ofrenda, sino también la reparación del daño más un 20 % adicional.
-              </p>
-              <div className="offering-highlight">
-                "Vino a dar su vida en rescate por muchos."
-              </div>
-              <p className="offering-desc">
-                Prefigura a Cristo como quien satisface completamente las deudas del pecado y restaura lo que fue quebrantado.
-              </p>
-              <div className="offering-ref">
-                Levítico 5:14–6:7 · Marcos 10:45
-              </div>
-            </div>
-          </div>
+          <Altar />
         </section>
         <div className={`verse-slab reveal${p.v.visto('r-7') ? ' visible' : ''}`} ref={p.v.observar('r-7')}>
           <p className="verse-slab-text">
@@ -627,6 +503,7 @@ export function Contenido({ p }: { p: EstadoReveal }) {
             </p>
           </div>
         </section>
+        <UnaVez />
         <section className={`block reveal${p.v.visto('r-30') ? ' visible' : ''}`} ref={p.v.observar('r-30')}>
           <div className="section-header">
             <span className="section-badge">
@@ -975,6 +852,7 @@ export function Contenido({ p }: { p: EstadoReveal }) {
           </p>
         </div>
       </section>
+      <Indice />
       <footer className="site-footer">
         <div className="footer-grid">
           <div>
