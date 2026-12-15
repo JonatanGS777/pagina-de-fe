@@ -1,0 +1,428 @@
+/* Acceso «Lámpara a mis pies»: una lámpara de aceite alumbra el camino de
+   piedras que lleva a la entrada. Salmos 119:105. */
+
+:root {
+    --noche: #140d07;        /* cuarto sin luz */
+    --barro: #8a5430;        /* lámpara de barro */
+    --llama: #ffd77a;        /* luz de la llama */
+    --pergamino: #f1e4c6;    /* texto principal */
+    --ceniza: #c2ae8a;       /* texto secundario */
+    --piedra: #3b2e22;       /* piedra en sombra */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--noche);
+    color: var(--pergamino);
+    font-family: 'Lato', sans-serif;
+    font-weight: 400;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+
+.escena {
+    --inclina-x: 0;
+    --inclina-y: 0;
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* La luz de la lámpara: cae desde arriba sobre el camino y se inclina un
+   poco hacia el puntero. */
+.resplandor {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 34rem 46rem at calc(50% + var(--inclina-x) * 4rem) calc(10rem + var(--inclina-y) * 2rem),
+            rgba(255, 196, 110, 0.2), rgba(255, 170, 80, 0.06) 45%, transparent 70%),
+        radial-gradient(circle 14rem at calc(50% + var(--inclina-x) * 2rem) 9rem,
+            rgba(255, 214, 140, 0.18), transparent 70%);
+    opacity: 0;
+    animation: encender 1.6s ease-out 0.3s forwards;
+}
+
+.firma {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem clamp(1.25rem, 4vw, 2.5rem);
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--ceniza);
+}
+
+.firma img {
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 215, 122, 0.35);
+}
+
+.camino {
+    position: relative;
+    flex: 1;
+    width: min(92%, 34rem);
+    margin: 0 auto;
+    padding: 1rem 0 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* ── Lámpara ── */
+.lampara {
+    width: clamp(9rem, 26vw, 12rem);
+    margin-bottom: 1.25rem;
+    transform: translateX(calc(var(--inclina-x) * 0.4rem));
+}
+
+.lampara svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+}
+
+.llama {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation:
+        prender 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.3) 0.2s both,
+        titilar 2.8s ease-in-out 1s infinite;
+}
+
+.halo {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: respirar 2.8s ease-in-out 1s infinite;
+}
+
+/* ── Versículo ── */
+.versiculo {
+    margin-bottom: 2.75rem;
+    opacity: 0;
+    animation: aparecer 1s ease-out 0.6s forwards;
+}
+
+.versiculo blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(1.65rem, 4.6vw, 2.3rem);
+    line-height: 1.25;
+    color: var(--pergamino);
+    text-wrap: balance;
+}
+
+.versiculo figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--llama);
+}
+
+/* ── Camino de piedras ── */
+.piedras {
+    list-style: none;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin-bottom: 2.75rem;
+}
+
+.piedras li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-align: left;
+    width: fit-content;
+    max-width: 100%;
+    /* Se encienden una tras otra, de la lámpara hacia la entrada. */
+    animation: alumbrar 0.9s ease-out calc(1.1s + var(--orden) * 0.28s) both;
+}
+
+.piedras li:nth-child(1) { margin-left: 8%; }
+.piedras li:nth-child(2) { margin-left: 26%; }
+.piedras li:nth-child(3) { margin-left: 4%; }
+.piedras li:nth-child(4) { margin-left: 20%; }
+
+.piedra {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 3.4rem;
+    height: 2.7rem;
+    border-radius: 48% 52% 44% 56% / 56% 46% 54% 44%;
+    background:
+        radial-gradient(ellipse at 40% 25%, rgba(255, 224, 170, 0.35), transparent 60%),
+        linear-gradient(160deg, #6e5438, var(--piedra));
+    box-shadow:
+        inset 0 -3px 6px rgba(0, 0, 0, 0.45),
+        0 6px 14px -6px rgba(0, 0, 0, 0.9);
+    color: var(--llama);
+}
+
+.piedras li:nth-child(2) .piedra { border-radius: 56% 44% 52% 48% / 44% 58% 42% 56%; }
+.piedras li:nth-child(3) .piedra { border-radius: 42% 58% 60% 40% / 52% 48% 52% 48%; }
+.piedras li:nth-child(4) .piedra { border-radius: 52% 48% 40% 60% / 60% 40% 60% 40%; }
+
+.piedra svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.piedra-texto {
+    font-size: 1rem;
+    color: var(--pergamino);
+}
+
+/* ── Entrada ── */
+.umbral-acceso {
+    width: 100%;
+    opacity: 0;
+    animation: aparecer 0.9s ease-out 2.2s forwards;
+}
+
+.umbral-acceso h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: clamp(2rem, 5vw, 2.6rem);
+    line-height: 1.1;
+    color: var(--pergamino);
+    margin-bottom: 0.75rem;
+}
+
+.umbral-acceso > p:first-of-type {
+    color: var(--ceniza);
+    font-size: 1rem;
+    max-width: 30rem;
+    margin: 0 auto 1.75rem;
+}
+
+.boton-google {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-width: min(100%, 19rem);
+    padding: 1rem 1.75rem;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #ffe3a3, #f0bd5c);
+    color: #2a1909;
+    font: 700 1.02rem 'Lato', sans-serif;
+    cursor: pointer;
+    box-shadow:
+        0 0 0 1px rgba(255, 236, 190, 0.6) inset,
+        0 0 40px -6px rgba(255, 196, 100, 0.55);
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.boton-google:hover:not(:disabled) {
+    box-shadow:
+        0 0 0 1px rgba(255, 236, 190, 0.8) inset,
+        0 0 60px -4px rgba(255, 196, 100, 0.8);
+}
+
+.boton-google:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.boton-google:disabled {
+    cursor: progress;
+}
+
+.boton-google:focus-visible,
+.enlace-admin:focus-visible,
+.pie-acceso a:focus-visible {
+    outline: 2px solid var(--llama);
+    outline-offset: 4px;
+}
+
+.marca-google,
+.boton-google .girando {
+    width: 1.3rem;
+    height: 1.3rem;
+}
+
+.girando {
+    animation: girar 1s linear infinite;
+}
+
+.aviso-error {
+    min-height: 1.6em;
+    margin-top: 0.9rem;
+    color: #ffb59a;
+    font-size: 0.95rem;
+}
+
+.enlace-admin {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.75rem;
+    color: var(--ceniza);
+    font-size: 0.9rem;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(194, 174, 138, 0.35);
+    padding-bottom: 2px;
+}
+
+.enlace-admin:hover {
+    color: var(--pergamino);
+}
+
+.enlace-admin svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+.pie-acceso {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.75rem;
+    padding: 1.5rem 1rem 2rem;
+    font-size: 0.88rem;
+    color: #9c8b6e;
+}
+
+.pie-acceso a {
+    color: var(--ceniza);
+    text-decoration: none;
+}
+
+.pie-acceso a:hover {
+    color: var(--pergamino);
+}
+
+/* ── Al entrar: la llama crece hasta llenar la pantalla ── */
+.llenado {
+    position: fixed;
+    left: 50%;
+    top: 9rem;
+    width: 6rem;
+    height: 6rem;
+    margin: -3rem 0 0 -3rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff6df 0%, #f6dfae 45%, #e9c27a 100%);
+    transform: scale(0);
+    pointer-events: none;
+    z-index: 10;
+}
+
+.entrando .llenado {
+    transition: transform 1.2s cubic-bezier(0.7, 0, 0.3, 1);
+    transform: scale(40);
+}
+
+.bienvenida {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    z-index: 11;
+    pointer-events: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    color: #3a2410;
+    opacity: 0;
+}
+
+.entrando .bienvenida {
+    transition: opacity 0.5s ease 0.7s;
+    opacity: 1;
+}
+
+.entrando .llama {
+    animation: crecer 1s ease-in forwards;
+}
+
+@keyframes encender {
+    to { opacity: 1; }
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes prender {
+    from { transform: scale(0.1, 0.05); opacity: 0; }
+    to { transform: none; opacity: 1; }
+}
+
+@keyframes titilar {
+    0%, 100% { transform: scale(1, 1) skewX(0deg); }
+    25% { transform: scale(0.96, 1.05) skewX(-2deg); }
+    50% { transform: scale(1.03, 0.97) skewX(1.5deg); }
+    75% { transform: scale(0.98, 1.03) skewX(-1deg); }
+}
+
+@keyframes respirar {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.08); opacity: 0.85; }
+}
+
+@keyframes alumbrar {
+    from { opacity: 0.25; filter: brightness(0.5); }
+    to { opacity: 1; filter: none; }
+}
+
+@keyframes crecer {
+    to { transform: scale(2.4, 3); }
+}
+
+@keyframes girar {
+    to { transform: rotate(360deg); }
+}
+
+@media (max-width: 520px) {
+    .piedras li:nth-child(n) {
+        margin-left: 0;
+    }
+
+    .piedras li:nth-child(even) {
+        margin-left: 1.5rem;
+    }
+
+    .piedra-texto {
+        font-size: 0.95rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .resplandor,
+    .versiculo,
+    .piedras li,
+    .umbral-acceso,
+    .llama,
+    .halo,
+    .girando {
+        animation: none;
+        opacity: 1;
+    }
+
+    .entrando .llenado {
+        transition: none;
+        transform: scale(40);
+    }
+
+    .entrando .bienvenida {
+        transition: none;
+    }
+}
