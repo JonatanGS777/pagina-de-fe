@@ -262,3 +262,141 @@
             }
         }
     
+
+        /* ══ Rediseño: campamento, camino del sacerdote en vista lateral y lecturas deslizables ══ */
+        .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+        /* Campamento de Números 2 */
+        .campamento { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 3rem; align-items: center; padding: 4.5rem 0 2rem; }
+        .campamento-texto p { color: var(--text-muted); line-height: 1.7; margin: 1.2rem 0; }
+        .campamento-ficha { background: #fffaf0; border-left: 4px solid var(--gold); padding: 1.1rem 1.3rem; margin: 1.4rem 0; min-height: 9rem; }
+        .campamento-ficha h3 { font-family: var(--font-display); font-size: 1.5rem; color: var(--blueprint); }
+        .campamento-ficha p { margin: 0.4rem 0 0; color: var(--ink); }
+        .campamento-ficha .campamento-ref { font-family: var(--font-mono); font-size: 0.78rem; color: var(--cedar); }
+        .campamento-mapa { width: 100%; height: auto; }
+        .arena { fill: #ecd9b4; stroke: #c9a56a; stroke-width: 1; }
+        .carpa { fill: #d2b07a; stroke: #8d6a3b; stroke-width: 1.3; transition: fill 0.25s ease; }
+        .tribu { font-family: var(--font-body); font-size: 13px; fill: var(--ink); pointer-events: none; }
+        .estandarte { fill: var(--cedar); }
+        .grupo-tribus, .levitas, .centro { cursor: pointer; outline: none; }
+        .grupo-tribus:hover .carpa, .grupo-tribus.activo .carpa { fill: var(--gold-light); stroke: var(--cedar); }
+        .grupo-tribus:focus-visible .carpa, .levitas:focus-visible circle, .centro:focus-visible .atrio-mini { stroke: var(--blueprint); stroke-width: 3; }
+        .levitas circle { fill: #f6efe1; stroke: var(--blueprint); stroke-width: 1.4; transition: fill 0.25s ease; }
+        .levitas:hover circle, .levitas.activo circle { fill: var(--blueprint-ln); stroke-width: 2.4; }
+        .atrio-mini { fill: #f8f1e1; stroke: var(--blueprint); stroke-width: 1.5; }
+        .tienda-mini { fill: var(--blueprint); }
+        .puerta-mini { fill: var(--cedar); }
+        .centro.activo .atrio-mini { stroke: var(--gold); stroke-width: 3; }
+        .rosa-vientos circle { fill: rgba(255,250,240,0.85); stroke: var(--cedar); stroke-width: 1; }
+        .rosa-vientos .aguja-ns { fill: var(--blueprint); }
+        .rosa-vientos .aguja-eo { fill: var(--gold); }
+        .rosa-vientos text { font-family: var(--font-mono); font-size: 11px; font-weight: 600; fill: var(--cedar); }
+        .vista-norte {
+            position: absolute; top: 0.6rem; left: 0.8rem; margin: 0; padding: 0.25rem 0.6rem;
+            font-family: var(--font-mono); font-size: 0.72rem; color: var(--blueprint-dk); background: rgba(255,250,240,0.8);
+        }
+
+        /* Camino del sacerdote */
+        .camino { padding: 3rem 0 2rem; scroll-margin-top: 4rem; }
+        .camino-cabecera { text-align: center; max-width: 46rem; margin: 0 auto 2rem; }
+        .escenario { position: relative; }
+        .escena-lateral {
+            position: sticky; top: 4.4rem; z-index: 5; height: min(44vh, 400px);
+            border: 1px solid var(--blueprint-dk); box-shadow: 0 18px 30px -22px rgba(11,41,39,0.8); overflow: hidden; background: #f3d7a3;
+        }
+        .escena-lateral svg { display: block; width: 100%; height: 100%; }
+        .paneo { transition: transform 1.1s cubic-bezier(0.45, 0, 0.2, 1); }
+        .duna { fill: #e2b878; opacity: 0.6; }
+        .suelo { fill: #d9b27a; }
+        .cerca { fill: rgba(255,252,243,0.82); stroke: #c9b48c; }
+        .poste { stroke: #8d6a3b; stroke-width: 3; }
+        .puerta-atrio { fill: url(#cielo-desierto); stroke: none; }
+        .puerta-atrio { fill: #6f5aa0; opacity: 0.85; }
+        .bronce { fill: #b07a45; stroke: #6d4724; stroke-width: 2; }
+        .cuernos { fill: none; stroke: #6d4724; stroke-width: 2; }
+        .fuego { fill: none; stroke: #e0662e; stroke-width: 4; stroke-linecap: round; animation: llamear 1.4s ease-in-out infinite alternate; }
+        .interior { fill: #4a3a24; }
+        .adentro .interior { fill: #5a4628; }
+        .tabla-oro { stroke: #c9a24e; stroke-width: 2; opacity: 0.75; }
+        .cubierta { fill: none; stroke-width: 6; stroke-linejoin: round; transition: opacity 0.5s ease, transform 0.5s ease; }
+        .cubierta.quitada { opacity: 0; transform: translateY(-18px); }
+        .cortina-entrada { fill: #6f5aa0; }
+        .candelero line, .candelero path { fill: none; stroke: #e2c16c; stroke-width: 3; }
+        .llama { fill: #fff0a8; filter: drop-shadow(0 0 4px #ffd35c); }
+        .oro { fill: #d9b34f; stroke: #8d6a2b; stroke-width: 1.5; }
+        .panes { fill: #e9cf9a; }
+        .humo { fill: none; stroke: rgba(255,255,255,0.6); stroke-width: 3; stroke-linecap: round; animation: subir 2.4s ease-in-out infinite; }
+        .velo { fill: #4a6fa5; }
+        .querubines { fill: none; stroke: #f2d982; stroke-width: 3; }
+        .gloria { fill: rgba(255,240,180,0.35); filter: blur(6px); }
+        .sacerdote { transition: transform 1.1s cubic-bezier(0.45, 0, 0.2, 1); }
+        .tunica { fill: #fbf7ec; stroke: #b9ab8f; stroke-width: 1.5; }
+        .cinto { fill: #4a6fa5; }
+        .cabeza { fill: #c79a76; }
+        .mitra { fill: #fbf7ec; stroke: #b9ab8f; }
+        .pierna { stroke: #7c5b3f; stroke-width: 5; stroke-linecap: round; transform-box: fill-box; transform-origin: top center; }
+        .sacerdote.caminando .pierna-a { animation: paso 0.35s ease-in-out infinite alternate; }
+        .sacerdote.caminando .pierna-b { animation: paso 0.35s ease-in-out infinite alternate-reverse; }
+        @keyframes paso { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+        @keyframes llamear { to { transform: translateY(-4px); opacity: 0.7; } }
+        @keyframes subir { 50% { transform: translateY(-6px); opacity: 0.4; } }
+
+        .estaciones { position: absolute; left: 0; right: 0; bottom: 0.6rem; list-style: none; display: flex; justify-content: center; gap: 0.4rem; }
+        .estaciones button { width: 0.8rem; height: 0.8rem; border-radius: 50%; border: 2px solid var(--blueprint); background: rgba(255,250,240,0.9); cursor: pointer; padding: 0; }
+        .estaciones button.pasada { background: var(--gold); }
+        .estaciones button[aria-current="step"] { background: var(--blueprint); transform: scale(1.3); }
+        .estaciones button:focus-visible { outline: 2px solid var(--blueprint); outline-offset: 2px; }
+
+        .fichas { display: grid; gap: 2rem; padding: 2.5rem 0 25vh; }
+        .ficha-estacion {
+            display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 2rem; align-items: start;
+            padding: 1.6rem; background: #fffaf0; border: 1px solid var(--paper-dk); opacity: 0.45; transition: opacity 0.5s ease, border-color 0.5s ease;
+        }
+        .ficha-estacion.activa { opacity: 1; border-color: var(--gold); box-shadow: 0 16px 30px -24px rgba(11,41,39,0.7); }
+        .ficha-estacion .plate img { aspect-ratio: 4 / 3; object-fit: cover; }
+        .ficha-texto .component-title { margin-bottom: 0.2rem; }
+        .ficha-texto .component-desc, .ficha-texto .component-sym { margin-top: 1rem; }
+        .enlaces-3d { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
+        .enlaces-3d .component-3d-link { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0; }
+        .enlaces-3d svg { width: 1rem; height: 1rem; }
+
+        .capas { margin-top: 1.2rem; padding: 1rem; background: rgba(23,63,58,0.06); border: 1px dashed rgba(23,63,58,0.3); }
+        .capas h4 { display: flex; align-items: center; gap: 0.4rem; }
+        .capas h4 svg { width: 1rem; height: 1rem; }
+        .capas-ayuda { font-size: 0.88rem; color: var(--text-muted); margin: 0.3rem 0 0.7rem; }
+        .capas ol { list-style: none; display: grid; gap: 0.35rem; }
+        .capas button {
+            display: flex; gap: 0.7rem; align-items: center; width: 100%; text-align: left; cursor: pointer; font: inherit;
+            padding: 0.45rem 0.6rem; background: #fffaf0; border: 1px solid var(--paper-dk);
+        }
+        .capas button[aria-pressed="false"] { opacity: 0.5; text-decoration: line-through; }
+        .capas button:focus-visible { outline: 2px solid var(--blueprint); outline-offset: 2px; }
+        .capas i { width: 1rem; height: 1rem; border-radius: 2px; flex-shrink: 0; }
+        .capas small { display: block; font-size: 0.8rem; color: var(--text-muted); }
+
+        /* Lecturas deslizables */
+        .mazo { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.8rem; align-items: center; margin-top: 2.2rem; }
+        .mazo-fila { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: min(28rem, 82%); gap: 1.2rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0.4rem; text-align: left; }
+        .mazo-fila::-webkit-scrollbar { display: none; }
+        .mazo-fila:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+        .mazo-fila .typology-card { scroll-snap-align: center; border: 1px solid rgba(223,236,230,0.14); transition: border-color 0.3s ease, transform 0.3s ease; }
+        .mazo-fila .typology-card.actual { border-color: var(--gold-light); }
+        .mazo-flecha { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; cursor: pointer; border: 1px solid var(--gold-light); background: transparent; color: var(--gold-light); }
+        .mazo-flecha:disabled { opacity: 0.3; cursor: default; }
+        .mazo-flecha svg { width: 1.2rem; height: 1.2rem; }
+        .mazo-flecha:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+        .mazo-puntos { display: flex; justify-content: center; gap: 0.5rem; margin: 1.2rem 0 1.8rem; }
+        .mazo-puntos button { width: 0.6rem; height: 0.6rem; border-radius: 50%; border: 1px solid var(--gold-light); background: transparent; cursor: pointer; padding: 0; }
+        .mazo-puntos button[aria-pressed="true"] { background: var(--gold-light); }
+
+        @media (max-width: 900px) {
+            .campamento { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 3rem; }
+            .ficha-estacion { grid-template-columns: 1fr; gap: 1rem; padding: 1rem; }
+            .escena-lateral { height: 30vh; top: 4rem; }
+            .mazo { grid-template-columns: 1fr; }
+            .mazo-flecha { display: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .paneo, .sacerdote, .cubierta, .ficha-estacion { transition: none; }
+            .fuego, .humo, .sacerdote.caminando .pierna-a, .sacerdote.caminando .pierna-b { animation: none; }
+        }
