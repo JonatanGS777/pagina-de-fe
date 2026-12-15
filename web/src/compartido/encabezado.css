@@ -5,9 +5,11 @@ nav .grupo-actual > a {
     color: var(--franja-acento, currentColor);
 }
 
-nav .grupo-actual > a::after {
-    width: 100% !important;
-    background: var(--franja-acento, currentColor) !important;
+@media (min-width: 769px) {
+    nav .grupo-actual > a::after {
+        width: 100% !important;
+        background: var(--franja-acento, currentColor) !important;
+    }
 }
 
 .franja-seccion {
@@ -76,5 +78,37 @@ nav .grupo-actual > a::after {
 
     .franja-contenido {
         padding: 0;
+    }
+}
+
+/* En el celular el menú se escondía a la derecha, fuera de la pantalla, y dejaba deslizar la
+   página de lado. Ahora queda dentro y se recorta hasta que se abre. */
+@media (max-width: 768px) {
+    header nav {
+        right: 0;
+        clip-path: inset(0 0 0 100%);
+        visibility: hidden;
+        transition: clip-path 0.3s ease, visibility 0.3s;
+    }
+
+    header nav.active {
+        clip-path: inset(0);
+        visibility: visible;
+    }
+
+    /* El «+» de cada grupo heredaba el subrayado de escritorio y se veía como una bola dorada. */
+    header nav .menu-item-has-children > a::after {
+        position: static !important;
+        background: none !important;
+        width: 22px !important;
+        height: 22px !important;
+        flex-shrink: 0;
+    }
+
+    /* Una lista cerrada no debe dejar una franja oscura vacía. */
+    header nav .menu-item-has-children:not(.active) > .sub-menu {
+        padding-top: 0;
+        padding-bottom: 0;
+        border: none;
     }
 }
