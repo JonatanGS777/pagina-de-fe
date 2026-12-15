@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { guardarFavoritas, leerFavoritas } from './favoritas'
 import { useVistos } from '@/compartido/useVistos'
 import { Contenido } from './Contenido'
 import { ESCENAS, type Escena } from './escenas'
@@ -7,12 +8,22 @@ import { categorias, coincide, dosCifras, rutaImagen } from './filtros'
 const CATEGORIAS = categorias(ESCENAS)
 const nombreTestamento = (e: Escena) => (e.testament === 'AT' ? 'Antiguo Testamento' : 'Nuevo Testamento')
 
-function Tarjeta({ e, oculta, alAbrir }: { e: Escena; oculta: boolean; alAbrir: (boton: HTMLButtonElement) => void }) {
+function Tarjeta({
+  e,
+  oculta,
+  favorita,
+  alAbrir,
+}: {
+  e: Escena
+  oculta: boolean
+  favorita: boolean
+  alAbrir: (boton: HTMLButtonElement) => void
+}) {
   const [rota, setRota] = useState(false)
   const alta = e.size === 'tall'
   return (
     <button
-      className={`gallery-card${rota ? ' image-error' : ''}`}
+      className={`gallery-card${rota ? ' image-error' : ''}${favorita ? ' es-favorita' : ''}`}
       type="button"
       data-scene-id={e.id}
       data-testament={e.testament}
@@ -59,10 +70,15 @@ export function Pagina() {
   const [desplazado, setDesplazado] = useState(false)
   const [escenaId, setEscenaId] = useState<number | null>(null)
   const [copiado, setCopiado] = useState('')
+  const [favoritas, setFavoritas] = useState<Set<number>>(leerFavoritas)
+  const [soloFavoritas, setSoloFavoritas] = useState(false)
+  const [presentando, setPresentando] = useState(false)
   const refVisor = useRef<HTMLDialogElement>(null)
   const ultimoBoton = useRef<HTMLButtonElement | null>(null)
 
-  const visibles = ESCENAS.filter((e) => coincide(e, { testamento, categoria, busqueda }))
+  const visibles = ESCENAS.filter(
+    (e) => coincide(e, { testamento, categoria, busqueda }) && (!soloFavoritas || favoritas.has(e.id)),
+  )
   const idsVisibles = new Set(visibles.map((e) => e.id))
   const escena = ESCENAS.find((e) => e.id === escenaId) ?? null
   const indice = visibles.findIndex((e) => e.id === escenaId)
@@ -77,7 +93,33 @@ export function Pagina() {
   const mostrar = (id: number) => {
     setEscenaId(id)
     setCopiado('')
+    history.replaceState(null, '', `#escena-${id}`)
   }
+
+  // Precarga las escenas vecinas para que pasar de una a otra sea instantáneo.
+  useEffect(() => {
+    if (indice < 0) return
+    for (const paso of [-1, 1]) {
+      const vecina = visibles[(indice + paso + visibles.length) % visibles.length]
+      if (vecina) new Image().src = rutaImagen(vecina)
+    }
+  }, [indice, visibles])
+
+  // Presentación: avanza sola cada siete segundos mientras el visor está abierto.
+  useEffect(() => {
+    if (!presentando || escenaId === null) return
+    const reloj = window.setTimeout(() => moverRef.current(1), 7000)
+    return () => window.clearTimeout(reloj)
+  }, [presentando, escenaId])
+
+  const alternarFavorita = (id: number) =>
+    setFavoritas((previas) => {
+      const n = new Set(previas)
+      if (n.has(id)) n.delete(id)
+      else n.add(id)
+      guardarFavoritas(n)
+      return n
+    })
 
   const mover = (paso: number) => {
     if (!visibles.length) return
@@ -98,7 +140,7 @@ export function Pagina() {
     return () => document.removeEventListener('keydown', alTeclear)
   }, [])
 
-  const abrir = (boton: HTMLButtonElement, id: number) => {
+  const abrir = (boton: HTMLButtonElement | null, id: number) => {
     ultimoBoton.current = boton
     mostrar(id)
     document.body.classList.add('dialog-open')
@@ -112,6 +154,22 @@ export function Pagina() {
     setTestamento('all')
     setCategoria('all')
     setBusqueda('')
+    setSoloFavoritas(false)
+  }
+
+  // Quien llega con #escena-12 abre esa escena.
+  useEffect(() => {
+    const m = /^#escena-(\d+)$/.exec(location.hash)
+    const id = m ? Number(m[1]) : NaN
+    if (ESCENAS.some((e) => e.id === id)) abrir(null, id)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  const pantallaCompleta = () => {
+    const visor = refVisor.current
+    if (!visor) return
+    if (document.fullscreenElement) void document.exitFullscreen()
+    else void visor.requestFullscreen?.()
   }
 
   const copiar = async () => {
@@ -152,10 +210,16 @@ export function Pagina() {
           </option>
         )),
         visibles: visibles.length,
-        hayFiltros: testamento !== 'all' || categoria !== 'all' || Boolean(busqueda),
+        hayFiltros: testamento !== 'all' || categoria !== 'all' || Boolean(busqueda) || soloFavoritas,
         limpiar,
         tarjetas: ESCENAS.map((e) => (
-          <Tarjeta key={e.id} e={e} oculta={!idsVisibles.has(e.id)} alAbrir={(b) => abrir(b, e.id)} />
+          <Tarjeta
+            key={e.id}
+            e={e}
+            oculta={!idsVisibles.has(e.id)}
+            favorita={favoritas.has(e.id)}
+            alAbrir={(b) => abrir(b, e.id)}
+          />
         )),
         refVisor,
         escena,
@@ -164,12 +228,29 @@ export function Pagina() {
         alCerrarVisor: () => {
           document.body.classList.remove('dialog-open')
           setEscenaId(null)
+          setPresentando(false)
+          if (document.fullscreenElement) void document.exitFullscreen()
+          history.replaceState(null, '', location.pathname)
           ultimoBoton.current?.focus({ preventScroll: true })
         },
         mover,
         avance: escena ? `${indice + 1} / ${visibles.length}` : '',
         copiar,
         copiado,
+        favoritas,
+        alternarFavorita,
+        soloFavoritas,
+        alternarSoloFavoritas: () => setSoloFavoritas((s) => !s),
+        presentando,
+        alternarPresentacion: () => setPresentando((p) => !p),
+        recorrer: () => {
+          limpiar()
+          setPresentando(true)
+          abrir(null, ESCENAS[0].id)
+        },
+        pantallaCompleta,
+        miniaturas: visibles,
+        irA: mostrar,
       }}
     />
   )
