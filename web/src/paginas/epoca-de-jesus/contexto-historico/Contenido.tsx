@@ -1,6 +1,9 @@
 // Convertido de page/Época de Jesús/contexto-historico.html con web/herramientas/convertir.py.
 // Desde aquí se edita a mano: ya no se vuelve a generar.
+// Rediseño «atlas romano» interactivo: el mapa y la regla del tiempo están en Atlas.tsx.
+import { Atlas } from './Atlas'
 import type { EstadoContexto } from './estado'
+import { Laminas } from './Laminas'
 
 export function Contenido({ p }: { p: EstadoContexto }) {
   return (
@@ -63,154 +66,18 @@ export function Contenido({ p }: { p: EstadoContexto }) {
               Un viaje a través del tiempo para comprender el mundo en el que vivió y ministró nuestro Señor Jesucristo
             </p>
           </section>
-          <section className="historical-timeline">
-            <div className="timeline-title">
-              <h2>
-                Cronología de la época
-              </h2>
-              <p>
-                Eventos clave que marcaron el contexto histórico de Jesús
-              </p>
-            </div>
-            <div className="timeline-container">
-              <div className="timeline-item">
-                <div className="timeline-year">
-                  63 a. C.
-                </div>
-                <div className="timeline-card">
-                  <div className="timeline-event">
-                    <h3>
-                      Conquista romana de Jerusalén
-                    </h3>
-                    <p>
-                      Pompeyo el Grande conquista Jerusalén, estableciendo el dominio romano sobre Palestina. Este evento marca el fin de la independencia judía y el comienzo de la ocupación romana que duraría durante la vida de Jesús.
-                    </p>
-                    <p className="timeline-source">
-                      Fuente: Josefo,{" "}
-                      <em>
-                        Antigüedades judías
-                      </em>
-                      {" "}XIV, 4.4
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="timeline-item">
-                <div className="timeline-year">
-                  37 a. C.
-                </div>
-                <div className="timeline-card">
-                  <div className="timeline-event">
-                    <h3>
-                      Herodes el Grande, rey de Judea
-                    </h3>
-                    <p>
-                      Herodes el Grande es nombrado rey de Judea por el Senado romano. Su reinado, caracterizado por grandes proyectos de construcción, entre ellos la renovación del templo, establece el marco político en el que nacería Jesús.
-                    </p>
-                    <p className="timeline-source">
-                      Fuente: William Barclay,{" "}
-                      <em>
-                        Jesús tal como lo vieron sus contemporáneos
-                      </em>
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="timeline-item">
-                <div className="timeline-year">
-                  20–19 a. C.
-                </div>
-                <div className="timeline-card">
-                  <div className="timeline-event">
-                    <h3>
-                      Reconstrucción del templo
-                    </h3>
-                    <p>
-                      Herodes inicia la reconstrucción del segundo templo, convirtiéndolo en una de las maravillas arquitectónicas del mundo antiguo. Este templo sería el centro de la vida religiosa durante el ministerio de Jesús.
-                    </p>
-                    <p className="timeline-source">
-                      Fuente: Madiel Nálvaez,{" "}
-                      <em>
-                        Jesús en el siglo XXI
-                      </em>
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="timeline-item">
-                <div className="timeline-year">
-                  6–4 a. C.
-                </div>
-                <div className="timeline-card">
-                  <div className="timeline-event">
-                    <h3>
-                      Nacimiento de Jesús
-                    </h3>
-                    <p>
-                      Durante los últimos años del reinado de Herodes el Grande, nace Jesús de Nazaret en Belén. El contexto político, religioso y social de esta época influirá profundamente en su ministerio terrenal.
-                    </p>
-                    <p className="timeline-source">
-                      Fuente: Mateo 2:1; Lucas 2:1-7
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="timeline-item">
-                <div className="timeline-year">
-                  4 a. C.
-                </div>
-                <div className="timeline-card">
-                  <div className="timeline-event">
-                    <h3>
-                      Muerte de Herodes y división del reino
-                    </h3>
-                    <p>
-                      La muerte de Herodes el Grande resulta en la división de su reino entre sus hijos: Arquelao, Herodes Antipas y Felipe. Esta fragmentación política caracterizará la Palestina del tiempo de Jesús.
-                    </p>
-                    <p className="timeline-source">
-                      Fuente: Josefo,{" "}
-                      <em>
-                        La guerra de los judíos
-                      </em>
-                      {" "}I, 33.8
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="timeline-item">
-                <div className="timeline-year">
-                  6 d. C.
-                </div>
-                <div className="timeline-card">
-                  <div className="timeline-event">
-                    <h3>
-                      Judea se convierte en provincia romana
-                    </h3>
-                    <p>
-                      Arquelao es depuesto y Judea pasa a ser administrada directamente por prefectos romanos. Esto intensifica las tensiones políticas y religiosas que caracterizarían el ministerio de Jesús.
-                    </p>
-                    <p className="timeline-source">
-                      Fuente: N. T. Wright,{" "}
-                      <em>
-                        Christian Origins and the Question of God
-                      </em>
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-          <section className="context-sections">
-            <div className="context-scroll">
-              <div className="scroll-icon">
+          <Atlas />
+          <Laminas
+            laminas={[
+            {
+              titulo: 'Contexto político',
+              icono: (
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z" />
                 </svg>
-              </div>
-              <h2 className="scroll-title">
-                Contexto político
-              </h2>
-              <div className="scroll-content">
+              ),
+              contenido: (
+                <>
                 <h4>
                   El Imperio romano
                 </h4>
@@ -256,10 +123,12 @@ export function Contenido({ p }: { p: EstadoContexto }) {
                 <p>
                   Las tensiones entre los ocupantes romanos y la población judía eran constantes. Los zelotes promovían la resistencia armada, mientras que otros grupos buscaban acomodarse al dominio romano.
                 </p>
-              </div>
-            </div>
-            <div className="context-scroll">
-              <div className="scroll-icon">
+                </>
+              ),
+            },
+            {
+              titulo: 'Contexto religioso',
+              icono: (
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M10 18v-7" />
                   <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" />
@@ -268,11 +137,9 @@ export function Contenido({ p }: { p: EstadoContexto }) {
                   <path d="M3 22h18" />
                   <path d="M6 18v-7" />
                 </svg>
-              </div>
-              <h2 className="scroll-title">
-                Contexto religioso
-              </h2>
-              <div className="scroll-content">
+              ),
+              contenido: (
+                <>
                 <h4>
                   Grupos religiosos principales
                 </h4>
@@ -314,21 +181,21 @@ export function Contenido({ p }: { p: EstadoContexto }) {
                 <p>
                   Existía una intensa expectativa mesiánica. Muchos judíos esperaban un Mesías político que libraría al pueblo del yugo romano y restauraría el reino davídico.
                 </p>
-              </div>
-            </div>
-            <div className="context-scroll">
-              <div className="scroll-icon">
+                </>
+              ),
+            },
+            {
+              titulo: 'Contexto económico',
+              icono: (
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <circle cx="8" cy="8" r="6" />
                   <path d="M18.09 10.37A6 6 0 1 1 10.34 18" />
                   <path d="M7 6h1v4" />
                   <path d="m16.71 13.88.7.71-2.82 2.82" />
                 </svg>
-              </div>
-              <h2 className="scroll-title">
-                Contexto económico
-              </h2>
-              <div className="scroll-content">
+              ),
+              contenido: (
+                <>
                 <h4>
                   Economía agrícola
                 </h4>
@@ -376,10 +243,12 @@ export function Contenido({ p }: { p: EstadoContexto }) {
                 <p>
                   Existía una marcada estratificación social entre la élite urbana, los pequeños propietarios rurales, los artesanos y los desposeídos. La pobreza era común entre las clases trabajadoras.
                 </p>
-              </div>
-            </div>
-            <div className="context-scroll">
-              <div className="scroll-icon">
+                </>
+              ),
+            },
+            {
+              titulo: 'Contexto cultural y lingüístico',
+              icono: (
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="m5 8 6 6" />
                   <path d="m4 14 6-6 2-3" />
@@ -388,11 +257,9 @@ export function Contenido({ p }: { p: EstadoContexto }) {
                   <path d="m22 22-5-10-5 10" />
                   <path d="M14 18h6" />
                 </svg>
-              </div>
-              <h2 className="scroll-title">
-                Contexto cultural y lingüístico
-              </h2>
-              <div className="scroll-content">
+              ),
+              contenido: (
+                <>
                 <h4>
                   Idiomas de la época
                 </h4>
@@ -440,79 +307,23 @@ export function Contenido({ p }: { p: EstadoContexto }) {
                 <p>
                   La vida seguía ritmos establecidos por las estaciones agrícolas y el calendario religioso. Las familias extendidas eran la unidad social básica, y las tradiciones orales preservaban la memoria colectiva.
                 </p>
-              </div>
-            </div>
-          </section>
-          <div className="ancient-quote" style={p.revelada ? { background: 'rgba(163,73,46,0.1)' } : {}} onClick={p.revelar}>
-            <p className="quote-text">
+                </>
+              ),
+            },
+            ]}
+          />
+          <button type="button" className={`ancient-quote${p.revelada ? ' revelada' : ''}`} onClick={p.revelar} aria-pressed={p.revelada}>
+            <span className="quote-text">
 {p.revelada ? "El contexto histórico no es meramente un telón de fondo, sino el escenario mismo donde Dios decidió manifestarse en carne. Cada detalle político, religioso y social del siglo I palestino fue providencialmente preparado para la revelación del Verbo encarnado." : <>
                 En aquellos días no había rey en Israel; cada uno hacía lo que bien le parecía. Pero en los días de Jesús, había un rey extranjero, y el pueblo anhelaba al Rey verdadero que habría de venir.
 </>}
-            </p>
-            <p className="quote-author">
+            </span>
+            <span className="quote-author">
 {p.revelada ? 'Reflexión teológica' : <>
                 Reflexión basada en William Barclay
 </>}
-            </p>
-          </div>
-          <section className="interactive-map">
-            <h2 className="map-title">
-              Geografía de Palestina en tiempos de Jesús
-            </h2>
-            <p>
-              Las regiones y ciudades donde se desarrolló el ministerio de Cristo
-            </p>
-            <div className="map-grid">
-              <div className="location-card">
-                <div className="location-name">
-                  Judea
-                </div>
-                <div className="location-description">
-                  Región sur de Palestina, centro político y religioso. Incluía Jerusalén con el templo, Belén (lugar de nacimiento de Jesús) y el desierto de Judea.
-                </div>
-              </div>
-              <div className="location-card">
-                <div className="location-name">
-                  Galilea
-                </div>
-                <div className="location-description">
-                  Región norte donde Jesús creció y desarrolló gran parte de su ministerio. Incluía Nazaret, Capernaúm y el Mar de Galilea (Tiberíades).
-                </div>
-              </div>
-              <div className="location-card">
-                <div className="location-name">
-                  Samaria
-                </div>
-                <div className="location-description">
-                  Región central habitada por samaritanos, grupo étnico-religioso con tensiones históricas con los judíos. Lugar del encuentro de Jesús con la mujer samaritana.
-                </div>
-              </div>
-              <div className="location-card">
-                <div className="location-name">
-                  Perea
-                </div>
-                <div className="location-description">
-                  Territorio al este del Jordán, bajo el dominio de Herodes Antipas. Región donde Juan el Bautista desarrolló su ministerio.
-                </div>
-              </div>
-              <div className="location-card">
-                <div className="location-name">
-                  Decápolis
-                </div>
-                <div className="location-description">
-                  Liga de diez ciudades helenísticas al este y sureste del Mar de Galilea. Representaba la cultura grecorromana en contraste con la tradición judía.
-                </div>
-              </div>
-              <div className="location-card">
-                <div className="location-name">
-                  Iturea y Traconítida
-                </div>
-                <div className="location-description">
-                  Territorios del norte bajo el dominio de Felipe el Tetrarca. Regiones menos influenciadas por la cultura judía tradicional.
-                </div>
-              </div>
-            </div>
-          </section>
+            </span>
+          </button>
           <section className="bibliography">
             <h2>
               Fuentes consultadas
