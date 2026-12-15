@@ -1,6 +1,8 @@
 // Convertido de page/Época de Jesús/grupos-religiosos.html con web/herramientas/convertir.py.
 // Desde aquí se edita a mano: ya no se vuelve a generar.
+// Rediseño: la mesa del archivista (comparar dos grupos y el eje frente a Roma) está en Mesa.tsx.
 import type { EstadoGrupos } from './estado'
+import { Mesa } from './Mesa'
 
 export function Contenido({ p }: { p: EstadoGrupos }) {
   return (
@@ -62,6 +64,7 @@ export function Contenido({ p }: { p: EstadoGrupos }) {
               Un estudio exhaustivo sobre las facciones que definieron el panorama religioso y social en la Palestina del siglo I
             </p>
           </section>
+          <Mesa />
           <nav className="manuscript-tabs">
             <button className={`tab-button${p.pestana === 'religious' ? ' active' : ''}`} data-tab="religious" onClick={() => p.elegir('religious')} aria-pressed={p.pestana === 'religious'}>
               Grupos religiosos
@@ -82,7 +85,7 @@ export function Contenido({ p }: { p: EstadoGrupos }) {
                   </span>
                   {" "}
                   <span className="file-class">
-                    ALTO RIESGO
+                    VIGILANCIA
                   </span>
                 </div>
                 <header className="codex-header">
@@ -172,7 +175,7 @@ export function Contenido({ p }: { p: EstadoGrupos }) {
                   </span>
                   {" "}
                   <span className="file-class">
-                    VIGILANCIA
+                    COLABORACIONISTA
                   </span>
                 </div>
                 <header className="codex-header">
@@ -266,7 +269,7 @@ export function Contenido({ p }: { p: EstadoGrupos }) {
                   </span>
                   {" "}
                   <span className="file-class">
-                    COLABORACIONISTA
+                    SEPARATISTA
                   </span>
                 </div>
                 <header className="codex-header">
@@ -352,7 +355,7 @@ export function Contenido({ p }: { p: EstadoGrupos }) {
                   </span>
                   {" "}
                   <span className="file-class">
-                    SEPARATISTA
+                    RESISTENCIA
                   </span>
                 </div>
                 <header className="codex-header">
@@ -444,7 +447,7 @@ export function Contenido({ p }: { p: EstadoGrupos }) {
                   </span>
                   {" "}
                   <span className="file-class">
-                    RESISTENCIA
+                    COLABORACIONISTA
                   </span>
                 </div>
                 <header className="codex-header">
@@ -619,7 +622,7 @@ export function Contenido({ p }: { p: EstadoGrupos }) {
                   </span>
                   {" "}
                   <span className="file-class">
-                    ALTO RIESGO
+                    VIGILANCIA
                   </span>
                 </div>
                 <header className="codex-header">
@@ -702,7 +705,7 @@ export function Contenido({ p }: { p: EstadoGrupos }) {
                   </span>
                   {" "}
                   <span className="file-class">
-                    VIGILANCIA
+                    COLABORACIONISTA
                   </span>
                 </div>
                 <header className="codex-header">
@@ -787,7 +790,7 @@ export function Contenido({ p }: { p: EstadoGrupos }) {
                   </span>
                   {" "}
                   <span className="file-class">
-                    COLABORACIONISTA
+                    NEUTRAL
                   </span>
                 </div>
                 <header className="codex-header">
@@ -875,7 +878,7 @@ export function Contenido({ p }: { p: EstadoGrupos }) {
                   </span>
                   {" "}
                   <span className="file-class">
-                    SEPARATISTA
+                    NEUTRAL
                   </span>
                 </div>
                 <header className="codex-header">
@@ -966,7 +969,7 @@ export function Contenido({ p }: { p: EstadoGrupos }) {
                   </span>
                   {" "}
                   <span className="file-class">
-                    RESISTENCIA
+                    FUERZA OCUPANTE
                   </span>
                 </div>
                 <header className="codex-header">
@@ -1330,21 +1333,21 @@ export function Contenido({ p }: { p: EstadoGrupos }) {
                 </table>
               </div>
             </div>
-            <div className="scholarly-citation" style={p.revelada ? { background: 'var(--paper-deep)' } : {}} onClick={p.revelar}>
-              <p className="citation-text">
+            <button type="button" className={`scholarly-citation${p.revelada ? ' revelada' : ''}`} onClick={p.revelar} aria-pressed={p.revelada}>
+              <span className="citation-text">
 {p.revelada ? "La diversidad de grupos religiosos en tiempos de Jesús no era una anomalía, sino una respuesta natural a las presiones históricas. Cada grupo desarrolló estrategias específicas de supervivencia cultural, desde la acomodación hasta la resistencia. Esta pluralidad providencial creó el contexto perfecto para un mensaje que trascendiera todas las divisiones sectarias." : <>
                   «El judaísmo del segundo templo era un mosaico complejo de grupos y tendencias. Cada facción representaba una respuesta diferente a los desafíos de mantener la identidad religiosa bajo dominio extranjero, creando un ambiente de pluralidad teológica que contextualizó el ministerio de Jesús».
 </>}
-              </p>
-              <p className="citation-author">
+              </span>
+              <span className="citation-author">
 {p.revelada ? 'Reflexión hermenéutica contemporánea' : <>
                   E. P. Sanders,{" "}
                   <em>
                     Judaism: Practice and Belief
                   </em>
 </>}
-              </p>
-            </div>
+              </span>
+            </button>
           </section>
           <section className="manuscript-bibliography">
             <h2 className="bibliography-title">

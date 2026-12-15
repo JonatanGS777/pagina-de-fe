@@ -1,0 +1,80 @@
+/* Lo que el encabezado compartido añade a todas las páginas: el grupo actual
+   marcado en el menú y la franja de la sección. Los colores vienen de cada página. */
+
+nav .grupo-actual > a {
+    color: var(--franja-acento, currentColor);
+}
+
+nav .grupo-actual > a::after {
+    width: 100% !important;
+    background: var(--franja-acento, currentColor) !important;
+}
+
+.franja-seccion {
+    background: var(--franja, #1c1a16);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
+    z-index: 900;
+}
+
+.franja-contenido {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+}
+
+.franja-titulo {
+    flex-shrink: 0;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--franja-acento, #c9aa6a);
+    padding-right: 1.4rem;
+    border-right: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.franja-seccion ul {
+    list-style: none;
+    display: flex;
+    gap: 0.3rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.franja-seccion ul::-webkit-scrollbar {
+    display: none;
+}
+
+.franja-seccion a {
+    display: block;
+    white-space: nowrap;
+    padding: 0.75rem 0.9rem 0.65rem;
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.68);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.franja-seccion a:hover {
+    color: #fff;
+}
+
+.franja-seccion a[aria-current='page'] {
+    color: #fff;
+    border-bottom-color: var(--franja-acento, #c9aa6a);
+}
+
+.franja-seccion a:focus-visible {
+    outline: 2px solid var(--franja-acento, #c9aa6a);
+    outline-offset: -2px;
+}
+
+@media (max-width: 768px) {
+    .franja-titulo {
+        display: none;
+    }
+
+    .franja-contenido {
+        padding: 0;
+    }
+}
