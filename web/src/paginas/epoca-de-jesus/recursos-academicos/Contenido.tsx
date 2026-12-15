@@ -1,6 +1,8 @@
 // Convertido de page/Época de Jesús/recursos-academicos.html con web/herramientas/convertir.py.
 // Desde aquí se edita a mano: ya no se vuelve a generar.
+// Rediseño: las herramientas del mercado (convertidor, balanza, jornales, calendario) están en Puesto.tsx.
 import type { EstadoRecursos } from './estado'
+import { ProximaFecha, Puesto } from './Puesto'
 
 export function Contenido({ p }: { p: EstadoRecursos }) {
   return (
@@ -97,6 +99,7 @@ export function Contenido({ p }: { p: EstadoRecursos }) {
           </div>
         </div>
       </section>
+      <Puesto />
       <nav className="nav-tabs">
         <div className="container nav-tabs-container">
           <button className={`nav-tab${p.pestana === 'longitud' ? ' active' : ''}`} data-tab="longitud" onClick={() => p.elegir('longitud')} aria-pressed={p.pestana === 'longitud'}>
@@ -359,59 +362,6 @@ export function Contenido({ p }: { p: EstadoRecursos }) {
                   "He aquí, diste a mis días término corto, y mi edad es como nada delante de ti"
                   <div className="scripture-ref">
                     Salmo 39:5
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="converter-section">
-              <h3 className="converter-title">
-                Convertidor de medidas de longitud
-              </h3>
-              <div className="converter-grid">
-                <div className="converter-card">
-                  <label className="converter-label">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M21.3 8.7 8.7 21.3a1 1 0 0 1-1.4 0l-4.6-4.6a1 1 0 0 1 0-1.4L15.3 2.7a1 1 0 0 1 1.4 0l4.6 4.6a1 1 0 0 1 0 1.4Z" />
-                    </svg>
-                    Codos
-                  </label>
-                  <input type="number" className="converter-input" id="codosInput" placeholder="Ingrese codos" value={p.valores.codos} onChange={(e) => p.cambiar('codos', e.target.value)} />
-                  <div className="converter-result" id="codosResult">
-{p.resultado('codos') ?? <>
-                      = 0 metros
-</>}
-                  </div>
-                </div>
-                <div className="converter-card">
-                  <label className="converter-label">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <circle cx="13" cy="4" r="2" />
-                      <path d="m6 22 3-9-4-3 3-5 4 2 3 4-2 4" />
-                      <path d="M8 22l3-6" />
-                    </svg>
-                    Estadios
-                  </label>
-                  <input type="number" className="converter-input" id="estadiosInput" placeholder="Ingrese estadios" value={p.valores.estadios} onChange={(e) => p.cambiar('estadios', e.target.value)} />
-                  <div className="converter-result" id="estadiosResult">
-{p.resultado('estadios') ?? <>
-                      = 0 metros
-</>}
-                  </div>
-                </div>
-                <div className="converter-card">
-                  <label className="converter-label">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <circle cx="6" cy="19" r="3" />
-                      <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" />
-                      <circle cx="18" cy="5" r="3" />
-                    </svg>
-                    Millas romanas
-                  </label>
-                  <input type="number" className="converter-input" id="millasInput" placeholder="Ingrese millas" value={p.valores.millas} onChange={(e) => p.cambiar('millas', e.target.value)} />
-                  <div className="converter-result" id="millasResult">
-{p.resultado('millas') ?? <>
-                      = 0 metros
-</>}
                   </div>
                 </div>
               </div>
@@ -1031,6 +981,7 @@ export function Contenido({ p }: { p: EstadoRecursos }) {
                     <h3 className="timeline-title">
                       Pascua (Pesaj)
                     </h3>
+                    <ProximaFecha fiesta="pesaj" />
                     <p>
                       Conmemora la liberación de Israel de Egipto. Jesús celebró la Última Cena durante esta festividad y fue crucificado durante la semana de Pascua.
                     </p>
@@ -1052,6 +1003,7 @@ export function Contenido({ p }: { p: EstadoRecursos }) {
                     <h3 className="timeline-title">
                       Segunda Pascua
                     </h3>
+                    <ProximaFecha fiesta="segunda-pascua" />
                     <p>
                       Oportunidad para quienes no pudieron celebrar la Pascua en su tiempo debido a impureza ritual o viaje.
                     </p>
@@ -1073,6 +1025,7 @@ export function Contenido({ p }: { p: EstadoRecursos }) {
                     <h3 className="timeline-title">
                       Pentecostés (Shavuot)
                     </h3>
+                    <ProximaFecha fiesta="shavuot" />
                     <p>
                       La fiesta de las Semanas celebra la entrega de la Torá. Cincuenta días después de la Pascua, descendió el Espíritu Santo.
                     </p>
@@ -1094,6 +1047,7 @@ export function Contenido({ p }: { p: EstadoRecursos }) {
                     <h3 className="timeline-title">
                       Año Nuevo (Rosh Hashaná)
                     </h3>
+                    <ProximaFecha fiesta="rosh" />
                     <p>
                       Comienzo del año civil judío, día de juicio y reflexión. Tiempo de arrepentimiento y preparación espiritual.
                     </p>
@@ -1115,6 +1069,7 @@ export function Contenido({ p }: { p: EstadoRecursos }) {
                     <h3 className="timeline-title">
                       Día de la Expiación (Yom Kippur)
                     </h3>
+                    <ProximaFecha fiesta="kipur" />
                     <p>
                       El día más sagrado del calendario judío, dedicado al ayuno y al arrepentimiento. El sumo sacerdote entraba en el lugar santísimo.
                     </p>
@@ -1136,6 +1091,7 @@ export function Contenido({ p }: { p: EstadoRecursos }) {
                     <h3 className="timeline-title">
                       Tabernáculos (Sukkot)
                     </h3>
+                    <ProximaFecha fiesta="sukot" />
                     <p>
                       La fiesta de las Cabañas recuerda el tiempo en el desierto. Jesús asistió a esta fiesta, según Juan 7.
                     </p>
@@ -1157,6 +1113,7 @@ export function Contenido({ p }: { p: EstadoRecursos }) {
                     <h3 className="timeline-title">
                       Dedicación (Hanukkah)
                     </h3>
+                    <ProximaFecha fiesta="januca" />
                     <p>
                       La fiesta de las Luces conmemora la rededicación del templo después de la profanación por Antíoco Epífanes.
                     </p>

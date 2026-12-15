@@ -178,3 +178,90 @@
         .nav-tabs { top: 52px; }
     }
     
+
+    /* ── El puesto del mercado (rediseño): herramientas bajo el toldo ── */
+    .puesto {
+        position: relative; padding: 4.5rem 0 4rem;
+        background:
+            repeating-linear-gradient(90deg, rgba(176,96,47,0.95) 0 60px, rgba(230,212,171,0.95) 60px 120px) top / 100% 22px no-repeat,
+            linear-gradient(180deg, #efe0bd 0%, var(--sand) 100%);
+        border-bottom: 1px solid var(--sand-deep);
+    }
+    .puesto::before {
+        content: ''; position: absolute; top: 22px; left: 0; right: 0; height: 14px;
+        background: radial-gradient(circle at 30px -6px, rgba(176,96,47,0.95) 18px, transparent 19px) 0 0 / 60px 14px repeat-x;
+    }
+    .puesto-cabecera { text-align: center; max-width: 640px; margin: 0 auto 2.4rem; }
+    .puesto-cabecera h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); color: var(--ink); margin-bottom: 0.5rem; }
+    .puesto-cabecera p { color: var(--muted); }
+
+    .herramientas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; align-items: start; }
+    .herramienta {
+        background: #fffcf4; border: 1px solid var(--sand-deep); border-top: 4px solid var(--clay);
+        padding: 1.5rem 1.5rem 1.3rem; box-shadow: var(--shadow); border-radius: 4px;
+    }
+    .herramienta-ancha { grid-column: 1 / -1; }
+    .herramienta h3 { display: flex; align-items: center; gap: 0.55rem; font-size: 1.25rem; color: var(--clay-deep); margin-bottom: 1rem; }
+    .herramienta h3 svg { width: 1.3rem; height: 1.3rem; color: var(--coin); }
+
+    .segmentos { display: flex; gap: 0.3rem; margin-bottom: 0.9rem; flex-wrap: wrap; }
+    .segmentos button {
+        font: inherit; font-size: 0.85rem; cursor: pointer; padding: 0.35rem 0.85rem; border-radius: 999px;
+        border: 1px solid var(--sand-deep); background: transparent; color: var(--ink);
+    }
+    .segmentos button[aria-pressed="true"] { background: var(--market-dark); color: var(--sand); border-color: var(--market-dark); }
+
+    .fila-entrada, .platillo-mando { display: flex; gap: 0.5rem; }
+    .herramienta input, .herramienta select {
+        font: inherit; font-size: 1rem; padding: 0.55rem 0.7rem; border: 1px solid var(--sand-deep); border-radius: 4px;
+        background: #fff; color: var(--ink); min-width: 0;
+    }
+    .herramienta input { width: 6.5rem; flex-shrink: 0; }
+    .herramienta select { flex: 1; }
+    .herramienta input:focus-visible, .herramienta select:focus-visible, .herramienta button:focus-visible { outline: 2px solid var(--clay); outline-offset: 2px; }
+
+    .resultado-grande { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.3; color: var(--ink); margin: 1rem 0 0.4rem; }
+    .nota { font-size: 0.84rem; color: var(--muted); }
+
+    .balanza { display: block; width: 100%; max-width: 280px; margin: 0 auto 0.6rem; overflow: visible; }
+    .balanza .poste, .balanza .viga { stroke: var(--market-dark); stroke-width: 4; stroke-linecap: round; }
+    .balanza .base { fill: var(--market-dark); }
+    .balanza .cuerda { stroke: var(--coin); stroke-width: 1.3; fill: none; }
+    .balanza .plato { fill: var(--coin); }
+    .balanza .eje { fill: var(--clay); }
+    .balanza .brazo { transform-origin: 120px 24px; transition: transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1); }
+    .balanza .cuelga { transition: transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1); }
+    .platillos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .platillo-mando { flex-direction: column; }
+    .platillo-mando input { width: 100%; }
+
+    .ejemplos { display: flex; flex-direction: column; gap: 0.35rem; margin-top: 1rem; }
+    .ejemplos button {
+        display: flex; justify-content: space-between; gap: 0.6rem; text-align: left; font: inherit; font-size: 0.88rem; cursor: pointer;
+        background: rgba(156,122,63,0.08); border: 1px solid transparent; border-radius: 4px; padding: 0.45rem 0.7rem; color: var(--ink);
+    }
+    .ejemplos button:hover { border-color: var(--coin); }
+    .ejemplos small { color: var(--clay-deep); white-space: nowrap; }
+
+    .hoy-hebreo { margin-bottom: 1rem; }
+    .hoy-hebreo strong { color: var(--clay-deep); }
+    .proximas { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.7rem; margin-bottom: 0.9rem; }
+    .proximas li { display: grid; gap: 0.1rem; padding: 0.8rem 1rem; background: rgba(122,138,74,0.1); border-left: 3px solid var(--awning); }
+    .proxima-nombre { font-family: var(--font-display); font-size: 1.05rem; color: var(--ink); }
+    .proxima-fecha { font-size: 0.9rem; }
+    .proxima-falta { font-size: 0.82rem; color: var(--muted); }
+
+    .proxima-en-tarjeta { display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; font-weight: 700; color: var(--awning); margin: -0.2rem 0 0.6rem; }
+    .proxima-en-tarjeta svg { width: 0.95rem; height: 0.95rem; }
+    .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    @media (max-width: 980px) {
+        .herramientas { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+        .herramientas { grid-template-columns: 1fr; }
+        .puesto { padding-top: 3.8rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .balanza .brazo, .balanza .cuelga { transition: none; }
+    }
