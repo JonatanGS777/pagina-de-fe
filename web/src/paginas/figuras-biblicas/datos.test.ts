@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { ESCENAS } from './imagen-de-fe/escenas'
 import { categorias, coincide, normalizar, rutaImagen } from './imagen-de-fe/filtros'
-import { coincide as coincideNombre, resaltar } from './nombres-simbologia/buscar'
+import { CAMBIOS, filtrar, idDe, relacionados, trozos } from './nombres-simbologia/lexico'
 import { CATEGORIAS, NOMBRES } from './nombres-simbologia/nombres'
 import { enlaceCompartir } from './tipologia-cantares/compartir'
 import fs from 'node:fs'
@@ -18,13 +18,25 @@ describe('Nombres y su simbología', () => {
     expect(porCategoria).toEqual({ adam: 16, moises: 13, david: 23, jesus: 18, apostoles: 31 })
   })
 
-  it('busca en todo el texto de la tarjeta y resalta en el nombre', () => {
-    const abraham = NOMBRES.find((n) => n.nombre === 'Abraham')!
-    expect(coincideNombre(abraham, 'abraham')).toBe(true)
-    expect(coincideNombre(abraham, 'patriarcas')).toBe(true)
-    expect(coincideNombre(abraham, 'zzzz')).toBe(false)
-    expect(resaltar('Abraham', 'bra')).toEqual(['A', 'bra', 'ham'])
-    expect(resaltar('Abraham', 'xyz')).toBeNull()
+  it('busca sin tildes en todo el texto y marca lo encontrado', () => {
+    const todos = { categoria: 'todas' as const, idioma: 'todos' as const }
+    expect(filtrar({ ...todos, busqueda: 'abraham' }).some((n) => n.nombre === 'Abraham')).toBe(true)
+    expect(filtrar({ ...todos, busqueda: 'PATRIARCAS' }).length).toBe(16)
+    expect(filtrar({ ...todos, busqueda: 'salvacion' }).length).toBeGreaterThan(3)
+    expect(filtrar({ ...todos, busqueda: 'zzzz' })).toHaveLength(0)
+    expect(filtrar({ busqueda: '', categoria: 'todas', idioma: 'griego' }).every((n) => /[\u0370-\u03FF]/.test(n.original))).toBe(true)
+    expect(trozos('Ezequías', 'quia')).toEqual([
+      { texto: 'Eze', marcado: false },
+      { texto: 'quía', marcado: true },
+      { texto: 's', marcado: false },
+    ])
+  })
+
+  it('une los nombres que comparten significado y da ids únicos', () => {
+    const josue = NOMBRES.find((n) => n.nombre === 'Josué')!
+    expect(relacionados(josue).map((r) => r.nombre.nombre)).toEqual(expect.arrayContaining(['Isaías', 'Jesús']))
+    expect(new Set(NOMBRES.map(idDe)).size).toBe(NOMBRES.length)
+    for (const c of CAMBIOS) expect(NOMBRES.some((n) => n.nombre === c.entrada)).toBe(true)
   })
 })
 
