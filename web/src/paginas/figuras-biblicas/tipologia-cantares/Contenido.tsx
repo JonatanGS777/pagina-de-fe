@@ -1,6 +1,10 @@
 // Convertido de page/Figuras Bíblicas/tipologia-cantares.html con web/herramientas/convertir.py.
 // Desde aquí se edita a mano: ya no se vuelve a generar.
+// Rediseño: las tres lentes, la línea de intérpretes y el lector en voz alta.
 import type { EstadoCantares } from './estado'
+import { Lector } from './Lector'
+import { Lentes } from './Lentes'
+import { LineaInterpretes } from './LineaInterpretes'
 
 export function Contenido({ p }: { p: EstadoCantares }) {
   return (
@@ -441,163 +445,7 @@ export function Contenido({ p }: { p: EstadoCantares }) {
             <p>
               Un recurso útil es comparar estos enfoques, lo cual presentamos a continuación:
             </p>
-            <div className="table-container" role="region" aria-label="Comparación de enfoques interpretativos" tabIndex={0}>
-              <table>
-                <thead>
-                  <tr>
-                    <th>
-                      Enfoque
-                    </th>
-                    <th>
-                      Descripción
-                    </th>
-                    <th>
-                      Énfasis
-                    </th>
-                    <th>
-                      Representantes
-                    </th>
-                    <th>
-                      Fortalezas
-                    </th>
-                    <th>
-                      Debilidades
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr className="alegorico">
-                    <td>
-                      <span className="badge badge-alegorico">
-                        Alegórico
-                      </span>
-                    </td>
-                    <td>
-                      Lee Cantares solo como alegoría de Dios y su pueblo; los detalles literales no cuentan.
-                    </td>
-                    <td>
-                      Sentido espiritual en lugar del literal.
-                    </td>
-                    <td>
-                      Orígenes (siglo III); Bernardo de Claraval (siglo XII); muchos reformadores y puritanos (siglos XVI–XVII) en cierta medida.
-                    </td>
-                    <td>
-                      <ul className="strengths-list">
-                        <li>
-                          Resalta la unidad del canon
-                        </li>
-                        <li>
-                          Ve a Cristo en el texto desde el inicio
-                        </li>
-                      </ul>
-                    </td>
-                    <td>
-                      <ul className="weaknesses-list">
-                        <li>
-                          Puede volverse subjetivo y arbitrario
-                        </li>
-                        <li>
-                          Ignora el don divino de la sexualidad marital
-                        </li>
-                        <li>
-                          Falta de control en la interpretación
-                        </li>
-                      </ul>
-                    </td>
-                  </tr>
-                  <tr className="literal">
-                    <td>
-                      <span className="badge badge-literal">
-                        Literal/natural
-                      </span>
-                    </td>
-                    <td>
-                      Lee Cantares solo como poema de amor humano entre esposos, sin intención simbólica superior.
-                    </td>
-                    <td>
-                      Sentido literal exclusivamente (amor eros).
-                    </td>
-                    <td>
-                      Sebastián Castellion (s. XVI); auge en comentaristas críticos modernos (Heinrich Ewald, Christian D. Ginsburg; evangélicos recientes como algunos en NIVAC).
-                    </td>
-                    <td>
-                      <ul className="strengths-list">
-                        <li>
-                          Reconoce lo obvio del texto
-                        </li>
-                        <li>
-                          Celebra la sexualidad matrimonial como buena
-                        </li>
-                        <li>
-                          Evita especulaciones excesivas
-                        </li>
-                      </ul>
-                    </td>
-                    <td>
-                      <ul className="weaknesses-list">
-                        <li>
-                          Puede resultar reduccionista
-                        </li>
-                        <li>
-                          Pierde el contexto canónico
-                        </li>
-                        <li>
-                          No explica la inspiración del libro "secular"
-                        </li>
-                        <li>
-                          Riesgo de lecturas moralistas ajenas al propósito redentivo
-                        </li>
-                      </ul>
-                    </td>
-                  </tr>
-                  <tr className="tipologico">
-                    <td>
-                      <span className="badge badge-tipologico">
-                        Tipológico
-                      </span>
-                    </td>
-                    <td>
-                      Lee Cantares en dos niveles: (1) un canto real al amor conyugal; (2) ese amor conyugal prefigura y refleja el amor de Cristo por su Iglesia.
-                    </td>
-                    <td>
-                      Sentido literal histórico y sentido espiritual cumplido en Cristo.
-                    </td>
-                    <td>
-                      Juan Calvino (moderadamente); Franz Delitzsch (s. XIX); muchos evangélicos reformados recientes. Apoyado por Ef. 5:32.
-                    </td>
-                    <td>
-                      <ul className="strengths-list">
-                        <li>
-                          Integra la experiencia humana con la verdad divina
-                        </li>
-                        <li>
-                          Sigue la regla de fe: "la Escritura interpreta la Escritura"
-                        </li>
-                        <li>
-                          Evita lo inverificable de la alegoría pura
-                        </li>
-                        <li>
-                          Requiere correspondencias bíblicas (Ef. 5, etc.)
-                        </li>
-                      </ul>
-                    </td>
-                    <td>
-                      <ul className="weaknesses-list">
-                        <li>
-                          Puede deslizarse hacia alegoría forzada si no hay control
-                        </li>
-                        <li>
-                          Algunos críticos la acusan de "alegoría disfrazada"
-                        </li>
-                        <li>
-                          Requiere moderación como advierte Delitzsch
-                        </li>
-                      </ul>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+            <Lentes />
             <p>
               Habiendo definido estos enfoques, debemos señalar que, en la práctica, las interpretaciones históricas no siempre han encajado perfectamente en una sola categoría. Por ejemplo, algunos intérpretes alegóricos admitían cierto valor literal (Orígenes no negaba totalmente la realidad del sentido literal, aunque lo menospreciaba) y algunos intérpretes literales conceden que el matrimonio es análogo al amor de Dios, lo cual ya supone un reconocimiento tipológico, aunque no lo llamen así. No obstante, estas categorías sirven para entender las diferencias de énfasis y método.
             </p>
@@ -612,12 +460,13 @@ export function Contenido({ p }: { p: EstadoCantares }) {
             <h2>
               Interpretaciones históricas protestantes centradas en Cristo
             </h2>
+            <LineaInterpretes />
             <section id="iglesia-antigua" className="subsection">
               <h3>
                 En la iglesia antigua y medieval (precedente inmediato)
               </h3>
               <p>
-                Aunque nuestro foco son los intérpretes protestantes, es útil recordar brevemente la herencia interpretativa que recibieron. Desde los primeros siglos, la tendencia casi unánime en la Iglesia fue leer Cantar de los Cantares en clave alegórica espiritual. Los Padres de la Iglesia, siguiendo en parte la tradición judía (el Tárgum arameo de Cantar interpretaba cada detalle como acontecimientos históricos desde el Éxodo en adelante), vieron en el libro una descripción metafórica de la relación de Cristo con la Iglesia —o, en algunos casos, de Cristo con el alma individual del creyente—.
+                Aunque nuestro foco son los intérpretes protestantes, es útil recordar brevemente la herencia interpretativa que recibieron. Desde los primeros siglos, la tendencia casi unánime en la Iglesia fue leer Cantar de los Cantares en clave alegórica espiritual. Los Padres de la Iglesia, siguiendo en parte la tradición judía (el Tárgum arameo de Cantar interpretaba cada detalle como acontecimientos históricos desde el Éxodo en adelante), vieron en el libro una descripción metafórica de la relación de Cristo con la Iglesia (o, en algunos casos, de Cristo con el alma individual del creyente).
               </p>
               <p>
                 Un ejemplo notable es Orígenes de Alejandría (siglo III), quizás el comentarista más influyente en este tema. Orígenes escribió ¡hasta diez volúmenes de comentario! sobre Cantares, aplicando su método de interpretación de varios sentidos. Él argumentaba que la verdadera intención del libro era elevar al lector del amor terrenal al amor divino. En un pasaje de su comentario, dice que Salomón habla "como si fuera la Esposa… ardiendo en amor celestial hacia su Esposo, la Palabra de Dios".
@@ -646,7 +495,7 @@ export function Contenido({ p }: { p: EstadoCantares }) {
               <p>
                 La Reforma del siglo XVI trajo un renovado énfasis en el sentido literal y claro de la Escritura. Los reformadores buscaban apartarse de los excesos alegóricos medievales, especialmente cuando sustentaban doctrinas no bíblicas. Sin embargo, Cantar de los Cantares fue un caso especial: incluso los líderes protestantes tenían dificultades para aceptar que un libro bíblico solo hablara de amor erótico. Veamos cómo abordaron Cantares dos gigantes de la Reforma: Martín Lutero y Juan Calvino.
               </p>
-              <h4>
+              <h4 id="lutero">
                 Martín Lutero (1483–1546)
               </h4>
               <p>
@@ -658,7 +507,7 @@ export function Contenido({ p }: { p: EstadoCantares }) {
               <p>
                 Cabe mencionar que Lutero, en su prefacio a Cantares, también reconoció que el libro podía "entenderse del matrimonio corporal" y "también del reino de Cristo", con lo que mantuvo cierta ambigüedad. En cualquier caso, su lectura no fue la típica de la Reforma.
               </p>
-              <h4>
+              <h4 id="calvino">
                 Juan Calvino (1509–1564)
               </h4>
               <p>
@@ -690,7 +539,7 @@ export function Contenido({ p }: { p: EstadoCantares }) {
               <p>
                 Los teólogos y predicadores puritanos y reformados de los siglos XVII y XVIII mostraron un amor especial por Cantar de los Cantares como texto devocional para profundizar en la comunión con Cristo. Para ellos, el libro era una mina de ricas expresiones del amor de Cristo por el creyente, y viceversa. Veamos algunos exponentes:
               </p>
-              <h4>
+              <h4 id="owen">
                 John Owen (1616–1683)
               </h4>
               <p>
@@ -699,7 +548,7 @@ export function Contenido({ p }: { p: EstadoCantares }) {
               <p>
                 Owen luego procede a exaltar las diversas "hermosuras" de Cristo: su persona, su encarnación, su vida, su muerte, su resurrección, etc. Aquí vemos un ejemplo clásico del acercamiento puritano: cada descripción del amado en Cantares (cabello, manos, labios, etc. en 5:10–16) se veía como "tipos y sombras" de algún aspecto de Cristo. John Owen afirma explícitamente que la metodología cristiana antigua veía en el Cantar "un tipo y sombra del amor mutuo entre Cristo y Su Iglesia", y él llama a retomar esa "antigua exégesis cristológica". Los puritanos consideraban esta práctica alegórica como "valiosa y edificante", siempre y cuando se mantuviese dentro de los límites de la sana doctrina.
               </p>
-              <h4>
+              <h4 id="henry">
                 Matthew Henry (1662–1714)
               </h4>
               <p>
@@ -797,7 +646,7 @@ export function Contenido({ p }: { p: EstadoCantares }) {
               En este célebre pasaje, el apóstol Pablo instruye a esposos y esposas sobre sus deberes mutuos. Dice a las esposas que se sujeten a sus maridos "como al Señor" (5:22) y a los maridos que amen a sus esposas "así como Cristo amó a la iglesia y se entregó a sí mismo por ella" (5:25). Pablo fundamenta estas exhortaciones en la analogía del matrimonio con la relación de Cristo-Iglesia. Cita Génesis 2:24 ("los dos serán una sola carne") acerca del matrimonio humano, y luego declara: "Grande es este misterio; mas yo digo esto respecto de Cristo y de la iglesia" (Ef. 5:32).
             </p>
             <p>
-              Es decir, el matrimonio, desde la creación, fue diseñado por Dios como un misterio (un símbolo sagrado que encierra un significado espiritual) que corresponde a la unión entre Cristo y la Iglesia. Este versículo es el fundamento teológico más explícito de la lectura tipológica: la unión matrimonial es un tipo de la unión redentora. Por tanto, si Cantares celebra la alegría, la intimidad, la exclusividad y la fidelidad del amor conyugal, el cristiano puede legítimamente ver en ello un reflejo —aunque pálido en comparación— de la alegría, la intimidad, la exclusividad y la fidelidad del amor de Cristo por su Iglesia.
+              Es decir, el matrimonio, desde la creación, fue diseñado por Dios como un misterio (un símbolo sagrado que encierra un significado espiritual) que corresponde a la unión entre Cristo y la Iglesia. Este versículo es el fundamento teológico más explícito de la lectura tipológica: la unión matrimonial es un tipo de la unión redentora. Por tanto, si Cantares celebra la alegría, la intimidad, la exclusividad y la fidelidad del amor conyugal, el cristiano puede legítimamente ver en ello un reflejo, aunque pálido en comparación, de la alegría, la intimidad, la exclusividad y la fidelidad del amor de Cristo por su Iglesia.
             </p>
             <p>
               Notemos cómo Pablo incluso alude al sacrificio: el esposo debe amar sacrificialmente (como Cristo en la cruz). En Cantares, el amor "fuerte como la muerte" (8:6) puede evocarnos ese amor de Cristo que lo llevó a la muerte por su amada. Efesios 5 nos autoriza a tomar las categorías de esposo-esposa en Cantares y elevarlas a la relación Cristo-Iglesia, entendiendo, claro está, que Cristo trasciende a Salomón y la Iglesia trasciende a la Sulamita (el tipo y antitipo no coinciden plenamente, como dijo Delitzsch, lo celestial es mayor que lo terrenal).
@@ -1052,7 +901,7 @@ export function Contenido({ p }: { p: EstadoCantares }) {
                 Los himnos y salmos tradicionales protestantes a menudo tomaban prestadas imágenes de Cantares: "Que los besos de su boca inunden mi alma de consolación" o "Él me ha llevado a la sala del banquete, y su bandera sobre mí es amor" eran líneas comunes, mostrando cómo la adoración cristiana puede expresarse en términos de amor interpersonal.
               </p>
               <p>
-                En resumen, una interpretación tipológica —atenta tanto al nivel literal humano como al nivel superior divino del texto— ofrece ricas aplicaciones en tres dimensiones: (1) cristológicamente, ilumina la belleza de Cristo y la comunión íntima con él; (2) escatológicamente, anticipa las bodas del Cordero y la preparación de la Iglesia; y (3) pastoralmente, dignifica el matrimonio, santifica la sexualidad y promueve un cristianismo de afecto genuino, no solo de doctrina fría.
+                En resumen, una interpretación tipológica, atenta tanto al nivel literal humano como al nivel superior divino del texto, ofrece ricas aplicaciones en tres dimensiones: (1) cristológicamente, ilumina la belleza de Cristo y la comunión íntima con él; (2) escatológicamente, anticipa las bodas del Cordero y la preparación de la Iglesia; y (3) pastoralmente, dignifica el matrimonio, santifica la sexualidad y promueve un cristianismo de afecto genuino, no solo de doctrina fría.
               </p>
             </section>
           </section>
@@ -1260,6 +1109,7 @@ export function Contenido({ p }: { p: EstadoCantares }) {
           </a>
         </div>
       </main>
+      <Lector />
       <footer>
         <div className="footer-content">
           <div className="footer-col">
