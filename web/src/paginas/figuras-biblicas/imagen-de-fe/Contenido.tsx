@@ -1,6 +1,9 @@
 // Convertido de page/Figuras Bíblicas/imagen-de-fe.html con web/herramientas/convertir.py.
 // Desde aquí se edita a mano: ya no se vuelve a generar.
+// Rediseño: visor con zoom y deslizamiento, presentación, pantalla completa, favoritas y miniaturas.
+import { Heart, Maximize, Pause, Play } from 'lucide-react'
 import type { EstadoGaleria } from './estado'
+import { LienzoZoom } from './LienzoZoom'
 
 export function Contenido({ p }: { p: EstadoGaleria }) {
   return (
@@ -61,8 +64,7 @@ export function Contenido({ p }: { p: EstadoGaleria }) {
           <div className="hero-grain" />
           <div className="hero-content">
             <p className="eyebrow">
-              <span />
-              {" "}Archivo visual de las Escrituras
+              Archivo visual de las Escrituras
             </p>
             <h1 id="hero-title">
               Galería
@@ -216,6 +218,14 @@ export function Contenido({ p }: { p: EstadoGaleria }) {
               </svg>
             </label>
           </div>
+          <div className="galeria-extra">
+            <button type="button" className="filtro-favoritas" aria-pressed={p.soloFavoritas} onClick={p.alternarSoloFavoritas}>
+              <Heart aria-hidden /> Mis favoritas <span>{p.favoritas.size}</span>
+            </button>
+            <button type="button" className="recorrer" onClick={p.recorrer}>
+              <Play aria-hidden /> Recorrer toda la Biblia
+            </button>
+          </div>
           <div className="results-line" aria-live="polite">
             <p>
               <strong id="results-count">
@@ -292,8 +302,13 @@ export function Contenido({ p }: { p: EstadoGaleria }) {
             </svg>
           </button>
           <div className="dialog-art">
-            <img id="dialog-image" src={p.escena ? p.imagen(p.escena) : undefined} alt={p.escena ? `Representación artística original: ${p.escena.title}` : ''} />
-            {" "}
+            {p.escena && (
+              <LienzoZoom
+                src={p.imagen(p.escena)}
+                alt={`Representación artística original: ${p.escena.title}`}
+                alDeslizar={p.mover}
+              />
+            )}
             <span className="dialog-number" id="dialog-number">
 {p.escena && `Escena ${String(p.escena.id).padStart(2, '0')}`}
             </span>
@@ -316,6 +331,22 @@ export function Contenido({ p }: { p: EstadoGaleria }) {
               Ilustración original de la colección Galería bíblica.
             </p>
             <div className="dialog-actions">
+              {p.escena && (
+                <button
+                  type="button"
+                  className={`favorita${p.favoritas.has(p.escena.id) ? ' marcada' : ''}`}
+                  aria-pressed={p.favoritas.has(p.escena.id)}
+                  onClick={() => p.escena && p.alternarFavorita(p.escena.id)}
+                >
+                  <Heart aria-hidden /> {p.favoritas.has(p.escena.id) ? 'En tus favoritas' : 'Guardar en favoritas'}
+                </button>
+              )}
+              <button type="button" className="presentar" aria-pressed={p.presentando} onClick={p.alternarPresentacion}>
+                {p.presentando ? <Pause aria-hidden /> : <Play aria-hidden />} {p.presentando ? 'Pausar' : 'Presentación'}
+              </button>
+              <button type="button" className="presentar" onClick={p.pantallaCompleta} aria-label="Pantalla completa">
+                <Maximize aria-hidden />
+              </button>
               <button className="copy-reference" id="copy-reference" type="button" onClick={p.copiar}>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <rect x="9" y="9" width="11" height="11" rx="2" />
@@ -344,6 +375,26 @@ export function Contenido({ p }: { p: EstadoGaleria }) {
                 </svg>
               </button>
             </div>
+            {p.presentando && <div className="presentacion-barra" key={p.escena?.id} aria-hidden="true" />}
+            <ol className="miniaturas" aria-label="Escenas">
+              {p.miniaturas.map((m) => (
+                <li key={m.id}>
+                  <button
+                    type="button"
+                    aria-current={m.id === p.escena?.id ? 'true' : undefined}
+                    aria-label={`Escena ${m.id}: ${m.title}`}
+                    onClick={() => p.irA(m.id)}
+                    ref={(el) => {
+                      // Centra la miniatura actual moviendo solo la tira, sin desplazar el panel.
+                      const tira = el?.closest('ol')
+                      if (el && tira && m.id === p.escena?.id) tira.scrollLeft = el.offsetLeft - tira.clientWidth / 2 + el.clientWidth / 2
+                    }}
+                  >
+                    <img src={p.imagen(m)} alt="" loading="lazy" />
+                  </button>
+                </li>
+              ))}
+            </ol>
           </article>
         </div>
       </dialog>

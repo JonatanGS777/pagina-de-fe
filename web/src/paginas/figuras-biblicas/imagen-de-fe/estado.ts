@@ -31,4 +31,17 @@ export interface EstadoGaleria {
   avance: string
   copiar: () => void
   copiado: string
+  favoritas: Set<number>
+  alternarFavorita: (id: number) => void
+  soloFavoritas: boolean
+  alternarSoloFavoritas: () => void
+  /** La presentación pasa sola de escena. */
+  presentando: boolean
+  alternarPresentacion: () => void
+  /** Abre la primera escena y recorre toda la Biblia. */
+  recorrer: () => void
+  pantallaCompleta: () => void
+  /** Escenas visibles, para la tira de miniaturas del visor. */
+  miniaturas: Escena[]
+  irA: (id: number) => void
 }
