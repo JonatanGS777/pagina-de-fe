@@ -259,3 +259,112 @@
             box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4), 0 0 0 5px rgba(182,147,79,0.15);
         }
     
+
+        /* ══ Rediseño: el altar, «una vez para siempre» y el índice flotante ══ */
+        /* El altar */
+        .altar { margin-top: 2.4rem; }
+        .piedras { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; }
+        .piedra {
+            display: grid; justify-items: center; gap: 0.4rem; padding: 1rem 0.6rem; cursor: pointer; font: inherit;
+            background: linear-gradient(180deg, var(--stone-lt), var(--stone-dk)); color: var(--basalt);
+            border: 1px solid var(--stone-dk); border-bottom: 4px solid var(--bronze); border-radius: 4px 4px 0 0;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .piedra.clase-obligatoria { border-bottom-color: var(--oxblood); }
+        .piedra:hover { transform: translateY(-3px); }
+        .piedra[aria-selected="true"] { background: linear-gradient(180deg, #3a2a20, var(--basalt)); color: var(--stone-lt); box-shadow: 0 -8px 24px -10px var(--ember-light); }
+        .piedra:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+        .piedra-icono svg { width: 1.6rem; height: 1.6rem; color: var(--ember); }
+        .piedra[aria-selected="true"] .piedra-icono svg { color: var(--ember-light); animation: arder 1.6s ease-in-out infinite alternate; }
+        .piedra-nombre { font-size: 0.95rem; font-weight: 600; text-align: center; line-height: 1.25; }
+        @keyframes arder { to { transform: translateY(-2px) scale(1.08); } }
+        .altar-leyenda { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; align-items: center; font-size: 0.85rem; color: var(--text-muted); margin: 0.7rem 0 1.4rem; }
+        .marca-voluntaria, .marca-obligatoria { display: inline-block; width: 1.4rem; height: 4px; vertical-align: middle; margin-right: 0.3rem; }
+        .marca-voluntaria { background: var(--bronze); }
+        .marca-obligatoria { background: var(--oxblood); }
+
+        .altar-panel {
+            display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2.2rem; align-items: start;
+            background: var(--stone-lt); border: 1px solid var(--stone-dk); padding: 2rem; animation: aparecer 0.4s ease both;
+        }
+        @keyframes aparecer { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+        .altar-texto h3 { font-size: 2rem; color: var(--oxblood); line-height: 1.1; }
+        .altar-clase { font-size: 0.85rem; color: var(--ember); margin: 0.2rem 0 1rem; font-weight: 600; }
+        .altar-texto > p { margin-bottom: 0.9rem; line-height: 1.75; }
+        .altar-material { background: var(--ember-pale); padding: 0.7rem 0.9rem; border-left: 3px solid var(--ember); }
+        .altar-material span { color: var(--text-muted); font-size: 0.9rem; }
+        .altar-texto blockquote.offering-highlight { margin: 0 0 0.9rem; }
+
+        .reparto-titulo { font-size: 1.15rem; color: var(--basalt); margin-bottom: 1rem; }
+        .vasijas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+        .vasija { text-align: center; }
+        .vasija-cuerpo {
+            position: relative; height: 9rem; margin: 0 auto 0.7rem; width: 78%; overflow: hidden;
+            border: 2px solid var(--basalt); border-top-width: 4px; border-radius: 6px 6px 40% 40% / 6px 6px 30% 30%; background: #fbf8f1;
+        }
+        .vasija-contenido {
+            position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--nivel) * 100%); background: var(--tono);
+            transition: height 0.9s cubic-bezier(0.3, 1, 0.4, 1); opacity: 0.85;
+        }
+        .vasija-icono { position: absolute; left: 50%; top: 0.6rem; transform: translateX(-50%); width: 1.4rem; height: 1.4rem; color: var(--basalt); }
+        .vasija h4 { font-size: 1rem; color: var(--basalt); margin-bottom: 0.3rem; }
+        .vasija p { font-size: 0.9rem; line-height: 1.45; color: var(--text-body); }
+        .vasija .vasija-ref { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.3rem; }
+
+        /* Una vez para siempre */
+        .una-vez-mesa { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2rem; margin-top: 2rem; align-items: stretch; }
+        .repeticion, .unica { padding: 1.8rem; border: 1px solid var(--stone-dk); }
+        .repeticion { background: var(--stone-lt); }
+        .unica { background: var(--basalt); color: var(--stone-lt); display: grid; align-content: center; justify-items: center; text-align: center; gap: 1rem; }
+        .regla-anios { display: block; font-weight: 600; margin-bottom: 0.5rem; }
+        .repeticion input[type="range"] { width: 100%; accent-color: var(--ember); }
+        .repeticion input[type="range"]:focus-visible { outline: 2px solid var(--ember); outline-offset: 4px; }
+        .atajos { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.7rem 0 1rem; }
+        .atajos button { font: inherit; font-size: 0.85rem; cursor: pointer; padding: 0.3rem 0.8rem; border-radius: 999px; border: 1px solid var(--stone-dk); background: transparent; color: var(--text-body); }
+        .atajos button[aria-pressed="true"] { background: var(--ember); border-color: var(--ember); color: #fff; }
+        .atajos button:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
+        .total-corderos { font-size: 1.1rem; margin-bottom: 0.8rem; }
+        .total-corderos strong { font-size: 2.6rem; color: var(--oxblood); font-variant-numeric: tabular-nums; }
+        .unica .total-corderos strong { color: var(--ember-light); font-size: 4rem; }
+        .rebano { display: grid; grid-template-columns: repeat(40, 1fr); gap: 2px; margin-bottom: 0.6rem; }
+        .rebano span { aspect-ratio: 1; border-radius: 50%; background: var(--stone-dk); transition: background 0.3s ease; }
+        .rebano span.ofrecido { background: var(--ember); }
+        .nota-rebano { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1rem; }
+        .una-vez blockquote { font-style: italic; line-height: 1.6; }
+        .una-vez cite { display: block; font-style: normal; font-weight: 600; font-size: 0.88rem; margin-top: 0.3rem; color: var(--ember); }
+        .unica cite { color: var(--ember-light); }
+        .unica-cordero { width: 5rem; height: 5rem; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle, rgba(217,122,74,0.45), transparent 70%); }
+        .unica-cordero span { width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--ember-light); box-shadow: 0 0 30px var(--ember-light); }
+
+        /* Índice flotante */
+        .indice-flotante { position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 150; display: grid; justify-items: end; gap: 0.5rem; }
+        .indice-boton {
+            position: relative; display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer; font: inherit; font-size: 0.85rem;
+            padding: 0.55rem 1rem 0.55rem 0.55rem; border-radius: 999px; border: 1px solid rgba(182,147,79,0.5);
+            background: var(--basalt); color: var(--stone-lt); box-shadow: 0 10px 24px -10px rgba(0,0,0,0.6);
+        }
+        .indice-boton > svg:not(.indice-anillo) { position: absolute; left: 0.95rem; width: 0.95rem; height: 0.95rem; }
+        .indice-anillo { width: 1.9rem; height: 1.9rem; transform: rotate(-90deg); }
+        .anillo-fondo { fill: none; stroke: rgba(242,236,224,0.15); stroke-width: 3; }
+        .anillo-avance { fill: none; stroke: var(--ember-light); stroke-width: 3; stroke-linecap: round; }
+        .indice-boton:focus-visible { outline: 2px solid var(--ember-light); outline-offset: 3px; }
+        .indice-lista {
+            max-height: 60vh; overflow-y: auto; width: min(22rem, calc(100vw - 2.4rem)); background: var(--stone-lt);
+            border: 1px solid var(--stone-dk); border-radius: 8px; box-shadow: 0 20px 40px -20px rgba(0,0,0,0.6); padding: 0.6rem;
+        }
+        .indice-lista ol { list-style: none; counter-reset: parte; }
+        .indice-lista a { display: block; padding: 0.5rem 0.7rem; border-radius: 4px; color: var(--text-body); text-decoration: none; font-size: 0.95rem; line-height: 1.3; }
+        .indice-lista a:hover { background: var(--ember-pale); }
+        .indice-lista a[aria-current="location"] { background: var(--ember); color: #fff; }
+        .indice-lista a:focus-visible { outline: 2px solid var(--ember); outline-offset: 1px; }
+
+        @media (max-width: 900px) {
+            .piedras { grid-template-columns: repeat(5, minmax(5.5rem, 1fr)); overflow-x: auto; }
+            .altar-panel, .una-vez-mesa { grid-template-columns: 1fr; padding: 1.3rem; }
+            .vasija-cuerpo { height: 7rem; }
+            .rebano { grid-template-columns: repeat(30, 1fr); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .piedra, .vasija-contenido, .rebano span, .altar-panel { transition: none; animation: none; }
+            .piedra[aria-selected="true"] .piedra-icono svg { animation: none; }
+        }
