@@ -14,7 +14,9 @@ function temaInicial(): Tema {
 }
 
 export function Pagina() {
-  const v = useVistos({ threshold: 0.05, rootMargin: '0px 0px -35px 0px' })
+  // threshold 0: con 0.05, en el celular las secciones de más de 20 pantallas (como
+  // «Interpretaciones históricas») nunca llegaban a verse y quedaban en blanco.
+  const v = useVistos({ threshold: 0, rootMargin: '0px 0px -35px 0px' })
   const [indiceAbierto, setIndiceAbierto] = useState(false)
   const [tema, setTema] = useState<Tema>(temaInicial)
   const [progreso, setProgreso] = useState(0)
