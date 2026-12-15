@@ -280,3 +280,105 @@
             box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4), 0 0 0 5px rgba(212,175,55,0.15);
         }
     
+
+        /* ══ Rediseño: galería de sombra y luz, y el juego ══ */
+        .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+        .cat-personajes { --tinta-cat: var(--crimson); }
+        .cat-animales { --tinta-cat: var(--lapis); }
+        .cat-plantas { --tinta-cat: var(--verdigris); }
+        .cat-universo { --tinta-cat: var(--gold); }
+
+        .galeria { margin-top: 1rem; }
+        .galeria-mandos { display: grid; gap: 1rem; justify-items: center; margin-bottom: 1.6rem; }
+        .galeria-filtros { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+        .galeria-filtros .folio-tab span { margin-left: 0.4rem; opacity: 0.6; }
+        .galeria-filtros .folio-tab[aria-pressed="true"] { color: var(--vellum-lt); background: var(--ink); border-color: var(--ink); }
+        .folio-tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+        .galeria-avance { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem 1.4rem; color: var(--text-muted); }
+        .galeria-avance p { display: flex; align-items: center; gap: 0.4rem; }
+        .galeria-avance svg { width: 1rem; height: 1rem; color: var(--gold); }
+        .galeria-avance strong { color: var(--crimson); font-size: 1.1rem; }
+        .boton-luz {
+            display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; font: inherit; font-size: 0.9rem;
+            padding: 0.35rem 0.9rem; border-radius: 999px; border: 1px solid var(--gold); background: transparent; color: var(--ink);
+        }
+        .boton-luz[aria-pressed="true"] { background: var(--gold); color: var(--ink-deep); }
+        .boton-luz:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+        .galeria-epigrafe { margin-bottom: 2rem; }
+
+        .mosaico { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: 1rem; align-items: start; }
+        .tesela { position: relative; background: var(--vellum-lt); border: 1px solid var(--vellum-dk); transition: box-shadow 0.4s ease; }
+        .tesela.abierta { grid-column: 1 / -1; }
+        .tesela.abierta .tesela-luz { max-width: 46rem; }
+        .tesela-frente {
+            position: relative; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 0.9rem; align-items: center;
+            width: 100%; text-align: left; cursor: pointer; font: inherit; padding: 1.1rem; background: none; border: none; color: var(--ink);
+        }
+        .tesela-frente:disabled { cursor: default; }
+        .tesela-frente:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; }
+        .capital {
+            grid-row: span 2; display: grid; place-items: center; width: 3.6rem; height: 3.6rem;
+            font-family: 'Cinzel', serif; font-size: 2.2rem; font-weight: 700; line-height: 1; color: var(--gold-light);
+            background: var(--tinta-cat); border: 2px solid var(--gold-light); box-shadow: inset 0 0 0 3px var(--tinta-cat), inset 0 0 0 4px rgba(212,175,55,0.6);
+            filter: grayscale(0.85) brightness(0.55); transition: filter 0.6s ease;
+        }
+        .tesela-icono { position: absolute; right: 0.8rem; top: 0.8rem; color: var(--text-muted); opacity: 0.4; transition: opacity 0.4s ease, color 0.4s ease; }
+        .tesela-icono svg { width: 1.3rem; height: 1.3rem; }
+        .tesela-nombre { font-family: 'Cinzel', serif; font-weight: 600; font-size: 1.05rem; line-height: 1.2; padding-right: 1.6rem; }
+        .tesela-rol { font-style: italic; font-size: 0.9rem; color: var(--text-muted); }
+        .tesela.descubierta .capital, .tesela.iluminada .capital, .tesela-frente:hover .capital { filter: none; }
+        .tesela.iluminada { box-shadow: 0 0 0 1px var(--gold-light), 0 18px 34px -22px rgba(168,128,30,0.8); background: #fffaf0; }
+        .tesela.iluminada .tesela-icono { opacity: 1; color: var(--tinta-cat); }
+        .tesela-luz { padding: 0 1.2rem 1.2rem; animation: amanecer 0.5s ease both; }
+        @keyframes amanecer { from { opacity: 0; filter: blur(3px); } to { opacity: 1; filter: none; } }
+        .tesela-desc { line-height: 1.7; margin-bottom: 0.8rem; }
+        .tesela-luz .chronicle-verse { margin: 0; }
+        .tesela-luz > .verse-ref { font-family: 'Cinzel', serif; font-size: 0.75rem; font-weight: 600; color: var(--tinta-cat); }
+        .tesela-cerrar {
+            position: absolute; right: 0.6rem; bottom: 0.6rem; display: grid; place-items: center; width: 2rem; height: 2rem; cursor: pointer;
+            border-radius: 50%; border: 1px solid var(--vellum-dk); background: var(--vellum-lt); color: var(--ink);
+        }
+        .tesela-cerrar svg { width: 1rem; height: 1rem; }
+        .tesela-cerrar:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+        /* Juego */
+        .juego { margin: 5rem auto 2rem; max-width: 760px; text-align: center; }
+        .juego .intro-rule { margin-left: auto; margin-right: auto; }
+        .juego-mesa, .juego-final { background: var(--vellum-lt); border: 1px solid var(--vellum-dk); padding: 1.8rem; text-align: left; }
+        .juego-paso { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.8rem; }
+        .juego-pista { border-left: 3px solid var(--gold); padding: 0.4rem 0 0.4rem 1.1rem; margin: 0 0 1.4rem; font-size: 1.08rem; line-height: 1.7; }
+        .juego-versiculo { font-style: italic; color: var(--text-muted); margin-top: 0.5rem; }
+        .juego-opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+        .juego-opcion {
+            position: relative; display: flex; align-items: center; gap: 0.6rem; text-align: left; cursor: pointer; font: inherit; font-size: 1rem;
+            padding: 0.8rem 2.4rem 0.8rem 0.9rem; background: #fffaf0; border: 1px solid var(--vellum-dk); color: var(--ink);
+            transition: border-color 0.2s ease, background 0.2s ease, opacity 0.3s ease;
+        }
+        .juego-opcion:hover:not(:disabled) { border-color: var(--gold); }
+        .juego-opcion:disabled { cursor: default; }
+        .juego-opcion:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+        .juego-opcion.correcta { background: var(--verdigris-pale); border-color: var(--verdigris); }
+        .juego-opcion.fallida { background: var(--crimson-pale); border-color: var(--crimson); }
+        .juego-opcion.apagada { opacity: 0.5; }
+        .juego-icono svg { width: 1.2rem; height: 1.2rem; color: var(--gold); }
+        .juego-marca { position: absolute; right: 0.8rem; width: 1.2rem; height: 1.2rem; }
+        .correcta .juego-marca { color: var(--verdigris); }
+        .fallida .juego-marca { color: var(--crimson); }
+        .juego-respuesta { min-height: 1.6em; margin: 1rem 0 0.6rem; font-weight: 600; }
+        .juego-boton {
+            display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer; font-family: 'Cinzel', serif; font-size: 0.85rem; font-weight: 600;
+            padding: 0.7rem 1.4rem; background: var(--ink); color: var(--vellum-lt); border: none;
+        }
+        .juego-boton svg { width: 1rem; height: 1rem; }
+        .juego-boton:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+        .juego-final { text-align: center; }
+        .juego-puntos strong { font-family: 'Cinzel', serif; font-size: 3.4rem; color: var(--crimson); }
+        .juego-final p { margin-bottom: 1rem; }
+
+        @media (max-width: 560px) {
+            .juego-opciones { grid-template-columns: 1fr; }
+            .juego-mesa, .juego-final { padding: 1.2rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .capital, .tesela-luz, .juego-opcion { transition: none; animation: none; }
+        }
