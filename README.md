@@ -834,13 +834,23 @@ Desde el 2026-12-13 las páginas se pasan a React una por una, sin cambiar sus d
 
 - **`web/`** es un proyecto Vite de varias páginas (React 19, TypeScript, Tailwind v4, Lucide). Cada archivo `.html` dentro de `web/` es una página, con la **misma ruta que tendrá en producción** (por ejemplo `web/page/Época de Jesús/apologia-cristiana.html`). `web/entradas.ts` las encuentra solas; no hay que registrarlas.
 - **Build:** `deploy/build.sh` copia el sitio viejo, compila `/comunidad` y al final copia `web/dist` encima. Una página de React reemplaza así a su versión vieja con la misma URL, y el log del build dice cuáles reemplazó.
-- **Cada página guarda su identidad visual.** Lo único compartido es `web/src/compartido/montar.tsx`. Al pasar una página se borra su HTML viejo en el mismo PR.
+- **Cada página guarda su identidad visual.** Lo compartido está en `web/src/compartido/`: `montar.tsx`, el encabezado del sitio (`EncabezadoSitio.tsx`, `menuSitio.ts`, `encabezado.css`), Firebase y la sesión (`firebase.ts`, `cuenta.ts`, `perfil.ts`, `sesion.ts`), la analítica y unos ganchos (`useVistos`, `useReveal`, `useClicFuera`, `useAnclasSuaves`). Al pasar una página se borra su HTML viejo en el mismo PR (o después, con permiso, si quedó alguno).
 - **Desarrollo:** `npm --prefix web run dev`. En desarrollo se sirven también las imágenes del sitio viejo (`/images/...`, fotos dentro de `page/`), así las rutas son las mismas que en producción.
 - **Pruebas:** `npm --prefix web test` (también corre en el build de Vercel).
 - **`/base-react`** es una página interna (noindex) que comprueba que la parte en React se publica.
 - **Portada (fase 1, 2026-12-13):** `web/index.html` reemplaza al `index.html` viejo con el mismo diseño y el mismo comportamiento: sin sesión manda a `/access.html`; panel de usuario, barra de Comunidad, menú y acceso de administración (botón, pie y triple clic en el logo). Se borraron `index.html`, `comunidad.js` y `js/main.js`, que solo usaba la portada. Cambios: los contadores de Comunidad cuentan en Firestore todos los temas y comentarios (antes leía hasta 100 y 1000, y mostraba 3 y 12 inventados si fallaba; ahora muestra «–»); Firestore y la analítica cargan aparte; se arreglaron 3 errores del menú del celular (el fondo oscuro solo cubría el encabezado, el «+» salía debajo del título y el botón de usuario quedaba encima del menú). En desarrollo, `http://localhost:5173/?demo` muestra la portada con un usuario de prueba sin iniciar sesión (Vite lo quita del build).
 - **Época de Jesús (fase 2, piloto, 2026-12-14):** las 5 páginas pasaron a React con `web/herramientas/convertir.py`, que convierte el HTML viejo en JSX sin cambiar clases, textos ni SVG, y copia su `<style>` a `estilos.css`. Las partes interactivas se conectan con reglas (`web/herramientas/epoca_de_jesus.py`): acordeón de preguntas, «Leer más», pestañas, citas que revelan una reflexión, conversores de medidas y tarjetas que aparecen al bajar (`useVistos`). El encabezado es uno solo para las páginas de contenido (`EncabezadoSitio` + `menuSitio.ts`) y cada página lo pinta con su CSS. Comparadas pixel por pixel con las viejas (1280 y 390 px): iguales. `Contenido.tsx` se edita a mano desde ahora; el conversor sirve para las secciones que faltan. Los `body > x` del CSS viejo pasan a `:where(#root) > x`. Se borró `page/Época de Jesús/images/` (9,8 MB), que ninguna página usaba.
 - **Figuras Bíblicas (fase 2, 2026-12-14):** las 8 páginas del menú pasaron a React con el mismo conversor (`web/herramientas/figuras_biblicas.py`). Tienen su propio encabezado, sin el menú del sitio, y así se quedan. Lo que antes armaba JavaScript ahora sale de datos: los 101 nombres (`nombres.ts`, con búsqueda y categorías) y las 125 escenas de la Galería (`escenas.ts`, con filtros, visor y «Copiar referencia»). Cantares conserva su índice, tema claro/oscuro, barra de progreso y botones para compartir; sus íconos de Font Awesome pasaron a Lucide (las marcas, en SVG propio) y ya no carga el CSS de Font Awesome. Las hojas externas (`tipologia-cantares-jardin.css`, `imagen-de-fe.css`) se copian junto a su página. El conversor ahora conserva los `&nbsp;`, lleva las `url()` del CSS a rutas absolutas y pasa a número `tabIndex` y similares. Nombres traía un `<svg>` pegado dentro de un `content:` del CSS, que el navegador descartaba; quedó la regla tal como la leía el navegador. Los visores 3D (`temple-3d.html`, `tabernaculo-3d.html`) siguen siendo apps aparte en `deploy/`. Se borraron 10 imágenes sin uso (30 MB) y los restos del visor 3D anterior (`temple-3d-viejo.html`, `templo-script.js`, `temple-data.js`, `javascript/templo3d/`, `javascript/tabernaculo3d/` y sus hojas `css/temple-*.css` y `css/tabernaculo-3d-app.css`). Comparadas con las viejas en 1280 y 390 px: iguales salvo los íconos de Cantares y las animaciones.
+- **Rediseño en React (desde 2026-12-14).** Pasada la paridad, cada página se rediseña una por una con interacción propia de su tema (no un esqueleto común). Cada una se revisa a 1280 y 390 px (sin desborde lateral ni errores de consola) y se une con su PR:
+  - **Portada «Scriptorium a la luz de la ventana»** (PR #5): un rayo de luz baja con la lectura e ilumina cada sección; encabezado transparente sobre la pintura que pasa a franja de madera.
+  - **Acceso «Lámpara a mis pies»** (PR #6): `web/access.html` reemplaza a `access.html`; la lámpara se enciende al entrar con Google; los mensajes de error están en `mensajes.ts` con pruebas.
+  - **Época de Jesús** (PR #7 a #11): Contexto histórico como atlas interactivo con láminas; El linaje de Cristo como constelación con buscador de profecías; Recursos académicos como el mercado de Cafarnaúm (convertidor de monedas y medidas, balanza, jornales y calendario hebreo con `Intl`); Grupos religiosos como la mesa del archivista del Sanedrín; Apología cristiana como diálogo en el ágora. El PR #10 añadió a `EncabezadoSitio` la franja de la sección (variables `--franja` y `--franja-acento`).
+  - **Figuras Bíblicas** (PR #12 a #19): AT a NT (estante de 66 libros, puente con 19 arcos de citas y río); Templo (plano que se recorre, codos a metros); Tabernáculo (campamento de Números 2 y 3 con el norte arriba y el oriente a la derecha, camino del sacerdote «vista desde el norte» y cubiertas); Nombres y simbología (diccionario del escriba, hoja inferior en el celular); Sacrificios (altar, reparto de porciones, contador de corderos de Números 28 y «una vez para siempre»); Cantares (tres lentes, línea de intérpretes y lectura en voz alta con `speechSynthesis`); Figuras de Cristo (galería de sombra y luz y el juego «¿Qué figura es?»); Galería (visor con zoom, arrastre y pellizco, presentación, pantalla completa, enlaces `#escena-N`, favoritas guardadas en el navegador y «Recorrer toda la Biblia»).
+  - **Nuestras enseñanzas «La casa sobre la roca»** (PR #20): `web/nuestras-ensenanzas/index.html`. Cada uno de los seis principios es una hilada de piedra que cae sobre la roca «Jesucristo, 1 Corintios 3:11» al leerlo; con las seis aparecen el techo y la cruz, y cada piedra lleva a su principio. «La casa que no cae» (Mateo 7:25) tiene el botón «Que venga la tormenta» (lluvia, viento y relámpago; la casa sigue en pie). Se conservan los 6 principios, sus 12 versículos y el cierre con 1 Timoteo 1:17; los datos están en `principios.ts` con pruebas. El mismo PR arregló el menú del celular de todas las páginas React: ya no se esconde a la derecha fuera de la pantalla (eso dejaba deslizar la página de lado), sino que se recorta con `clip-path`; el «+» de cada grupo ya no se ve como una bola dorada y los grupos cerrados no dejan una franja vacía. Ojo: la portada de una página no debe ser un `<header>`, porque hereda los estilos del menú.
+  - **Falsas Doctrinas, índice** (PR #21): `web/page/Falsas Doctrinas/falsasdoctrinas.html`. «Territorios del error» presenta las 8 enseñanzas erróneas como entradas de lectura (ícono, descripción y sus 4 citas) con un índice fijo que marca la que se lee (en el celular, franja que se desliza sola). El filtro «Ver por libro de la Biblia» cuenta cuántas doctrinas denuncia cada libro (Judas 6, 2 Pedro 5…), atenúa las demás y resalta la cita; la cuenta sale de `librosCitados()` en `doctrinas.ts`, con pruebas. Las etapas I a IV de la advertencia bíblica son estaciones (con teclado) y «El camino de regreso» cierra con los bereanos y los tres pilares. Se conserva todo el texto y las anclas `#doctrinas`, `#historia` y `#aplicaciones`. Ojo: un índice de página no debe ser `<nav>`, porque toma los estilos del menú del sitio.
+  - **Criterio para el contenido doctrinal:** nada de juegos ni metáforas que haya que descifrar (se descartaron una «piedra de toque» y unas «ovejas que son lobos»). React se usa para ordenar y explorar la información: índices que siguen la lectura, filtros, pestañas y búsqueda. Tampoco se añade texto nuevo sin consultarlo.
+  - **Faltan:** las otras 6 páginas de Falsas Doctrinas (una por una), Estudios Exegéticos, Tiempo del Fin y Estudios Bíblicos.
+  - **Archivos viejos que siguen en el repo:** `access.html`, `nuestras-ensenanzas/index.html` y `page/Falsas Doctrinas/falsasdoctrinas.html` ya no se publican (el build los tapa con la versión React); falta borrarlos.
 - **Firebase en `web/`:** las variables `VITE_FIREBASE_*` son las mismas de `/comunidad` (ya están en Vercel; para desarrollo, `web/.env.local`, que no se sube).
 - **Orden del plan:** fase 0 base, fase 1 portada, fase 2 secciones de contenido (piloto: Época de Jesús), fase 3 admin, acceso, perfil y temas (Firebase), fase 4 borrar lo viejo.
 
@@ -862,7 +872,11 @@ Página de Fe/
 │   └── dist/                           # Salida de build, copiada a dist/comunidad/ (deploy/build.sh)
 ├── web/                                # Páginas ya pasadas a React (ver «Migración a React»)
 │   ├── index.html                      # Portada (React desde 2026-12-13)
-│   └── src/                            # compartido/ (Firebase, sesión) y paginas/<página>/
+│   ├── access.html                     # Acceso «Lámpara a mis pies»
+│   ├── nuestras-ensenanzas/index.html  # «La casa sobre la roca»
+│   ├── page/                           # Época de Jesús, Figuras Bíblicas y Falsas Doctrinas (índice), mismas rutas que en producción
+│   ├── herramientas/                   # Conversor del HTML viejo a JSX
+│   └── src/                            # compartido/ (encabezado, Firebase, sesión, ganchos) y paginas/<sección>/<página>/
 ├── deploy/
 │   └── build.sh                        # Build combinado: sitio estático + comunidad-app + web
 ├── _archive/
@@ -896,19 +910,19 @@ Página de Fe/
 
 | Archivo | Estado |
 |---------|--------|
-| `index.html` | En React (`web/index.html`) desde 2026-12-13, mismo diseño "Amanecer en el Templo" |
-| `access.html` | Completado |
+| `index.html` | En React (`web/index.html`): rediseño "Scriptorium a la luz de la ventana" (PR #5, 2026-12-14) |
+| `access.html` | En React (`web/access.html`): "Lámpara a mis pies" (PR #6, 2026-12-14) |
 | `auth/profile.html` | Completado — estilo propio "ficha de miembro" (credencial con marco de foto, campos de credencial, placa de logros, bitácora de actividad con línea de tiempo) + Alpine.js como capa reactiva; ver historial 2026-08-24 |
 | `css/auth.css` | Completado |
 | `comunidad-app/` (bajo `/comunidad`) | Reemplaza al foro plano (`Comunidad/forum.html`/`topic.html`/`favorites.html`, archivado en `_archive/comunidad-legacy/`) — SPA propia en React/Vite con su propio sistema de diseño (shadcn/Tailwind), no la dirección "Refinado y Solemne" del resto del sitio; ver historial 2026-08-21 y [`comunidad-app/README.md`](./comunidad-app/README.md) |
 | `404.html` | Completado |
 | `admin.html` | Completado |
-| `nuestras-ensenanzas/index.html` | Completado — estilo propio "Fundamento de Roca", ver historial 2026-08-20 |
-| `page/Época de Jesús/recursos-academicos.html` | Completado — estilo propio "El Mercado de Cafarnaúm", ver historial 2026-08-20 |
-| `page/Época de Jesús/grupos-religiosos.html` | Completado — estilo propio "Expediente del Sanedrín", ver historial 2026-08-20 |
-| `page/Época de Jesús/contexto-historico.html` | Completado — estilo propio "Atlas Romano", ver historial 2026-08-20 |
-| `page/Época de Jesús/apologia-cristiana.html` | Completado — estilo propio "El Ágora", ver historial 2026-08-20 |
-| `page/Época de Jesús/estudio-contemporaneo.html` | Completado — estilo propio "Constelación Mesiánica", ver historial 2026-08-20 |
+| `nuestras-ensenanzas/index.html` | En React (`web/nuestras-ensenanzas/index.html`): "La casa sobre la roca" (PR #20, 2026-12-15) |
+| `page/Época de Jesús/recursos-academicos.html` | En React, rediseñada (PR #9); ver «Migración a React». Antes: Completado: estilo propio "El Mercado de Cafarnaúm", ver historial 2026-08-20 |
+| `page/Época de Jesús/grupos-religiosos.html` | En React, rediseñada (PR #10); ver «Migración a React». Antes: Completado: estilo propio "Expediente del Sanedrín", ver historial 2026-08-20 |
+| `page/Época de Jesús/contexto-historico.html` | En React, rediseñada (PR #7); ver «Migración a React». Antes: Completado: estilo propio "Atlas Romano", ver historial 2026-08-20 |
+| `page/Época de Jesús/apologia-cristiana.html` | En React, rediseñada (PR #11); ver «Migración a React». Antes: Completado: estilo propio "El Ágora", ver historial 2026-08-20 |
+| `page/Época de Jesús/estudio-contemporaneo.html` | En React, rediseñada (PR #8); ver «Migración a React». Antes: Completado: estilo propio "Constelación Mesiánica", ver historial 2026-08-20 |
 | `page/Estudios Bíblicos/revelacion-espiritu.html` | Completado: estilo propio "El Huerto de PaRDeS" (corte transversal de árbol; ver historial 2026-08-18) |
 | `page/Estudios Bíblicos/devocionales.html` | Completado: estilo propio "Bitácora Espiritual" (cuaderno personal; ver historial 2026-08-18) |
 | `page/Estudios Bíblicos/doctrina-basica.html` | Completado: estilo propio "Cimientos" (piedra caliza/óxido-rebar; ver historial 2026-08-18) |
@@ -924,7 +938,7 @@ Página de Fe/
 | `page/Estudios Bíblicos/estudios/apocaliptica-biblica.html` | Completado — dark sienna `#4a2810` |
 | `page/Estudios Bíblicos/estudios/teologia-sabiduria.html` | Completado — dark olive-green `#2e3820` |
 | `page/Falsas Doctrinas/sociedades-secretas.html` | Completado — estilo propio "Expediente Clasificado" (dossier/archivo, no el sistema tinta/oro; ver historial 2026-08-14) |
-| `page/Falsas Doctrinas/falsasdoctrinas.html` | Completado — estilo propio "Atlas del Error" (cartografía antigua, no el sistema tinta/oro; ver historial 2026-08-17) |
+| `page/Falsas Doctrinas/falsasdoctrinas.html` | En React, rediseñada (PR #21): «Territorios del error», lectura con índice y filtro por libro; ver «Migración a React». Antes: estilo propio "Atlas del Error" |
 | `page/Falsas Doctrinas/filosofias-griegas.html` | Completado — estilo propio "Papiro de Alejandría" (biblioteca antigua, no el sistema tinta/oro; ver historial 2026-08-17) |
 | `page/Falsas Doctrinas/gnosticismos.html` | Completado — estilo propio "Vasija de Nag Hammadi" (excavación arqueológica, no el sistema tinta/oro; ver historial 2026-08-17) |
 | `page/Falsas Doctrinas/masoneria.html` | Completado — estilo propio "Tribunal de la Verdad" (veredicto/sentencia, no el sistema tinta/oro; ver historial 2026-08-17). Contenido del artículo sin verificar, ver nota en historial |
@@ -938,14 +952,16 @@ Página de Fe/
 | `page/Estudios Bíblicos/estudios/examen.html` | Refinado — ya tenía header y fuentes correctas; Font Awesome (19 usos) reemplazado por Lucide; ver historial 2026-08-17 |
 | `page/Estudios Bíblicos/estudios/ministerio-pastoral.html` | Refinado — se conservó el concepto de "plano arquitectónico de la iglesia"; 36 emoji reemplazados por Lucide, header agregado, 'Roboto Slab' antes sin cargar; ver historial 2026-08-17 |
 | `page/Estudios Bíblicos/recursos/Cronograma Detallado.html` | Refinado — página hermana de analisisexgetico.html; Font Awesome (20 usos) reemplazado por Lucide, logo EMD agregado al header para consistencia con su página madre; ver historial 2026-08-17 |
-| `page/Figuras Bíblicas/at-a-nt.html` | Completado: estilo propio "Dos Testamentos, Un Río" (directorio de los 66 libros de la Biblia; ver historial 2026-08-18) |
-| `page/Figuras Bíblicas/figuras-cristo.html` | Completado: estilo propio "Manuscrito Iluminado"; ver historial 2026-08-18 |
-| `page/Figuras Bíblicas/sacrificios-figuras.html` | Completado: estilo propio "El Altar de Piedra"; ver historial 2026-08-18 |
-| `page/Figuras Bíblicas/templo-figuras.html` | Completado: estilo propio "Plano del Arquitecto"; ver historial 2026-08-18 |
+| `page/Figuras Bíblicas/at-a-nt.html` | En React, rediseñada (PR #12); ver «Migración a React». Antes: Completado: estilo propio "Dos Testamentos, Un Río" (directorio de los 66 libros de la Biblia; ver historial 2026-08-18) |
+| `page/Figuras Bíblicas/figuras-cristo.html` | En React, rediseñada (PR #18); ver «Migración a React». Antes: Completado: estilo propio "Manuscrito Iluminado"; ver historial 2026-08-18 |
+| `page/Figuras Bíblicas/sacrificios-figuras.html` | En React, rediseñada (PR #16); ver «Migración a React». Antes: Completado: estilo propio "El Altar de Piedra"; ver historial 2026-08-18 |
+| `page/Figuras Bíblicas/templo-figuras.html` | En React, rediseñada (PR #13); ver «Migración a React». Antes: Completado: estilo propio "Plano del Arquitecto"; ver historial 2026-08-18 |
 | `page/Figuras Bíblicas/temple-3d.html` | Completado: visor 3D del Templo de Salomón reconstruido con Three.js r178, paleta "Plano del Arquitecto"; ver historial 2026-08-18 |
 | `page/Figuras Bíblicas/tabernaculo-3d.html` | Completado: visor 3D del Tabernáculo (Éxodo 25-40), mismo patrón que temple-3d.html; ver historial 2026-08-18. Arca/propiciatorio recentrados en el Lugar Santísimo y "Ver interior" pasó a "Vista de rayos X" manual; ver historial 2026-08-19 |
-| `page/Figuras Bíblicas/nombres-simbologia.html` | Refinado: se conservó el concepto "pergamino/rollo antiguo" existente, se agregó el header del sitio que faltaba; ver historial 2026-08-18 |
-| `page/Figuras Bíblicas/tipologia-cantares.html` | Completado: estilo propio "Jardín Sellado"; ver historial 2026-08-18 |
+| `page/Figuras Bíblicas/nombres-simbologia.html` | En React, rediseñada (PR #15); ver «Migración a React». Antes: Refinado: se conservó el concepto "pergamino/rollo antiguo" existente, se agregó el header del sitio que faltaba; ver historial 2026-08-18 |
+| `page/Figuras Bíblicas/tipologia-cantares.html` | En React, rediseñada (PR #17); ver «Migración a React». Antes: Completado: estilo propio "Jardín Sellado"; ver historial 2026-08-18 |
+| `page/Figuras Bíblicas/tabernaculo-figuras.html` | En React, rediseñada (PR #14): campamento de las tribus, camino del sacerdote y cubiertas; ver «Migración a React» |
+| `page/Figuras Bíblicas/imagen-de-fe.html` | En React, rediseñada (PR #19): galería con visor de zoom, presentación y favoritas; ver «Migración a React» |
 | `page/Tiempo del Fin/introduccion.html` | Completado: estilo propio "Atalaya del Amanecer" (primera de 14 páginas de la categoría); ver historial 2026-08-18 |
 | `page/Tiempo del Fin/escatologia.html` | Completado: estilo propio "Genealogía Doctrinal" (árbol/línea de linaje doctrinal); ver historial 2026-08-19 |
 | `page/Tiempo del Fin/fundamentos/base-profetica.html` | Completado: estilo propio "Río Profético" (corriente que se ensancha); ver historial 2026-08-19 |
