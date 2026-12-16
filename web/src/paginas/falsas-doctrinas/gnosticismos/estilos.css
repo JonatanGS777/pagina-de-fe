@@ -1,0 +1,334 @@
+/* Gnosticismo: el estudio como un códice de papiro, con índice, búsqueda, pasajes por libro y glosario. */
+
+:root {
+    --noche: #1b130d;
+    --cuero: #4b2e1c;
+    --cuero-claro: #6b4429;
+    --papiro: #efe2c4;
+    --papiro-hondo: #e3d1a8;
+    --tinta: #2b1f15;
+    --tinta-suave: #6b5843;
+    --rubrica: #a3341f;
+    --ocre: #c8913f;
+    --ocre-claro: #e3b866;
+    --franja-acento: var(--ocre-claro);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Gentium Book Plus', serif; font-size: 1.1rem; line-height: 1.75; color: var(--tinta); background: var(--papiro); overflow-x: hidden; }
+h1, h2, h3, h4 { line-height: 1.15; }
+.container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+button, input { font: inherit; }
+
+    /* HEADER */
+    header {
+        background: rgba(27,19,13,0.97); backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(201,163,90,0.3); padding: 0.9rem 0;
+        position: sticky; top: 0; z-index: 1000;
+    }
+    .header-content { display: flex; justify-content: space-between; align-items: center; }
+    .logo { display: flex; align-items: center; gap: 1rem; text-decoration: none; }
+    .logo img {
+        height: 46px; border-radius: 50%; object-fit: cover;
+        border: 2px solid rgba(201,163,90,0.5); box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+    }
+    .logo-text { font-family: 'Gentium Book Plus', serif; font-weight: 700; font-size: 0.85rem; line-height: 1.3; color: var(--papiro); }
+    .logo-text span { display: block; font-style: italic; font-weight: 400; color: rgba(236,228,214,0.55); font-size: 0.68rem; }
+
+    .nav-toggle { display: none; background: none; border: 1px solid rgba(201,163,90,0.4); color: var(--papiro); cursor: pointer; padding: 0.4rem 0.7rem; }
+    .nav-toggle:hover { border-color: var(--ocre-claro); }
+
+    nav ul { display: flex; list-style: none; gap: 1.4rem; }
+    nav a {
+        color: rgba(236,228,214,0.78); text-decoration: none; font-family: 'Gentium Book Plus', serif; font-weight: 400;
+        font-size: 0.8rem; letter-spacing: 0.07em; text-transform: uppercase; transition: color 0.2s ease;
+        display: block; padding: 0.4rem 0; position: relative;
+    }
+    nav a:hover { color: var(--ocre-claro); }
+    nav a::after { content: ''; position: absolute; width: 0; height: 1px; bottom: 0; left: 0; background: var(--ocre-claro); transition: width 0.25s ease; }
+    nav a:hover::after { width: 100%; }
+
+    .menu-item-has-children { position: relative; }
+    .menu-item-has-children > a { display: flex; align-items: center; gap: 0.35rem; }
+    .menu-item-has-children > a::before { content: '▾'; font-size: 0.6rem; color: rgba(236,228,214,0.35); transition: all 0.3s ease; }
+    .menu-item-has-children > a::after { display: none !important; }
+    .menu-item-has-children:hover > a::before { color: var(--ocre-claro); transform: rotate(180deg); }
+
+    .sub-menu {
+        position: absolute; top: 100%; left: 0; width: 230px;
+        background: rgba(42,32,20,0.98); border: 1px solid rgba(201,163,90,0.25); border-top: 2px solid var(--ocre-claro);
+        padding: 0.5rem 0; display: none; z-index: 100; opacity: 0; transform: translateY(8px); transition: all 0.3s ease;
+    }
+    .sub-menu li { width: 100%; }
+    .sub-menu li + li { border-top: 1px solid rgba(201,163,90,0.1); }
+    .sub-menu a { padding: 0.65rem 1.1rem; font-size: 0.82rem; width: 100%; color: rgba(236,228,214,0.68); text-transform: none; border-left: 2px solid transparent; }
+    .sub-menu a::after { display: none; }
+    .sub-menu a:hover { background: rgba(201,163,90,0.08); color: var(--ocre-claro); border-left-color: var(--ocre-claro); padding-left: 1.4rem; }
+    .menu-item-has-children:hover .sub-menu { display: block; opacity: 1; transform: translateY(0); }
+
+    .nav-backdrop {
+        position: fixed; inset: 0; background: rgba(20,14,8,0.6); backdrop-filter: blur(3px);
+        z-index: 2400; opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    .nav-backdrop.active { opacity: 1; visibility: visible; }
+
+
+    @media (max-width: 768px) {
+        .nav-toggle { display: block; }
+        nav {
+            position: fixed; top: 0; right: -300px; width: 280px; height: 100vh;
+            background: rgba(27,19,13,0.99); z-index: 2500; transition: right 0.3s ease; overflow-y: auto; padding: 2rem;
+        }
+        nav.active { right: 0; }
+        nav ul { flex-direction: column; gap: 0; }
+        nav li { width: 100%; }
+        nav a { padding: 0.9rem 0; width: 100%; border-bottom: 1px solid rgba(201,163,90,0.08); }
+        nav a::after { display: none; }
+        .menu-item-has-children > a { justify-content: space-between; }
+        .menu-item-has-children > a::before { display: none; }
+        .menu-item-has-children > a::after {
+            display: flex !important; align-items: center; justify-content: center; content: '+' !important;
+            width: 22px; height: 22px; font-size: 0.9rem; font-family: initial !important; color: var(--ocre-claro) !important;
+            border: 1px solid rgba(201,163,90,0.35); border-radius: 50%; transition: all 0.3s ease;
+        }
+        .menu-item-has-children.active > a::after { transform: rotate(135deg) !important; }
+        .sub-menu {
+            position: static; width: 100%; box-shadow: none; border: none; background: rgba(255,255,255,0.04);
+            padding-left: 1rem; max-height: 0; overflow: hidden; display: block; opacity: 1; transform: none; transition: max-height 0.3s ease;
+        }
+        .menu-item-has-children.active > .sub-menu { max-height: 500px; }
+        .menu-item-has-children:hover .sub-menu { display: none; }
+        .menu-item-has-children.active .sub-menu { display: block; }
+        .sub-menu a:hover { background: transparent; padding-left: 0.5rem; border-left: none; }
+    }
+
+/* ── Portada: la lámina del hallazgo sobre cuero ── */
+.portada-codice {
+    display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 3rem 4.5rem; align-items: center;
+    padding: 4.5rem max(5vw, calc((100vw - 1180px) / 2)) 5rem;
+    color: var(--papiro);
+    background:
+        radial-gradient(ellipse at 80% 40%, rgba(227,184,102,0.14), transparent 55%),
+        repeating-linear-gradient(115deg, rgba(255,255,255,0.012) 0 3px, transparent 3px 7px),
+        linear-gradient(160deg, var(--cuero) 0%, var(--noche) 70%);
+}
+.portada-lugar { font-size: 1.05rem; font-style: italic; color: var(--ocre-claro); }
+.portada-codice h1 {
+    font-weight: 700; font-size: clamp(3rem, 7.5vw, 6rem); letter-spacing: -0.01em;
+    line-height: 1.02; margin-top: 0.5rem; color: var(--papiro);
+}
+.portada-lema { margin-top: 1.4rem; max-width: 31rem; font-size: 1.28rem; line-height: 1.55; color: rgba(239,226,196,0.8); }
+.portada-boton {
+    display: inline-block; margin-top: 2.2rem; padding: 0.75rem 1.6rem; border-radius: 3px;
+    background: var(--rubrica); color: var(--papiro); text-decoration: none; font-weight: 700;
+    box-shadow: 0 0 0 1px rgba(239,226,196,0.25) inset; transition: background 0.2s ease;
+}
+.portada-boton:hover { background: #b9402a; }
+.portada-boton:focus-visible { outline: 2px solid var(--ocre-claro); outline-offset: 3px; }
+.portada-lamina { position: relative; justify-self: center; width: min(100%, 440px); }
+.portada-lamina::before {
+    /* Las tapas de cuero del códice asoman detrás de la lámina. */
+    content: ''; position: absolute; inset: 1.1rem -1.1rem -1.1rem 1.1rem; border-radius: 4px;
+    background: var(--cuero-claro); box-shadow: 0 24px 50px rgba(0,0,0,0.45);
+}
+.portada-lamina img {
+    position: relative; display: block; width: 100%; height: auto; border-radius: 3px;
+    box-shadow: 0 0 0 1px rgba(239,226,196,0.2), 0 10px 30px rgba(0,0,0,0.35);
+}
+
+/* ── Herramientas: búsqueda y pasajes ── */
+.estudio { width: 90%; max-width: 1180px; margin: 0 auto; padding: 3.5rem 0 4rem; }
+.herramientas {
+    display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 1.4rem 2.5rem;
+    padding: 1.5rem 1.7rem; background: var(--papiro-hondo); border: 1px solid rgba(43,31,21,0.14); border-radius: 6px;
+}
+.buscador label, .pasajes-titulo { display: flex; align-items: center; gap: 0.45rem; font-weight: 700; color: var(--cuero); margin-bottom: 0.55rem; font-size: 1.02rem; }
+.pasajes-titulo svg { width: 1.1rem; height: 1.1rem; color: var(--rubrica); }
+.buscador-campo { position: relative; }
+.buscador-campo svg { position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); width: 1.15rem; height: 1.15rem; color: var(--tinta-suave); pointer-events: none; }
+.buscador input {
+    width: 100%; padding: 0.7rem 0.9rem 0.7rem 2.6rem; border: 1px solid rgba(43,31,21,0.3); border-radius: 4px;
+    background: #fbf5e6; color: var(--tinta); font-size: 1.05rem;
+}
+.buscador input:focus { outline: 2px solid var(--rubrica); outline-offset: 1px; border-color: var(--rubrica); }
+.pasajes-libros { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.pasajes-libros button {
+    display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.22rem 0.7rem; cursor: pointer;
+    background: transparent; color: var(--tinta); border: 1px solid rgba(43,31,21,0.3); border-radius: 999px; font-size: 0.95rem;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+.pasajes-libros button span { font-size: 0.78rem; color: var(--tinta-suave); }
+.pasajes-libros button:hover { border-color: var(--rubrica); }
+.pasajes-libros button[aria-pressed="true"] { background: var(--rubrica); border-color: var(--rubrica); color: var(--papiro); font-weight: 700; }
+.pasajes-libros button[aria-pressed="true"] span { color: rgba(239,226,196,0.8); }
+.pasajes-libros button:focus-visible { outline: 2px solid var(--rubrica); outline-offset: 2px; }
+
+/* ── Lectura con índice ── */
+.lectura { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 3.5rem; align-items: start; margin-top: 3rem; }
+.lectura > * { min-width: 0; }
+.indice { position: sticky; top: 6.5rem; }
+.indice ol { list-style: none; counter-reset: capitulo; }
+.indice li { counter-increment: capitulo; transition: opacity 0.25s ease; }
+.indice li.apagada { opacity: 0.35; }
+.indice a {
+    display: flex; align-items: baseline; gap: 0.6rem; padding: 0.45rem 0; color: var(--tinta-suave);
+    text-decoration: none; font-size: 1rem; line-height: 1.3; border-bottom: 1px solid rgba(43,31,21,0.1);
+}
+.indice a::before {
+    content: counter(capitulo, upper-roman); flex: 0 0 2rem; font-size: 0.85rem; color: var(--tinta-suave);
+}
+.indice li.leida a { color: var(--tinta); }
+.indice li.leida a::before { color: var(--ocre); }
+.indice li.actual a { color: var(--rubrica); font-weight: 700; }
+.indice li.actual a::before { color: var(--rubrica); }
+.indice a:hover { color: var(--tinta); }
+.indice a:focus-visible { outline: 2px solid var(--rubrica); outline-offset: 2px; }
+.indice-cuenta { margin-left: auto; padding: 0 0.45rem; border-radius: 999px; background: var(--rubrica); color: var(--papiro); font-size: 0.75rem; font-weight: 700; }
+
+.cuerpo { max-width: 44rem; }
+.capitulo { scroll-margin-top: 6rem; padding-bottom: 3rem; }
+.capitulo + .capitulo { padding-top: 3rem; border-top: 1px solid rgba(43,31,21,0.15); }
+.capitulo h2 { font-size: clamp(1.75rem, 3.2vw, 2.4rem); color: var(--tinta); margin-bottom: 1.2rem; }
+.capitulo h3 { font-size: 1.45rem; color: var(--rubrica); margin: 2.4rem 0 0.8rem; scroll-margin-top: 6rem; }
+.capitulo h4 { font-size: 1.15rem; color: var(--cuero); margin-bottom: 0.5rem; }
+.capitulo p + p { margin-top: 1rem; }
+.capitulo > p:first-of-type::first-letter {
+    /* Inicial en rojo, como las rúbricas de los manuscritos. */
+    float: left; font-weight: 700; font-size: 3.7rem; line-height: 0.82;
+    padding: 0.4rem 0.5rem 0 0; color: var(--rubrica);
+}
+.lista { list-style: none; margin: 1rem 0; display: grid; gap: 0.75rem; }
+.lista li { position: relative; padding-left: 1.5rem; }
+.lista li::before {
+    content: ''; position: absolute; left: 0.2rem; top: 0.72em; width: 0.45rem; height: 0.45rem;
+    background: var(--rubrica); transform: rotate(45deg);
+}
+.lista strong { color: var(--cuero); }
+
+.cita { white-space: nowrap; color: var(--cuero); }
+.termino {
+    background: none; border: none; padding: 0; color: inherit; cursor: help;
+    text-decoration: underline dotted var(--rubrica); text-decoration-thickness: 2px; text-underline-offset: 0.2em;
+}
+.termino:hover { color: var(--rubrica); }
+.termino:focus-visible { outline: 2px solid var(--rubrica); outline-offset: 2px; }
+mark.hallazgo { background: #f3cf7a; color: var(--tinta); border-radius: 2px; padding: 0 0.08em; }
+mark.hallazgo.actual { background: var(--rubrica); color: var(--papiro); box-shadow: 0 0 0 2px var(--rubrica); }
+
+/* ── Tabla comparativa ── */
+.comparador { margin: 1rem 0 2rem; }
+.comparador-barra { display: flex; justify-content: flex-end; margin-bottom: 0.7rem; }
+.comparador-modo {
+    display: inline-flex; align-items: center; gap: 0.4rem; background: none; border: none; cursor: pointer;
+    color: var(--rubrica); text-decoration: underline; text-underline-offset: 0.2em; font-size: 0.95rem;
+}
+.comparador-modo svg { width: 1rem; height: 1rem; }
+.comparador-modo:disabled { color: var(--tinta-suave); cursor: default; text-decoration: none; }
+.comparador-pestanas { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1rem; }
+.comparador-pestanas button {
+    padding: 0.35rem 0.8rem; cursor: pointer; background: transparent; border: 1px solid rgba(43,31,21,0.25);
+    border-radius: 3px; color: var(--tinta); font-size: 0.95rem; line-height: 1.3; text-align: left;
+}
+.comparador-pestanas button[aria-selected="true"] { background: var(--noche); border-color: var(--noche); color: var(--ocre-claro); font-weight: 700; }
+.comparador-pestanas button:focus-visible { outline: 2px solid var(--rubrica); outline-offset: 2px; }
+.comparador-panel { animation: aparecer 0.3s ease-out; }
+.comparador-fila { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid rgba(43,31,21,0.2); border-radius: 4px; overflow: hidden; }
+.lado { padding: 1.2rem 1.3rem; font-size: 1.02rem; line-height: 1.65; }
+.lado-gnostico { background: var(--noche); color: rgba(239,226,196,0.88); }
+.lado-gnostico .cita { color: var(--ocre-claro); }
+.lado-gnostico .termino { text-decoration-color: var(--ocre-claro); }
+.lado-biblico { background: #fbf5e6; border-left: 4px solid var(--rubrica); }
+.lado-titulo { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.5rem; }
+.lado-gnostico .lado-titulo { color: var(--ocre-claro); }
+.lado-biblico .lado-titulo { color: var(--rubrica); }
+.comparador-completa { display: grid; gap: 1.6rem; }
+.comparador-aspecto h4 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+
+/* ── Fases ── */
+.fases { list-style: none; margin: 1.2rem 0 1.6rem; border-left: 2px solid var(--ocre); }
+.fases > li { position: relative; padding: 0 0 1.4rem 1.6rem; }
+.fases > li::before {
+    content: ''; position: absolute; left: -0.5rem; top: 0.35rem; width: 0.85rem; height: 0.85rem; border-radius: 50%;
+    background: var(--papiro); border: 2px solid var(--rubrica);
+}
+.fases h4 { color: var(--rubrica); }
+
+/* ── Códices de Nag Hammadi ── */
+.codices { margin: 1rem 0 2rem; }
+.codices-lomos { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.codices-lomos button {
+    flex: 0 0 auto; padding: 0.6rem 0.9rem; cursor: pointer; border: none; border-radius: 4px 4px 0 0;
+    background: var(--cuero); color: rgba(239,226,196,0.78); font-size: 0.95rem; line-height: 1.25; max-width: 13rem; text-align: left;
+}
+.codices-lomos button:hover { color: var(--papiro); }
+.codices-lomos button[aria-selected="true"] { background: #fbf5e6; color: var(--rubrica); font-weight: 700; box-shadow: 0 -3px 0 var(--rubrica) inset; }
+.codices-lomos button:focus-visible { outline: 2px solid var(--rubrica); outline-offset: -2px; }
+.codice-hoja { padding: 1.4rem 1.5rem; background: #fbf5e6; border: 1px solid rgba(43,31,21,0.16); animation: aparecer 0.3s ease-out; }
+.codices:not(.codices-todos) .codice-hoja { border-top: 3px solid var(--cuero); }
+.codice-hoja h4 { font-size: 1.25rem; color: var(--rubrica); margin-bottom: 0.6rem; }
+.codice-hoja p + p { margin-top: 0.9rem; }
+.codices-todos { display: grid; gap: 1rem; }
+
+/* ── Navegador de resultados y notas del glosario ── */
+.navegador {
+    position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); z-index: 1200;
+    display: flex; align-items: center; gap: 0.3rem; padding: 0.4rem 0.45rem 0.4rem 1.1rem;
+    background: var(--noche); color: var(--papiro); border-radius: 999px; box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    max-width: calc(100vw - 1.5rem);
+}
+.navegador p { margin-right: 0.5rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.navegador button {
+    display: grid; place-items: center; width: 2.4rem; height: 2.4rem; flex-shrink: 0; border-radius: 50%; border: none; cursor: pointer;
+    background: rgba(239,226,196,0.1); color: var(--papiro);
+}
+.navegador button:hover:not(:disabled) { background: rgba(239,226,196,0.2); }
+.navegador button:disabled { opacity: 0.35; cursor: default; }
+.navegador button:focus-visible { outline: 2px solid var(--ocre-claro); outline-offset: 2px; }
+.navegador svg { width: 1.2rem; height: 1.2rem; }
+
+.nota-termino {
+    position: absolute; z-index: 1300; width: min(300px, calc(100vw - 24px)); padding: 0.9rem 2.4rem 1rem 1rem;
+    background: var(--noche); color: rgba(239,226,196,0.9); border-radius: 6px; border-top: 3px solid var(--rubrica);
+    box-shadow: 0 14px 34px rgba(0,0,0,0.35); font-size: 0.98rem; line-height: 1.5; animation: aparecer 0.2s ease-out;
+}
+.nota-nombre { font-weight: 700; color: var(--ocre-claro); margin-bottom: 0.2rem; }
+.nota-termino button { position: absolute; top: 0.5rem; right: 0.5rem; background: none; border: none; cursor: pointer; color: var(--papiro); padding: 0.2rem; }
+.nota-termino button svg { width: 1rem; height: 1rem; }
+
+/* ── Bibliografía y pie ── */
+.bibliografia { margin: 1rem 0 0 calc(230px + 3.5rem); max-width: 44rem; padding-top: 2rem; border-top: 3px double rgba(43,31,21,0.3); }
+.bibliografia h2 { font-size: 1.5rem; margin-bottom: 0.8rem; }
+.bibliografia ul { list-style: none; display: grid; gap: 0.45rem; }
+.bibliografia li { padding-left: 1.5rem; text-indent: -1.5rem; color: var(--tinta-suave); }
+.pie { background: var(--noche); color: rgba(239,226,196,0.55); text-align: center; padding: 1.6rem 1rem; font-size: 0.9rem; }
+
+@keyframes aparecer { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 900px) {
+    .herramientas { grid-template-columns: 1fr; padding: 1.2rem 1.1rem; }
+    .lectura { grid-template-columns: 1fr; gap: 1rem; margin-top: 2rem; }
+    /* En el celular el índice es una franja fija bajo el encabezado. */
+    .indice { top: 4.6rem; z-index: 5; margin: 0 -5vw; padding: 0.4rem 5vw; background: var(--papiro); border-bottom: 1px solid rgba(43,31,21,0.15); }
+    .indice ol { display: flex; gap: 0.2rem; overflow-x: auto; scrollbar-width: none; }
+    .indice ol::-webkit-scrollbar { display: none; }
+    .indice a { white-space: nowrap; border-bottom: 2px solid transparent; padding: 0.4rem 0.55rem; font-size: 0.95rem; }
+    .indice a::before { flex: none; }
+    .indice li.actual a { border-bottom-color: var(--rubrica); }
+    .capitulo, .capitulo h3 { scroll-margin-top: 8.5rem; }
+    .bibliografia { margin-left: 0; }
+}
+@media (max-width: 760px) {
+    .portada-codice { grid-template-columns: 1fr; padding-top: 3rem; padding-bottom: 3.5rem; }
+    .portada-lamina { width: min(80%, 340px); }
+    .comparador-fila { grid-template-columns: 1fr; }
+    .lado-biblico { border-left: none; border-top: 4px solid var(--rubrica); }
+    .lado { padding: 1rem 1.05rem; }
+    .codice-hoja { padding: 1.1rem 1.05rem; }
+    body { font-size: 1.05rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .comparador-panel, .codice-hoja, .nota-termino { animation: none; }
+    .indice li { transition: none; }
+}
