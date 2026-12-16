@@ -1126,7 +1126,7 @@ export function Contenido({ p }: { p: EstadoCantares }) {
                 </svg>
               </a>
               {" "}
-              <a href="https://www.youtube.com/@escudrinandoelmisteriodedi6877" title="YouTube">
+              <a href="https://www.youtube.com/@lagloriaesdelsenor" title="YouTube">
                 <svg className="ic-fa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M21.8 8.001a2.75 2.75 0 0 0-1.94-1.94C18.1 5.6 12 5.6 12 5.6s-6.1 0-7.86.46A2.75 2.75 0 0 0 2.2 8a28.6 28.6 0 0 0 0 8 2.75 2.75 0 0 0 1.94 1.94C5.9 18.4 12 18.4 12 18.4s6.1 0 7.86-.46A2.75 2.75 0 0 0 21.8 16a28.6 28.6 0 0 0 0-8ZM10 15.2V8.8l6 3.2Z" />
                 </svg>

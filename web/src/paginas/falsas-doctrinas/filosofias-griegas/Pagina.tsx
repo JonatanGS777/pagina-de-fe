@@ -279,7 +279,7 @@ export function Pagina() {
                 <Facebook />
               </a>
               <a
-                href="https://www.youtube.com/@escudrinandoelmisteriodedi6877"
+                href="https://www.youtube.com/@lagloriaesdelsenor"
                 aria-label="YouTube"
                 title="YouTube"
                 rel="noopener noreferrer"

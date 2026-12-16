@@ -46,7 +46,7 @@ export function PiePagina({ alAbrirAdmin }: { alAbrirAdmin: () => void }) {
                 <Facebook />
               </a>
               <a
-                href="https://www.youtube.com/@escudrinandoelmisteriodedi6877"
+                href="https://www.youtube.com/@lagloriaesdelsenor"
                 title="YouTube"
                 aria-label="YouTube"
                 rel="noopener noreferrer"
