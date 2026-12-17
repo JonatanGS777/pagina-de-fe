@@ -54,6 +54,12 @@ export function leerAvances(a: Lector): Record<string, Avance | null> {
       unidad: 'días',
       inicio: fecha(a, 'planDevocionalInicio'),
     },
+    'plan-tematico': {
+      hechos: cuantos(json(a, 'planTematicoLeidas'), esTexto, 42),
+      total: 42,
+      unidad: 'lecturas',
+      inicio: null,
+    },
   }
   return Object.fromEntries(Object.entries(lista).map(([id, x]) => [id, x.hechos > 0 || x.inicio ? x : null]))
 }

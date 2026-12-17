@@ -89,6 +89,11 @@ function Miniatura({ id, avance }: { id: string; avance: Avance | null }) {
       {Array.from({ length: 8 }, (_, i) => (
         <span key={i} className="mini-cajon" />
       ))}
+      {hechos > 0 && (
+        <div className="mini-friso-avance mini-tematico-avance">
+          <span style={{ width: `${(hechos / 42) * 100}%` }} />
+        </div>
+      )}
     </div>
   )
 }
