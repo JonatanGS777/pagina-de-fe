@@ -86,7 +86,6 @@ export type Estudio = (typeof ESTUDIOS)[number]
 
 /** El libro y el capítulo que estudia cada estudio. El del templo no es de un libro: va aparte. */
 export const UBICACION: Record<string, { libro: string; capitulo: number } | undefined> = {
-  cantarcantares: { libro: 'Cantares', capitulo: 3 },
   hebreos7: { libro: 'Hebreos', capitulo: 7 },
   mateo24: { libro: 'Mateo', capitulo: 24 },
   romanos11: { libro: 'Romanos', capitulo: 11 },

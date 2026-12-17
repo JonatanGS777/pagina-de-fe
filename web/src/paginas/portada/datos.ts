@@ -42,7 +42,10 @@ export const MENU: GrupoMenu[] = [
     titulo: 'Estudios exegéticos',
     enlaces: [
       { texto: 'Temas exegéticos', href: fb('Estudios Exegéticos', 'temas-exegeticos.html') },
-      { texto: 'Cantar de los Cantares', href: fb('Estudios Exegéticos', 'cantarcantares.html') },
+      { texto: 'Hebreos 7', href: fb('Estudios Exegéticos', 'hebreos7.html') },
+      { texto: 'Mateo 24', href: fb('Estudios Exegéticos', 'mateo24.html') },
+      { texto: 'Romanos 11', href: fb('Estudios Exegéticos', 'romanos11.html') },
+      { texto: 'Templo, sacerdocio e historia', href: fb('Estudios Exegéticos', 'templo.html') },
       { texto: 'Hebreo, arameo y griego en la Biblia', href: fb('Estudios Exegéticos', 'idiomas-biblia.html') },
       { texto: 'Enlaces de recursos', href: fb('Estudios Exegéticos', 'enlaces-recursos.html') },
       { texto: 'Diccionarios y comentarios', href: fb('Estudios Exegéticos', 'diccionarios-comentarios.html') },

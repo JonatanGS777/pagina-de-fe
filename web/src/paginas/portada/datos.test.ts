@@ -39,6 +39,6 @@ describe('enlaces de la portada', () => {
       'Época de Jesús',
       'Estudios bíblicos',
     ])
-    expect(MENU.reduce((n, g) => n + g.enlaces.length, 0)).toBe(41)
+    expect(MENU.reduce((n, g) => n + g.enlaces.length, 0)).toBe(44)
   })
 })
