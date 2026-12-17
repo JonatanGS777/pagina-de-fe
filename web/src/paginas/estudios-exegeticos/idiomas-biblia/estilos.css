@@ -1,0 +1,206 @@
+/* Idiomas de la Biblia: «Página de una políglota». Como las Biblias políglotas impresas, las tres
+   lenguas van en columnas paralelas, separadas por filetes, con rúbricas en rojo. Cada lengua tiene
+   su tinta: hebreo en granate, arameo en ocre, griego en azul. EB Garamond para el texto latino y el
+   griego politónico; Noto Serif Hebrew para el hebreo y el arameo con sus puntos y acentos. */
+
+:root {
+    --papel: #f5eedd;
+    --papel-hondo: #ebe0c6;
+    --tinta: #1f1b16;
+    --tinta-honda: #1a1612;
+    --tinta-suave: #5f564a;
+    --rubrica: #a3281e;
+    --oro: #d4ad62;
+    --hebreo: #8c2a2a;
+    --arameo: #8f6212;
+    --griego: #27507e;
+    --filete: rgba(31, 27, 22, 0.28);
+    --franja-acento: var(--oro);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body { font-family: 'EB Garamond', Georgia, serif; font-size: 1.25rem; line-height: 1.6; color: var(--tinta); background: var(--papel); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--rubrica); outline-offset: 3px; }
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+h1, h2, h3 { font-weight: 500; line-height: 1.15; }
+header nav a { white-space: nowrap; font-size: 1rem; }
+header .logo-text { white-space: nowrap; }
+
+/* Encabezado del sitio */
+header {
+    background: var(--tinta-honda); /* sin backdrop-filter: encerraría el menú fijo del celular */
+    border-bottom: 1px solid rgba(214, 178, 106, 0.25); padding: 0.9rem 0;
+    position: sticky; top: 0; z-index: 1000;
+}
+.header-content { display: flex; justify-content: space-between; align-items: center; }
+.logo { display: flex; align-items: center; gap: 1rem; text-decoration: none; }
+.logo img { height: 46px; border-radius: 50%; border: 2px solid rgba(214, 178, 106, 0.5); }
+.logo-text { font-weight: 600; font-size: 0.9rem; line-height: 1.3; color: var(--papel); }
+.logo-text span { display: block; font-weight: 400; font-style: italic; color: rgba(244, 239, 230, 0.6); font-size: 0.75rem; }
+.nav-toggle { display: none; background: none; border: 1px solid rgba(214, 178, 106, 0.4); color: var(--papel); cursor: pointer; padding: 0.4rem 0.7rem; border-radius: 4px; }
+nav ul { display: flex; list-style: none; gap: 1.4rem; }
+nav a { color: rgba(244, 239, 230, 0.8); text-decoration: none; font-size: 1rem; display: block; padding: 0.4rem 0; position: relative; transition: color 0.2s ease; }
+nav a:hover { color: var(--oro); }
+nav a::after { content: ''; position: absolute; width: 0; height: 1px; bottom: 0; left: 0; background: var(--oro); transition: width 0.25s ease; }
+nav a:hover::after { width: 100%; }
+.menu-item-has-children { position: relative; }
+.menu-item-has-children > a { display: flex; align-items: center; gap: 0.35rem; }
+.menu-item-has-children > a::before { content: '▾'; font-size: 0.6rem; color: rgba(244, 239, 230, 0.4); }
+.menu-item-has-children > a::after { display: none !important; }
+.sub-menu {
+    position: absolute; top: 100%; left: 0; width: 240px; background: var(--tinta-honda);
+    border: 1px solid rgba(214, 178, 106, 0.25); border-top: 2px solid var(--oro); padding: 0.5rem 0; display: none; z-index: 100;
+}
+.sub-menu a { padding: 0.6rem 1.1rem; font-size: 0.95rem; }
+.sub-menu a::after { display: none; }
+.sub-menu a:hover, .sub-menu a.active { background: rgba(214, 178, 106, 0.1); color: var(--oro); }
+.menu-item-has-children:hover .sub-menu { display: block; }
+.nav-backdrop { position: fixed; inset: 0; background: rgba(24, 14, 8, 0.6); z-index: 2400; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; }
+.nav-backdrop.active { opacity: 1; visibility: visible; }
+@media (max-width: 768px) {
+    .nav-toggle { display: block; }
+    nav {
+        position: fixed; top: 0; right: 0; width: 280px; height: 100vh; overflow-y: auto; padding: 2rem;
+        background: var(--tinta-honda); z-index: 2500; clip-path: inset(0 0 0 100%); transition: clip-path 0.3s ease;
+    }
+    nav.active { clip-path: inset(0); }
+    nav ul { flex-direction: column; gap: 0; }
+    nav a { padding: 0.9rem 0; border-bottom: 1px solid rgba(214, 178, 106, 0.1); }
+    nav a::after { display: none; }
+    .menu-item-has-children > a { justify-content: space-between; }
+    .menu-item-has-children > a::before { display: none; }
+    .sub-menu { position: static; width: 100%; border: none; background: rgba(255, 255, 255, 0.04); padding-left: 1rem; display: none; }
+    .menu-item-has-children:hover .sub-menu { display: none; }
+    .menu-item-has-children.active .sub-menu { display: block; }
+}
+
+/* ── Portada ── */
+.portada {
+    min-height: min(70vh, 600px); display: flex; align-items: center; padding: 5rem max(7vw, 1.2rem); color: var(--papel);
+    background:
+        linear-gradient(90deg, rgba(20, 16, 12, 0.94) 0%, rgba(20, 16, 12, 0.75) 42%, rgba(20, 16, 12, 0.1) 100%),
+        url('/page/Estudios Exegéticos/images/papiros-web.webp') center / cover no-repeat var(--tinta-honda);
+}
+.portada-texto { max-width: 36rem; }
+.portada h1 { font-size: clamp(2.8rem, 6.5vw, 5rem); font-weight: 500; }
+.portada p { margin-top: 1rem; color: rgba(245, 238, 221, 0.85); }
+.boton { display: inline-block; margin-top: 1.8rem; padding: 0.65rem 1.5rem; border: 1.5px solid var(--oro); color: var(--oro); text-decoration: none; font-size: 1.1rem; }
+.boton:hover { background: var(--oro); color: var(--tinta); }
+
+main { padding-bottom: clamp(3rem, 7vw, 5rem); }
+.entradilla { font-style: italic; color: var(--tinta-suave); margin: 0.4rem 0 1.4rem; }
+
+/* ── Por qué ── */
+.porque { max-width: 42rem; margin: 0 auto; padding: clamp(3.5rem, 8vw, 5.5rem) 1.2rem 0; }
+.porque h2 { font-size: clamp(2rem, 4.5vw, 2.8rem); }
+.porque p + p { margin-top: 0.8rem; }
+.capitular::first-letter { float: left; font-size: 4.2rem; line-height: 0.85; padding: 0.35rem 0.5rem 0 0; color: var(--rubrica); }
+.porque ul { margin: 0.8rem 0 0 1.4rem; }
+.porque li { margin-top: 0.3rem; }
+.porque li::marker { color: var(--rubrica); content: '¶  '; }
+
+.versiculo { max-width: 40rem; margin: clamp(3rem, 7vw, 4.5rem) auto 0; padding: 0 1.2rem; text-align: center; }
+.versiculo blockquote { font-style: italic; font-size: clamp(1.35rem, 2.8vw, 1.75rem); line-height: 1.45; }
+.versiculo figcaption { margin-top: 0.6rem; color: var(--rubrica); font-variant: small-caps; letter-spacing: 0.05em; }
+
+/* ── La página políglota ── */
+.poliglota { max-width: 1240px; margin: clamp(3.5rem, 8vw, 5.5rem) auto 0; padding: 0 max(3vw, 1rem); }
+.poliglota-encabezado { text-align: center; max-width: 42rem; margin: 0 auto 2rem; }
+.poliglota-encabezado h2 { font-size: clamp(2rem, 4.5vw, 2.8rem); }
+.columnas {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: #fbf6ea;
+    border-top: 3px double var(--tinta); border-bottom: 3px double var(--tinta); box-shadow: 0 20px 40px -30px rgba(31, 27, 22, 0.6);
+}
+.columna { display: flex; flex-direction: column; padding: 1.8rem clamp(1rem, 2vw, 1.8rem) 2rem; }
+.columna + .columna { border-left: 1px solid var(--filete); }
+.columna img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; filter: sepia(0.2); }
+.columna h3 { margin-top: 1.1rem; font-size: 1.75rem; text-align: center; }
+.columna-hebreo h3 { color: var(--hebreo); } .columna-arameo h3 { color: var(--arameo); } .columna-griego h3 { color: var(--griego); }
+.columna-cita { text-align: center; font-variant: small-caps; letter-spacing: 0.06em; color: var(--rubrica); font-size: 1.05rem; }
+.escritura { margin: 1rem 0 0.8rem; padding: 1.1rem 0; border-top: 1px solid var(--filete); border-bottom: 1px solid var(--filete); text-align: center; font-size: 1.85rem; line-height: 1.9; }
+.escritura-hebreo, .escritura-arameo { font-family: 'Noto Serif Hebrew', 'SBL Hebrew', serif; font-size: 1.7rem; line-height: 2.1; }
+.escritura-hebreo { color: var(--hebreo); } .escritura-arameo { color: var(--arameo); } .escritura-griego { color: var(--griego); }
+.traduccion { font-style: italic; text-align: center; }
+.referencia { text-align: center; font-size: 1rem; color: var(--tinta-suave); margin-top: 0.2rem; }
+.columna-texto { margin-top: 0.9rem; font-size: 1.12rem; hyphens: auto; text-align: justify; }
+.columna-ir { margin-top: auto; padding-top: 1.2rem; align-self: center; color: var(--rubrica); font-size: 1.1rem; text-underline-offset: 4px; }
+
+/* ── Cada idioma en pestañas ── */
+.estudio { max-width: 60rem; margin: clamp(3.5rem, 8vw, 5rem) auto 0; padding: 0 max(3vw, 1rem); scroll-margin-top: 84px; }
+.pestanas { display: flex; border-bottom: 1px solid var(--filete); }
+.pestanas button { flex: 1; padding: 0.8rem 0.5rem; border: 0; background: none; cursor: pointer; font-size: 1.3rem; color: var(--tinta-suave); border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.pestanas button[aria-selected='true'] { color: var(--tinta); }
+.pestanas .pestana-hebreo[aria-selected='true'] { border-bottom-color: var(--hebreo); color: var(--hebreo); }
+.pestanas .pestana-arameo[aria-selected='true'] { border-bottom-color: var(--arameo); color: var(--arameo); }
+.pestanas .pestana-griego[aria-selected='true'] { border-bottom-color: var(--griego); color: var(--griego); }
+.panel { padding: 2rem 0 0; }
+.panel h2 { font-size: clamp(2rem, 4.5vw, 2.6rem); }
+.estudio-hebreo .panel h2 { color: var(--hebreo); } .estudio-arameo .panel h2 { color: var(--arameo); } .estudio-griego .panel h2 { color: var(--griego); }
+.panel > p { max-width: 44rem; }
+.rasgos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 2.4rem; margin-top: 1.6rem; }
+.rasgos dt { font-size: 1.3rem; font-weight: 600; }
+.estudio-hebreo .rasgos dt { color: var(--hebreo); } .estudio-griego .rasgos dt { color: var(--griego); }
+.rasgos dd { margin-top: 0.2rem; font-size: 1.12rem; }
+.pasajes { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 1.4rem; }
+.pasajes li { padding: 0.25rem 0.8rem; border: 1px solid var(--arameo); color: var(--arameo); font-size: 1.05rem; }
+.frases { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+.frases li { padding: 1.1rem 1.3rem; background: #fbf6ea; border-left: 3px solid var(--arameo); }
+.frase { font-size: 1.45rem; font-style: italic; color: var(--arameo); }
+.frases li p + p { font-size: 1.08rem; margin-top: 0.2rem; }
+
+/* ── Recursos y videos ── */
+.recursos { max-width: 1180px; margin: clamp(3.5rem, 8vw, 5rem) auto 0; padding: 0 max(3vw, 1rem); }
+.recursos > h2 { font-size: clamp(2rem, 4.5vw, 2.6rem); text-align: center; }
+.recursos > .entradilla { text-align: center; }
+.recursos-lista, .videos { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; }
+.recursos-lista li { display: flex; flex-direction: column; padding: 1.4rem 1.5rem; border-top: 3px double var(--tinta); background: #fbf6ea; }
+.recursos-lista li > svg { width: 1.7rem; height: 1.7rem; color: var(--rubrica); }
+.recursos-lista h3, .video h3 { font-size: 1.45rem; margin-top: 0.5rem; }
+.recursos-lista p, .video p { font-size: 1.08rem; margin: 0.4rem 0 1rem; }
+.recursos-lista a, .video a { margin-top: auto; display: inline-flex; align-items: center; gap: 0.4rem; color: var(--rubrica); font-size: 1.1rem; text-underline-offset: 4px; }
+.recursos-lista a svg, .video a svg { width: 1rem; height: 1rem; }
+.videos-titulo { font-size: clamp(1.7rem, 3.5vw, 2.2rem); text-align: center; margin: 3.5rem 0 1.6rem; }
+.video { display: flex; flex-direction: column; }
+.video-marco { aspect-ratio: 16 / 9; background: var(--tinta-honda); }
+.video-marco iframe { width: 100%; height: 100%; border: 0; display: block; }
+.video-portada { position: relative; width: 100%; height: 100%; border: 0; cursor: pointer; display: grid; place-items: center; color: var(--papel); }
+.video-hebreo .video-portada { background: radial-gradient(circle at 50% 40%, #6e2323, #2a0f0f); }
+.video-griego .video-portada { background: radial-gradient(circle at 50% 40%, #2c5583, #0f1d2e); }
+.video-arameo .video-portada { background: radial-gradient(circle at 50% 40%, #82591a, #2d1f08); }
+.video-letra { font-family: 'Noto Serif Hebrew', 'EB Garamond', serif; font-size: clamp(2.8rem, 6vw, 4rem); opacity: 0.85; }
+.video-play { position: absolute; bottom: 0.9rem; left: 50%; translate: -50% 0; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.35rem 1rem; border-radius: 999px; background: rgba(245, 238, 221, 0.92); color: var(--tinta); font-size: 1rem; white-space: nowrap; }
+.video-play svg { width: 1rem; height: 1rem; fill: currentColor; }
+.video-portada:hover .video-play { background: var(--oro); }
+
+/* ── Pie ── */
+.pie { background: #1a1612; color: rgba(255, 252, 243, 0.78); padding: 3.5rem 0 1.5rem; }
+.contenedor { max-width: 1180px; margin: 0 auto; padding: 0 max(4vw, 1.2rem); }
+.pie-columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 2rem; }
+.pie h4 { color: var(--oro); font-size: 1.2rem; margin-bottom: 0.8rem; }
+.pie p, .pie li { font-size: 1rem; line-height: 1.6; }
+.pie ul { list-style: none; display: grid; gap: 0.45rem; }
+.pie li { display: flex; align-items: flex-start; gap: 0.5rem; }
+.pie li svg { width: 1rem; height: 1rem; flex-shrink: 0; margin-top: 0.3rem; color: var(--oro); }
+.pie a { color: inherit; text-decoration: none; }
+.pie a:hover { color: var(--oro); }
+.redes { display: flex; gap: 0.6rem; margin-top: 1rem; }
+.redes a { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid rgba(201, 154, 95, 0.45); }
+.redes svg { width: 1.1rem; height: 1.1rem; }
+.pie-derechos { text-align: center; font-size: 0.9rem; margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid rgba(255, 252, 243, 0.12); }
+
+@media (max-width: 960px) {
+    .columnas { grid-template-columns: minmax(0, 1fr); }
+    .columna + .columna { border-left: 0; border-top: 1px solid var(--filete); }
+    .columna img { max-height: 260px; }
+    .recursos-lista, .videos { grid-template-columns: minmax(0, 1fr); max-width: 34rem; margin: 0 auto; }
+}
+@media (max-width: 640px) {
+    body { font-size: 1.15rem; }
+    .rasgos, .frases { grid-template-columns: minmax(0, 1fr); }
+    .pestanas button { font-size: 1.05rem; }
+    .columna-texto { text-align: left; }
+}
