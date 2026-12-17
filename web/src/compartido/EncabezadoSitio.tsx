@@ -3,8 +3,6 @@ import { useClicFuera } from './useClicFuera'
 import { MENU_SITIO } from './menuSitio'
 import './encabezado.css'
 
-const ANCHO_MOVIL = 768
-
 /** Las páginas de Época de Jesús con el nombre de su rediseño, para la franja de la sección. */
 const EPOCA_DE_JESUS = [
   {
@@ -50,7 +48,8 @@ export function EncabezadoSitio({ actual }: Props) {
   // En el celular, tocar un grupo abre su lista en vez de seguir el enlace.
   const alClicGrupo = (evento: MouseEvent, titulo: string) => {
     evento.preventDefault()
-    if (window.innerWidth > ANCHO_MOVIL) return
+    // Solo cuando el menú va plegado (botón ☰ visible); cada página decide desde qué ancho.
+    if (boton.current && getComputedStyle(boton.current).display === 'none') return
     setGrupoAbierto((g) => (g === titulo ? null : titulo))
   }
 

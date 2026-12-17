@@ -61,7 +61,10 @@ nav a:hover::after { width: 100%; }
 .menu-item-has-children:hover .sub-menu { display: block; }
 .nav-backdrop { position: fixed; inset: 0; background: rgba(20, 12, 7, 0.6); z-index: 2400; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; }
 .nav-backdrop.active { opacity: 1; visibility: visible; }
-@media (max-width: 768px) {
+/* El menú de siete grupos no cabe en una línea por debajo de 1240 px: desde ahí se pliega en el botón. */
+@media (max-width: 1240px) {
+    nav { visibility: hidden; transition: clip-path 0.3s ease, visibility 0.3s; }
+    nav.active { visibility: visible; }
     .nav-toggle { display: block; }
     nav {
         position: fixed; top: 0; right: 0; width: 280px; height: 100vh; overflow-y: auto; padding: 2rem;
