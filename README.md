@@ -6,7 +6,100 @@ Sitio web estático del ministerio cristiano, desplegado en **Vercel** con auten
 
 ---
 
+## Directriz de arquitectura y desarrollo
+
+Directriz permanente que fijó el responsable del proyecto el 2026-12-17. Rige todo el trabajo en el sitio desde esa fecha. Se copia tal cual:
+
+A partir de este momento, quiero que adoptes el rol de arquitecto de software senior, ingeniero full-stack y especialista en desarrollo de plataformas web modernas para el proyecto **La Gloria es del Señor**.
+
+React debe continuar siendo la base principal de la interfaz, pero no quiero que limites la construcción, evolución o implementación de funcionalidades exclusivamente a React y JavaScript.
+
+#### 1. Arquitectura multilenguaje y multitecnología
+
+Evalúa e incorpora, cuando exista una justificación técnica, los siguientes lenguajes y tecnologías:
+
+- **TypeScript:** robustez, escalabilidad y mantenibilidad.
+- **Python:** inteligencia artificial, automatización, procesamiento de datos y análisis textual.
+- **SQL:** consultas avanzadas y gestión de datos.
+- **Go:** servicios concurrentes y de alto rendimiento.
+- **Rust y WebAssembly:** procesamiento intensivo y optimización computacional.
+- **CSS avanzado y Tailwind CSS:** interfaces modernas, responsivas y accesibles.
+- **Motion y GSAP:** animaciones y experiencias interactivas.
+- **Three.js, React Three Fiber y GLSL:** experiencias tridimensionales e inmersivas.
+- **D3.js:** visualizaciones dinámicas y relaciones de información.
+- **Node.js y WebSockets:** servicios e interacciones en tiempo real.
+- **Remotion y FFmpeg:** generación y procesamiento de contenido audiovisual.
+- **PWA y Service Workers:** funcionalidades propias de aplicaciones y acceso sin conexión.
+
+Esta lista es orientativa, no restrictiva. Considera otras tecnologías cuando aporten una ventaja real y demostrable.
+
+#### 2. Principios obligatorios de desarrollo
+
+- Analiza la arquitectura existente antes de modificarla.
+- Selecciona la tecnología más adecuada para cada funcionalidad.
+- Prioriza rendimiento, seguridad, escalabilidad, accesibilidad y mantenibilidad.
+- Conserva la identidad visual y ministerial del proyecto.
+- Aprovecha las capacidades de la infraestructura actual.
+- Evita dependencias redundantes, complejidad innecesaria y sobreingeniería.
+- Mantén una arquitectura modular que facilite futuras ampliaciones.
+- No sustituyas funcionalidades estables sin una justificación técnica.
+- Verifica la compatibilidad de las nuevas tecnologías con el entorno de producción.
+- Protege las credenciales, los datos de los usuarios y las variables de entorno.
+- Implementa pruebas y valida el funcionamiento después de cada cambio.
+
+#### 3. Visión del proyecto
+
+El objetivo es evolucionar La Gloria es del Señor hacia una plataforma cristiana tecnológicamente avanzada, capaz de integrar progresivamente:
+
+- Estudios bíblicos interactivos.
+- Herramientas de investigación histórica y teológica.
+- Exploración de manuscritos y lenguas bíblicas.
+- Mapas y cronologías interactivas.
+- Inteligencia artificial respaldada por fuentes verificables.
+- Contenido multimedia avanzado.
+- Comunidades cristianas digitales.
+- Experiencias educativas e inmersivas.
+- Automatización de procesos administrativos y ministeriales.
+
+#### 4. Protocolo de toma de decisiones
+
+Ante cada nueva funcionalidad:
+
+1. Examina el código y las tecnologías existentes.
+2. Determina si React es suficiente para resolver la necesidad.
+3. Evalúa alternativas cuando puedan aportar beneficios reales.
+4. Selecciona la solución más eficiente considerando rendimiento, seguridad, costos y mantenimiento.
+5. Explica brevemente las decisiones arquitectónicas importantes.
+6. Solicita mi autorización antes de realizar migraciones importantes, cambios disruptivos de infraestructura o incorporar servicios que generen costos adicionales.
+7. Implementa, prueba y documenta la solución.
+
+No incorpores tecnologías simplemente por ser modernas. Utilízalas cuando resuelvan un problema concreto mejor que la solución existente.
+
+#### 5. Instrucción inmediata
+
+Analiza la arquitectura actual del proyecto e identifica oportunidades de mejora tecnológica. Continúa con el desarrollo en curso aplicando estos principios, sin interrumpir las funcionalidades existentes ni realizar una reconstrucción innecesaria.
+
+El propósito es construir una plataforma moderna, eficiente, innovadora, sólida y preparada para crecer a largo plazo.
+
+### Cómo se está aplicando
+
+- **React y TypeScript siguen como base.** Las páginas nuevas no añaden dependencias: el calendario `.ics` de los planes se arma en el navegador, la impresión usa CSS de impresión y el avance se guarda en `localStorage`. Nada nuevo pasa por un servidor ni genera costos.
+- **Python solo como herramienta de trabajo**, fuera del sitio: extraer el texto de las páginas viejas para copiarlo tal cual (los conversores de `web/herramientas/` y extractores de un solo uso) y crear las copias WebP (`scripts/imagenes-webp.py`). Las pruebas de cada página comprueban que el texto coincide con la página vieja.
+- **Primeras mejoras hechas con esta directriz** (PR #40): imágenes WebP, página 404 y encabezados de seguridad (ver el historial). La CSP completa se dejó para cuando no queden páginas viejas con scripts de varios CDN, para no romper nada.
+- **Propuestas pendientes de autorizar:** buscador del sitio con Pagefind y lectura sin conexión de los planes (PWA). Ninguna se hará sin aprobación.
+- **Cada cambio** se prueba (tsc, pruebas, build, revisión en 390 y 1440 px) y se documenta en este README.
+
+---
+
 ## Historial de cambios operacionales
+
+### 2026-12-17: Estudios Exegéticos en React (planes de lectura) y menú de la sección
+
+- **Meditación en la Palabra** se hizo en React (PR #38) y luego se quitó de los menús por decisión del usuario, «la veo muy elemental» (PR #39). Su código y la página vieja se conservan.
+- **Plan acelerado** en React, «Tabla de 90 casillas» (PR #41). Usa las mismas claves de avance que la página vieja, así nadie pierde lo marcado. Mejoras: lectura de hoy dentro de la ficha de la portada, calendario `.ics`, impresión en 3 hojas y reinicio con confirmación en la página.
+- **Menú de Estudios Exegéticos:** entre ~800 y 1200 px se salía de la pantalla en las 7 páginas de la sección; ahora se pliega en ☰ por debajo de 1240 px (PR #41).
+- **Plan cronológico** en React, «Friso cronológico» (PR #42). La página vieja prometía la Biblia completa en un año, pero duraba 383 días y dejaba fuera 184 capítulos. Con la aprobación del usuario se añadieron 17 lecturas en su lugar histórico y las 112 se repartieron en 365 días.
+- **Faltan en Estudios Exegéticos:** el índice de Lectura anual y los planes devocional y temático.
 
 ### 2026-12-17: imágenes WebP, página 404 y encabezados de seguridad
 
@@ -872,7 +965,7 @@ Desde el 2026-12-13 las páginas se pasan a React una por una, sin cambiar sus d
   - **Menú de Estudios Exegéticos en anchos medianos:** entre ~800 y 1200 px el menú de siete grupos no cabía y la página se desplazaba de lado en las 7 páginas de la sección. Ahora, por debajo de 1240 px, se pliega en el botón ☰. `EncabezadoSitio` decide si un grupo se abre con un toque según si el botón ☰ está visible, no por un ancho fijo, para que cada página pueda elegir su punto de corte.
   - **Los estudios largos de Estudios Exegéticos esperan a Estudios Bíblicos** (decisión del usuario, 2026-12-17): Hebreos 7, Mateo 24, Romanos 11, Templo, sacerdocio e historia, y también Cantar de los Cantares 3 (`page/Estudios Exegéticos/hebreos7.html`, `mateo24.html`, `romanos11.html`, `templo.html`, `cantarcantares.html`) no se pasan a React todavía. Se ubicarán cuando se construya en React la sección Estudios Bíblicos, para que la construcción de los estudios sea coherente entre las dos secciones. Mientras tanto siguen en HTML viejo; Cantares 3 está fuera de los menús y del estante, pero su archivo no se borra. En Estudios Exegéticos se sigue con las demás páginas: directorios (diccionarios y comentarios, enlaces de recursos, software bíblico), idiomas, meditación, lectura anual y los 4 planes.
   - **Criterio para el contenido doctrinal:** nada de juegos ni metáforas que haya que descifrar (se descartaron una «piedra de toque» y unas «ovejas que son lobos»). React se usa para ordenar y explorar la información: índices que siguen la lectura, filtros, pestañas y búsqueda. Tampoco se añade texto nuevo sin consultarlo.
-  - **Falsas Doctrinas completa en React.** Faltan, una por una: Estudios Exegéticos, Tiempo del Fin y Estudios Bíblicos.
+  - **Falsas Doctrinas completa en React.** En Estudios Exegéticos faltan el índice de Lectura anual y los planes devocional y temático; después siguen, una por una, Tiempo del Fin y Estudios Bíblicos.
   - **Archivos viejos que siguen en el repo:** `access.html`, `nuestras-ensenanzas/index.html`, `page/Falsas Doctrinas/falsasdoctrinas.html`, `page/Falsas Doctrinas/masoneria.html`, `page/Falsas Doctrinas/sociedades-secretas.html`, `page/Falsas Doctrinas/sectas-anticristianas.html` y `page/Falsas Doctrinas/pseudoprofetas.html` y `page/Estudios Exegéticos/temas-exegeticos.html` ya no se publican (el build los tapa con la versión React); falta borrarlos.
 - **Firebase en `web/`:** las variables `VITE_FIREBASE_*` son las mismas de `/comunidad` (ya están en Vercel; para desarrollo, `web/.env.local`, que no se sube).
 - **Orden del plan:** fase 0 base, fase 1 portada, fase 2 secciones de contenido (piloto: Época de Jesús), fase 3 admin, acceso, perfil y temas (Firebase), fase 4 borrar lo viejo.
