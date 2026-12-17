@@ -38,7 +38,7 @@ import {
 } from './contenido'
 import { EN_ORDEN } from './tiempo'
 import { Linea } from './Linea'
-import { PiePagina } from './PiePagina'
+import { PieContenido } from '@/compartido/PieContenido'
 
 // Un ícono por cada influencia y cada símbolo, en el orden del texto.
 const ICONOS_INFLUENCIA: LucideIcon[] = [Banknote, Vote, Swords, EyeOff, Library]
@@ -202,7 +202,7 @@ export function Pagina() {
         </section>
       </main>
 
-      <PiePagina />
+      <PieContenido />
     </>
   )
 }

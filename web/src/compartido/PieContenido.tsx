@@ -41,8 +41,11 @@ function Instagram() {
   )
 }
 
-/** Pie del sitio: ministerio, enlaces rápidos, contacto y redes. */
-export function PiePagina() {
+/**
+ * Pie de las páginas de contenido: ministerio, enlaces rápidos, contacto y redes.
+ * Cada página lo pinta con su CSS (.pie, .pie-columnas, .pie-col, .redes, .pie-derechos).
+ */
+export function PieContenido() {
   return (
     <footer className="pie">
       <div className="contenedor pie-columnas">
