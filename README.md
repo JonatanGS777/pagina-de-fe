@@ -8,6 +8,13 @@ Sitio web estático del ministerio cristiano, desplegado en **Vercel** con auten
 
 ## Historial de cambios operacionales
 
+### 2026-12-17: imágenes WebP, página 404 y encabezados de seguridad
+
+- **Imágenes:** 179 imágenes pesadas que usan las páginas tienen ahora su copia WebP al lado (103,6 MB → 26,3 MB; la galería de Imagen de fe pasa de 48 MB a una fracción). Las páginas, viejas y de React, apuntan al WebP; los JPG/PNG originales siguen en su sitio y las etiquetas `og:image` siguen usando el JPG para las vistas previas al compartir. Para nuevas imágenes: `python3 scripts/imagenes-webp.py . --hacer`. La prueba `web/src/compartido/imagenes.test.ts` revisa que toda imagen fija que nombran las páginas de React exista.
+- **404:** la página `404.html` ya se mostraba sola; se arregló su botón al foro (iba a `/Comunidad/forum.html`, retirado; ahora `/comunidad`), se cambiaron los iconos de Font Awesome por Lucide en SVG (sin CDN) y se quitó el guion largo del título. Se quitó de `vercel.json` la regla que mandaba toda dirección a `index.html`, que no tenía efecto.
+- **Seguridad:** `vercel.json` añade `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: SAMEORIGIN` (nadie puede meter el sitio en un marco ajeno; los videos de YouTube dentro del sitio siguen igual) y `Permissions-Policy` sin cámara, micrófono, ubicación, pagos ni USB. HSTS ya lo pone Vercel. Una CSP completa queda para cuando no queden páginas viejas con scripts de varios CDN.
+- **Sin usar:** unas 199 imágenes (≈190 MB) no las nombra ninguna página; se conservan hasta revisarlas.
+
 ### 2026-08-11 — Migración a Vercel, SSL, seguridad de Firestore y SEO
 
 - **Hosting:** dominios `lagloriaesdelsenor.com`/`.org` (+ `www`) conectados al proyecto Vercel `pagina-de-fe`, con DNS en GoDaddy apuntando por A/CNAME (sin delegar nameservers).

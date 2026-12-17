@@ -28,7 +28,7 @@ export const ESTACIONES: Estacion[] = [
       'El recinto medía 100 codos de largo por 50 de ancho y estaba cercado con cortinas de lino de 5 codos de alto. Al oriente, una cortina de 20 codos tejida en azul, púrpura, carmesí y lino fino formaba la única entrada, sostenida por cuatro columnas.',
     lectura:
       'La entrada única ayuda a contemplar la afirmación de Jesús: «Yo soy la puerta» y «nadie viene al Padre sino por mí». La relación es cristológica y temática; Éxodo no asigna un significado independiente a cada color o columna.',
-    imagen: '/page/Figuras Bíblicas/images/tabernacle-court-gate-plate.jpg',
+    imagen: '/page/Figuras Bíblicas/images/tabernacle-court-gate-plate.webp',
     alt: 'Reconstrucción del atrio y la puerta oriental del tabernáculo',
     lamina: 'Atrio y acceso',
     enlaces3d: [{ href: '/page/Figuras Bíblicas/tabernaculo-3d.html?part=puerta-atrio', texto: 'Ver la puerta en 3D' }],
@@ -42,7 +42,7 @@ export const ESTACIONES: Estacion[] = [
       'Era una estructura cuadrada de madera de acacia revestida de bronce, de 5 × 5 × 3 codos. Tenía cuernos en sus cuatro esquinas, un enrejado de bronce, argollas y varas para transportarlo. Allí se presentaban los sacrificios prescritos.',
     lectura:
       'Los sacrificios mostraban la gravedad del pecado y la necesidad de expiación. Hebreos contrasta esas ofrendas repetidas con la entrega única y suficiente de Cristo, que perfecciona para siempre a los santificados.',
-    imagen: '/page/Figuras Bíblicas/images/tabernacle-altar-plate.jpg',
+    imagen: '/page/Figuras Bíblicas/images/tabernacle-altar-plate.webp',
     alt: 'Reconstrucción del altar de bronce del tabernáculo',
     lamina: 'Atrio',
     enlaces3d: [{ href: '/page/Figuras Bíblicas/tabernaculo-3d.html?part=altar', texto: 'Ver el altar en 3D' }],
@@ -56,7 +56,7 @@ export const ESTACIONES: Estacion[] = [
       'La fuente y su base eran de bronce y estaban situadas entre el altar y la entrada de la tienda. Aarón y sus hijos debían lavar allí sus manos y pies antes de ministrar. Éxodo no ofrece dimensiones ni una forma decorativa precisa.',
     lectura:
       'Su función expresa la necesidad de limpieza para el servicio. El Nuevo Testamento habla del lavamiento de la regeneración y de la purificación por la Palabra; esas conexiones son temáticas y no convierten la fuente en una descripción directa del bautismo.',
-    imagen: '/page/Figuras Bíblicas/images/tabernacle-basin-plate.jpg',
+    imagen: '/page/Figuras Bíblicas/images/tabernacle-basin-plate.webp',
     alt: 'Reconstrucción de la fuente de bronce del tabernáculo',
     lamina: 'Atrio',
     enlaces3d: [{ href: '/page/Figuras Bíblicas/tabernaculo-3d.html?part=fuente', texto: 'Ver la fuente en 3D' }],
@@ -70,7 +70,7 @@ export const ESTACIONES: Estacion[] = [
       'La tienda combinaba cortinas interiores de lino con querubines, una cubierta de pelo de cabra, pieles de carnero teñidas de rojo y una cubierta exterior cuyo material exacto es discutido. Cuarenta y ocho tablas de acacia revestidas de oro descansaban sobre basas de plata.',
     lectura:
       'El tema central es la presencia de Dios en medio de su pueblo. Juan 1:14 afirma que el Verbo «habitó» entre nosotros usando el lenguaje de poner una tienda. No es necesario convertir cada cubierta o material en un símbolo independiente de Cristo.',
-    imagen: '/page/Figuras Bíblicas/images/tabernacle-coverings-plate.jpg',
+    imagen: '/page/Figuras Bíblicas/images/tabernacle-coverings-plate.webp',
     alt: 'Reconstrucción visual de la tienda y sus cubiertas',
     lamina: 'Estructura portátil',
     enlaces3d: [{ href: '/page/Figuras Bíblicas/tabernaculo-3d.html?part=tienda', texto: 'Ver la tienda en 3D' }],
@@ -84,7 +84,7 @@ export const ESTACIONES: Estacion[] = [
       'La primera cámara de la tienda ocupaba 20 × 10 codos. Allí se situaban el candelero al sur, la mesa al norte y el altar del incienso delante del velo. Los sacerdotes entraban regularmente para cumplir su servicio.',
     lectura:
       'Hebreos usa la disposición del santuario para explicar que el acceso pleno todavía no se había manifestado bajo el primer pacto. La luz, el pan y el incienso preparan temas que el Nuevo Testamento desarrolla en Cristo y en la adoración de su pueblo.',
-    imagen: '/page/Figuras Bíblicas/images/tabernacle-holy-place-plate.jpg',
+    imagen: '/page/Figuras Bíblicas/images/tabernacle-holy-place-plate.webp',
     alt: 'Reconstrucción orientativa del lugar santo del tabernáculo',
     lamina: 'Vista orientativa',
     enlaces3d: [
@@ -100,7 +100,7 @@ export const ESTACIONES: Estacion[] = [
       'Fue labrado a martillo de un talento de oro puro. Una caña central y seis brazos sostenían siete lámparas, con copas semejantes a flores de almendro, cálices y flores integrados en una sola pieza.',
     lectura:
       'Jesús se presenta como la luz del mundo y Apocalipsis emplea candelabros para representar iglesias. Estas conexiones sostienen una lectura sobre testimonio y presencia, pero no asignan un significado oculto a cada copa, cáliz o brazo.',
-    imagen: '/page/Figuras Bíblicas/images/tabernacle-lampstand-plate.jpg',
+    imagen: '/page/Figuras Bíblicas/images/tabernacle-lampstand-plate.webp',
     alt: 'Reconstrucción del candelero de oro de siete lámparas',
     lamina: 'Lugar santo',
     enlaces3d: [{ href: '/page/Figuras Bíblicas/tabernaculo-3d.html?part=candelero', texto: 'Ver el candelero en 3D' }],
@@ -114,7 +114,7 @@ export const ESTACIONES: Estacion[] = [
       'La mesa medía 2 × 1 × 1,5 codos y era de acacia revestida de oro. Tenía moldura, reborde, argollas y varas, además de utensilios de oro. Cada sábado se colocaban doce panes en dos grupos de seis delante del Señor.',
     lectura:
       'El pan expresa provisión, pacto y comunión delante de Dios. Jesús se presenta como el pan de vida que da vida al mundo. El número de panes corresponde a Israel; identificarlo directamente con los apóstoles sería una aplicación posterior.',
-    imagen: '/page/Figuras Bíblicas/images/tabernacle-table-plate.jpg',
+    imagen: '/page/Figuras Bíblicas/images/tabernacle-table-plate.webp',
     alt: 'Reconstrucción de la mesa con doce panes de la Presencia',
     lamina: 'Lugar santo',
     enlaces3d: [{ href: '/page/Figuras Bíblicas/tabernaculo-3d.html?part=mesa', texto: 'Ver la mesa en 3D' }],
@@ -128,7 +128,7 @@ export const ESTACIONES: Estacion[] = [
       'Este altar de acacia revestida de oro medía 1 × 1 × 2 codos. Tenía cuernos, moldura, argollas y varas. Aarón quemaba incienso aromático cada mañana y cada tarde y, una vez al año, hacía expiación sobre sus cuernos.',
     lectura:
       'Los Salmos y Apocalipsis relacionan el incienso con las oraciones del pueblo de Dios. Hebreos presenta a Cristo intercediendo siempre por quienes se acercan a Dios por medio de él; oración e intercesión convergen sin confundirse.',
-    imagen: '/page/Figuras Bíblicas/images/tabernacle-incense-altar-plate.jpg',
+    imagen: '/page/Figuras Bíblicas/images/tabernacle-incense-altar-plate.webp',
     alt: 'Reconstrucción del altar de oro para el incienso',
     lamina: 'Lugar santo',
     enlaces3d: [{ href: '/page/Figuras Bíblicas/tabernaculo-3d.html?part=incensario', texto: 'Ver el altar en 3D' }],
@@ -142,7 +142,7 @@ export const ESTACIONES: Estacion[] = [
       'La cortina de azul, púrpura, carmesí y lino fino llevaba querubines bordados. Colgaba de ganchos de oro sobre cuatro columnas de acacia revestidas de oro, asentadas en basas de plata, y separaba los dos espacios de la tienda.',
     lectura:
       'El velo hacía visible la separación del lugar santísimo. Su rasgadura al morir Jesús y la enseñanza de Hebreos anuncian un camino nuevo y vivo a la presencia de Dios por medio de la obra de Cristo.',
-    imagen: '/page/Figuras Bíblicas/images/tabernacle-veil-plate.jpg',
+    imagen: '/page/Figuras Bíblicas/images/tabernacle-veil-plate.webp',
     alt: 'Reconstrucción del velo interior sostenido por cuatro columnas',
     lamina: 'Umbral interior',
     enlaces3d: [{ href: '/page/Figuras Bíblicas/tabernaculo-3d.html?part=velo', texto: 'Ver el velo en 3D' }],
@@ -156,7 +156,7 @@ export const ESTACIONES: Estacion[] = [
       'El arca era un cofre de acacia revestido de oro, de 2,5 × 1,5 × 1,5 codos, con argollas y varas. El propiciatorio de oro puro llevaba dos querubines que extendían sus alas sobre la cubierta. Allí Dios prometió encontrarse con Moisés.',
     lectura:
       'El sumo sacerdote entraba una vez al año con sangre para hacer expiación. Hebreos dirige esa escena al ministerio definitivo de Cristo, y Romanos 3:25 emplea lenguaje de expiación relacionado con el lugar de misericordia.',
-    imagen: '/page/Figuras Bíblicas/images/tabernacle-ark-plate.jpg',
+    imagen: '/page/Figuras Bíblicas/images/tabernacle-ark-plate.webp',
     alt: 'Reconstrucción del arca del pacto y el propiciatorio',
     lamina: 'Lugar santísimo',
     enlaces3d: [

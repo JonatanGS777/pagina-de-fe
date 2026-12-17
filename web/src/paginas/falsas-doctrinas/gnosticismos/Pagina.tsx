@@ -22,7 +22,7 @@ export function Pagina() {
         </div>
         <figure className="portada-lamina">
           <img
-            src="/page/Falsas Doctrinas/images/fondo-gnosticismo.jpg"
+            src="/page/Falsas Doctrinas/images/fondo-gnosticismo.webp"
             alt="Rollo y códice abiertos con escritura antigua, rodeados de fragmentos de papiro"
             width={1024}
             height={1024}

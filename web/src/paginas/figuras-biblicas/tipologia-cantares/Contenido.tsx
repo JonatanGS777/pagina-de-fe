@@ -273,7 +273,7 @@ export function Contenido({ p }: { p: EstadoCantares }) {
             </div>
           </section>
           <div className={`author-info reveal-ready${p.v.visto('a-5') ? ' is-visible' : ''}`} style={{ transitionDelay: '70ms' }} ref={p.v.observar('a-5')}>
-            <img src="/page/Figuras Bíblicas/images/picture.jpg" alt="Autor" className="author-avatar" />
+            <img src="/page/Figuras Bíblicas/images/picture.webp" alt="Autor" className="author-avatar" />
             <div className="author-bio">
               <p className="author-name">
                 Dr. Yonatan Guerrero

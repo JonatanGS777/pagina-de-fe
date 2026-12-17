@@ -125,7 +125,7 @@ export function Contenido({ p }: { p: EstadoReveal }) {
               </a>
             </div>
             <div className="plate">
-              <img src="/page/Figuras Bíblicas/images/tabernacle-hero-bg.jpg" alt="Reconstrucción del tabernáculo en el desierto" />
+              <img src="/page/Figuras Bíblicas/images/tabernacle-hero-bg.webp" alt="Reconstrucción del tabernáculo en el desierto" />
               <div className="plate-cap">
                 <span>
                   Vista general

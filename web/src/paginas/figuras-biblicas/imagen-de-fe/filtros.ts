@@ -28,4 +28,4 @@ export function categorias(escenas: Escena[]): { nombre: string; total: number }
 
 export const dosCifras = (n: number) => String(n).padStart(2, '0')
 
-export const rutaImagen = (e: Escena) => `/page/Figuras Bíblicas/images/imagen-de-fe/gallery/scene-${dosCifras(e.id)}.jpg`
+export const rutaImagen = (e: Escena) => `/page/Figuras Bíblicas/images/imagen-de-fe/gallery/scene-${dosCifras(e.id)}.webp`

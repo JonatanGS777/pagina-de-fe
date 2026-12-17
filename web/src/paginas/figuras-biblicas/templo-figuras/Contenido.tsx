@@ -121,7 +121,7 @@ export function Contenido({ p }: { p: EstadoTemplo }) {
               </a>
             </div>
             <div className="plate">
-              <img src="/page/Figuras Bíblicas/images/temple-overview-plate.jpg" alt="Templo de Salomón" />
+              <img src="/page/Figuras Bíblicas/images/temple-overview-plate.webp" alt="Templo de Salomón" />
               <div className="plate-cap">
                 <span>
                   Vista general
