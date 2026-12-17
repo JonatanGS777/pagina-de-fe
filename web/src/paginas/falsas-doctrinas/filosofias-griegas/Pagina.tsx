@@ -44,6 +44,16 @@ function YouTube() {
   )
 }
 
+function Instagram() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" strokeWidth="2" />
+      <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" strokeWidth="2" />
+      <circle cx="17.6" cy="6.4" r="1.3" fill="currentColor" />
+    </svg>
+  )
+}
+
 const suave = () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** Filosofías griegas y su influencia en la Biblia: la biblioteca de Alejandría en React. */
@@ -279,13 +289,22 @@ export function Pagina() {
                 <Facebook />
               </a>
               <a
-                href="https://www.youtube.com/@escudrinandoelmisteriodedi6877"
+                href="https://www.youtube.com/@lagloriaesdelsenor"
                 aria-label="YouTube"
                 title="YouTube"
                 rel="noopener noreferrer"
                 target="_blank"
               >
                 <YouTube />
+              </a>
+              <a
+                href="https://www.instagram.com/doxa.kyrios777/"
+                aria-label="Instagram"
+                title="Instagram"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <Instagram />
               </a>
             </div>
           </div>

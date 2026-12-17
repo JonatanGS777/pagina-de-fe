@@ -24,6 +24,16 @@ function YouTube() {
   )
 }
 
+function Instagram() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" strokeWidth="2" />
+      <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" strokeWidth="2" />
+      <circle cx="17.6" cy="6.4" r="1.3" fill="currentColor" />
+    </svg>
+  )
+}
+
 export function PiePagina({ alAbrirAdmin }: { alAbrirAdmin: () => void }) {
   return (
     <footer>
@@ -46,13 +56,22 @@ export function PiePagina({ alAbrirAdmin }: { alAbrirAdmin: () => void }) {
                 <Facebook />
               </a>
               <a
-                href="https://www.youtube.com/@escudrinandoelmisteriodedi6877"
+                href="https://www.youtube.com/@lagloriaesdelsenor"
                 title="YouTube"
                 aria-label="YouTube"
                 rel="noopener noreferrer"
                 target="_blank"
               >
                 <YouTube />
+              </a>
+              <a
+                href="https://www.instagram.com/doxa.kyrios777/"
+                title="Instagram"
+                aria-label="Instagram"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <Instagram />
               </a>
             </div>
           </div>
