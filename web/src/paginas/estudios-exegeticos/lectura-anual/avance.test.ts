@@ -5,6 +5,7 @@ import * as C from './contenido'
 import { leerAvances } from './avance'
 import { CLAVE_AVANCE as ACELERADO, CLAVE_INICIO as ACELERADO_INICIO } from '../plan-acelerado/progreso'
 import { CLAVE_AVANCE as CRONO, CLAVE_INICIO as CRONO_INICIO, LECTURAS } from '../plan-cronologico/progreso'
+import { CLAVE_LEIDAS as TEMA, TOTAL as TEMA_TOTAL } from '../plan-tematico/progreso'
 import { CLAVE_HECHOS as DEVO, CLAVE_INICIO as DEVO_INICIO, TOTAL as DEVO_TOTAL } from '../plan-devocional/progreso'
 
 const RAIZ = path.resolve(import.meta.dirname, '../../../../..')
@@ -54,6 +55,8 @@ describe('avance de cada plan', () => {
     ])
     expect(LECTURAS).toHaveLength(112)
     expect(DEVO_TOTAL).toBe(48)
+    expect(TEMA).toBe('planTematicoLeidas')
+    expect(TEMA_TOTAL).toBe(42)
   })
 
   it('cuenta lo marcado e ignora datos dañados', () => {
@@ -63,11 +66,13 @@ describe('avance de cada plan', () => {
         planCronologicoLeidas: '{roto',
         planCronologicoInicio: '2026-12-01',
         planDevocionalHechos: JSON.stringify(['Salmo 103:1–14']),
+        planTematicoLeidas: JSON.stringify(['Isaías 6:1–8', 'Isaías 6:1–8']),
       }),
     )
     expect(a['plan-acelerado']).toMatchObject({ hechos: 2, total: 90 })
     expect(a['plan-cronologico']).toMatchObject({ hechos: 0, inicio: '2026-12-01' })
     expect(a['plan-devocional']).toMatchObject({ hechos: 1, total: 48 })
+    expect(a['plan-tematico']).toMatchObject({ hechos: 1, total: 42 })
     expect(leerAvances(lector({}))['plan-acelerado']).toBeNull()
   })
 })
