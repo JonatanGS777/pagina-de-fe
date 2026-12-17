@@ -1,0 +1,211 @@
+/* Meditación en la Palabra: «Árbol junto a corrientes» (Salmo 1:3). La portada es el árbol plantado
+   junto al agua; los seis pasos bajan por un camino junto a un arroyo; la herramienta es un claro donde
+   el sol cruza el cielo mientras corre el tiempo de meditación. Newsreader para todo el texto. */
+
+:root {
+    --musgo: #3e5a3f;
+    --musgo-hondo: #1f3326;
+    --hoja: #6f8f4e;
+    --agua: #3f7f95;
+    --agua-clara: #b8dbe2;
+    --arena: #f4f0e4;
+    --papel: #fbf9f2;
+    --tierra: #6b4f33;
+    --sol: #e5ac45;
+    --tinta: #263027;
+    --tinta-suave: #5b665b;
+    --franja-acento: var(--sol);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body { font-family: 'Newsreader', Georgia, serif; font-size: 1.2rem; line-height: 1.65; color: var(--tinta); background: var(--arena); }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--sol); outline-offset: 3px; }
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+h1, h2, h3 { font-weight: 500; line-height: 1.15; }
+header nav a { white-space: nowrap; font-size: 1rem; }
+header .logo-text { white-space: nowrap; }
+
+/* Encabezado del sitio */
+header {
+    background: var(--musgo-hondo); /* sin backdrop-filter: encerraría el menú fijo del celular */
+    border-bottom: 1px solid rgba(214, 178, 106, 0.25); padding: 0.9rem 0;
+    position: sticky; top: 0; z-index: 1000;
+}
+.header-content { display: flex; justify-content: space-between; align-items: center; }
+.logo { display: flex; align-items: center; gap: 1rem; text-decoration: none; }
+.logo img { height: 46px; border-radius: 50%; border: 2px solid rgba(214, 178, 106, 0.5); }
+.logo-text { font-weight: 600; font-size: 0.9rem; line-height: 1.3; color: var(--papel); }
+.logo-text span { display: block; font-weight: 400; font-style: italic; color: rgba(244, 239, 230, 0.6); font-size: 0.75rem; }
+.nav-toggle { display: none; background: none; border: 1px solid rgba(214, 178, 106, 0.4); color: var(--papel); cursor: pointer; padding: 0.4rem 0.7rem; border-radius: 4px; }
+nav ul { display: flex; list-style: none; gap: 1.4rem; }
+nav a { color: rgba(244, 239, 230, 0.8); text-decoration: none; font-size: 1rem; display: block; padding: 0.4rem 0; position: relative; transition: color 0.2s ease; }
+nav a:hover { color: var(--sol); }
+nav a::after { content: ''; position: absolute; width: 0; height: 1px; bottom: 0; left: 0; background: var(--sol); transition: width 0.25s ease; }
+nav a:hover::after { width: 100%; }
+.menu-item-has-children { position: relative; }
+.menu-item-has-children > a { display: flex; align-items: center; gap: 0.35rem; }
+.menu-item-has-children > a::before { content: '▾'; font-size: 0.6rem; color: rgba(244, 239, 230, 0.4); }
+.menu-item-has-children > a::after { display: none !important; }
+.sub-menu {
+    position: absolute; top: 100%; left: 0; width: 240px; background: var(--musgo-hondo);
+    border: 1px solid rgba(214, 178, 106, 0.25); border-top: 2px solid var(--sol); padding: 0.5rem 0; display: none; z-index: 100;
+}
+.sub-menu a { padding: 0.6rem 1.1rem; font-size: 0.95rem; }
+.sub-menu a::after { display: none; }
+.sub-menu a:hover, .sub-menu a.active { background: rgba(214, 178, 106, 0.1); color: var(--sol); }
+.menu-item-has-children:hover .sub-menu { display: block; }
+.nav-backdrop { position: fixed; inset: 0; background: rgba(24, 14, 8, 0.6); z-index: 2400; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; }
+.nav-backdrop.active { opacity: 1; visibility: visible; }
+@media (max-width: 768px) {
+    .nav-toggle { display: block; }
+    nav {
+        position: fixed; top: 0; right: 0; width: 280px; height: 100vh; overflow-y: auto; padding: 2rem;
+        background: var(--musgo-hondo); z-index: 2500; clip-path: inset(0 0 0 100%); transition: clip-path 0.3s ease;
+    }
+    nav.active { clip-path: inset(0); }
+    nav ul { flex-direction: column; gap: 0; }
+    nav a { padding: 0.9rem 0; border-bottom: 1px solid rgba(214, 178, 106, 0.1); }
+    nav a::after { display: none; }
+    .menu-item-has-children > a { justify-content: space-between; }
+    .menu-item-has-children > a::before { display: none; }
+    .sub-menu { position: static; width: 100%; border: none; background: rgba(255, 255, 255, 0.04); padding-left: 1rem; display: none; }
+    .menu-item-has-children:hover .sub-menu { display: none; }
+    .menu-item-has-children.active .sub-menu { display: block; }
+}
+
+/* ── Portada: el árbol junto al agua ── */
+.portada {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); align-items: end; gap: 2rem;
+    padding: 4.5rem max(6vw, 1.2rem) 0; color: var(--arena);
+    background: linear-gradient(180deg, #2a4433 0%, var(--musgo) 70%, #4b6b4b 100%);
+}
+.portada-texto { padding-bottom: 4.5rem; max-width: 36rem; }
+.portada h1 { font-size: clamp(2.8rem, 6.5vw, 5rem); font-weight: 400; }
+.portada p { margin-top: 1rem; color: rgba(244, 240, 228, 0.85); }
+.portada-botones { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.8rem; }
+.boton { display: inline-block; padding: 0.6rem 1.4rem; border-radius: 999px; background: var(--sol); color: var(--musgo-hondo); text-decoration: none; font-weight: 600; }
+.boton-claro { background: none; border: 1.5px solid rgba(244, 240, 228, 0.6); color: var(--arena); }
+.boton:hover { filter: brightness(1.08); }
+.arbol { width: 100%; max-width: 460px; justify-self: center; display: block; }
+.arbol-agua { fill: var(--agua); }
+.arbol-agua-2 { fill: none; stroke: var(--agua-clara); stroke-width: 2; opacity: 0.6; }
+.arbol-tronco { fill: var(--tierra); }
+.arbol-rama { fill: none; stroke: var(--tierra); stroke-width: 7; stroke-linecap: round; }
+.arbol-copa { fill: #557a3f; }
+.arbol-copa-luz { fill: #7da35a; opacity: 0.6; }
+.arbol-fruto { fill: var(--sol); }
+
+/* ── Qué es ── */
+.que-es { max-width: 42rem; margin: 0 auto; padding: clamp(3.5rem, 8vw, 5.5rem) 1.2rem 0; }
+.que-es h2, .pasos-encabezado h2 { font-size: clamp(2rem, 4.5vw, 2.8rem); color: var(--musgo); }
+.que-es p { margin-top: 1rem; }
+.salmo { margin: 0.8rem 0 0; padding: 0.4rem 0 0.4rem 1.3rem; border-left: 3px solid var(--agua); font-style: italic; color: #2f4a52; }
+.josue { margin-top: 2.4rem; padding: 1.6rem 1.8rem; border-radius: 6px; background: var(--musgo); color: var(--arena); }
+.josue blockquote { font-size: 1.25rem; font-style: italic; line-height: 1.55; }
+.josue figcaption { margin-top: 0.6rem; color: var(--sol); font-weight: 600; }
+
+/* ── Los pasos: un camino junto al arroyo ── */
+.pasos { max-width: 60rem; margin: 0 auto; padding: clamp(3.5rem, 8vw, 5.5rem) 1.2rem 0; }
+.pasos-encabezado { max-width: 42rem; margin-bottom: 2.4rem; }
+.pasos-encabezado p { margin-top: 0.6rem; color: var(--tinta-suave); }
+.camino { list-style: none; position: relative; padding-left: 4.5rem; }
+/* El arroyo que baja junto a las paradas. */
+.camino::before {
+    content: ''; position: absolute; left: 1.35rem; top: 0.5rem; bottom: 0.5rem; width: 14px; border-radius: 7px;
+    background: repeating-linear-gradient(180deg, var(--agua) 0 26px, #5596ab 26px 40px);
+    box-shadow: 0 0 0 4px rgba(63, 127, 149, 0.15);
+}
+.parada { position: relative; padding-bottom: 2.4rem; }
+.parada:last-child { padding-bottom: 0; }
+.parada-piedra {
+    position: absolute; left: -4.5rem; top: 0; width: 3rem; height: 2.6rem; display: grid; place-items: center;
+    border-radius: 48% 52% 44% 56% / 55% 45% 55% 45%; background: #d8d1bf; color: var(--musgo-hondo); font-weight: 700; font-size: 1.2rem;
+    box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.12), 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+.parada-texto { padding: 1.2rem 1.5rem; background: var(--papel); border-radius: 6px; box-shadow: 0 10px 22px -18px rgba(31, 51, 38, 0.6); }
+.parada h3 { font-size: 1.55rem; color: var(--musgo); }
+.parada p { margin-top: 0.3rem; }
+.parada ul { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem 1.4rem; margin-top: 0.8rem; font-size: 1.05rem; color: var(--tinta-suave); }
+.parada ul li { padding-left: 1.1rem; position: relative; }
+.parada ul li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 0.45rem; height: 0.45rem; border-radius: 50% 0; background: var(--hoja); rotate: 45deg; }
+
+/* ── La herramienta: el claro ── */
+.herramienta { max-width: 74rem; margin: 0 auto; padding: clamp(3.5rem, 8vw, 5.5rem) 1.2rem clamp(3.5rem, 8vw, 5.5rem); }
+.claro { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); border-radius: 10px; overflow: hidden; box-shadow: 0 24px 44px -30px rgba(31, 51, 38, 0.8); }
+.claro-buscar { display: flex; flex-direction: column; padding: 1.8rem; background: var(--papel); }
+.claro-buscar h3 { font-size: 1.5rem; color: var(--musgo); }
+.claro-nota { font-size: 1rem; color: var(--tinta-suave); margin: 0.3rem 0 1rem; }
+.claro-buscar label { font-size: 1rem; font-weight: 600; margin: 0.8rem 0 0.3rem; }
+.claro-buscar input, .claro-buscar select { width: 100%; padding: 0.55rem 0.75rem; border: 1.5px solid #cfd6c8; border-radius: 6px; background: #fff; font-size: 1.05rem; }
+.claro-buscar input:focus, .claro-buscar select:focus { border-color: var(--agua); outline: none; box-shadow: 0 0 0 3px rgba(63, 127, 149, 0.2); }
+.claro-fila { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.claro-fila > div { display: flex; flex-direction: column; }
+.claro-boton { margin-top: 1.3rem; display: inline-flex; justify-content: center; align-items: center; gap: 0.5rem; padding: 0.7rem 1rem; border: 0; border-radius: 6px; background: var(--musgo); color: var(--arena); cursor: pointer; font-weight: 600; }
+.claro-boton:disabled { opacity: 0.7; cursor: wait; }
+.claro-boton svg { width: 1.1rem; height: 1.1rem; }
+.girando { animation: girar 1s linear infinite; }
+@keyframes girar { to { rotate: 360deg; } }
+.aviso { min-height: 1.6em; margin-top: 0.7rem; font-size: 1rem; color: var(--hoja); }
+.aviso-error { color: #a33b2b; }
+
+.claro-lectura {
+    position: relative; display: flex; flex-direction: column; padding: 1.2rem 1.8rem 1.6rem; color: var(--tinta);
+    background: linear-gradient(180deg, #dcecef 0%, #eef4ea 55%, #e3ead6 100%);
+}
+.cielo { width: 100%; max-width: 360px; align-self: center; }
+.cielo-arco { fill: none; stroke: rgba(63, 127, 149, 0.35); stroke-width: 1.5; stroke-dasharray: 3 6; }
+.cielo-sol { fill: var(--sol); transition: cx 1s linear, cy 1s linear; }
+.cielo-sol-halo { fill: var(--sol); opacity: 0.25; transition: cx 1s linear, cy 1s linear; }
+.lectura { flex: 1; display: grid; place-items: center; min-height: 12rem; padding: 0.5rem 0 1.2rem; text-align: center; }
+.lectura blockquote { font-size: clamp(1.35rem, 2.6vw, 1.85rem); line-height: 1.5; font-style: italic; max-width: 34rem; }
+.lectura sup { font-size: 0.55em; font-style: normal; color: var(--agua); margin-right: 0.15em; }
+.lectura figcaption { margin-top: 0.8rem; color: var(--musgo); font-weight: 600; }
+.lectura-vacia { color: var(--tinta-suave); font-style: italic; }
+.cumplido { text-align: center; color: var(--musgo); font-weight: 700; font-size: 1.15rem; margin-bottom: 0.6rem; }
+.mandos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.6rem; }
+.mandos button { display: inline-grid; place-items: center; width: 2.8rem; height: 2.8rem; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.75); color: var(--musgo); cursor: pointer; box-shadow: 0 2px 6px rgba(31, 51, 38, 0.15); }
+.mandos button:disabled { opacity: 0.4; cursor: default; }
+.mandos button svg { width: 1.3rem; height: 1.3rem; }
+.mandos .mandos-principal { width: 3.4rem; height: 3.4rem; background: var(--musgo); color: var(--arena); }
+.mandos .mandos-texto { width: auto; display: inline-flex; gap: 0.4rem; padding: 0 0.9rem; border-radius: 999px; font-size: 0.98rem; height: 2.4rem; }
+.mandos .mandos-texto svg { width: 1rem; height: 1rem; }
+.mandos .mandos-texto[aria-pressed='false'] { color: var(--tinta-suave); }
+.reloj { font-variant-numeric: tabular-nums; font-size: 1.6rem; font-weight: 600; color: var(--musgo-hondo); min-width: 4.5ch; text-align: center; }
+.minutos { display: flex; justify-content: center; gap: 0.5rem; margin-top: 0.8rem; }
+.minutos button { padding: 0.35rem 0.9rem; border-radius: 999px; border: 1.5px solid rgba(62, 90, 63, 0.4); background: rgba(255, 255, 255, 0.6); cursor: pointer; font-size: 1rem; }
+.minutos button[aria-pressed='true'] { background: var(--musgo); color: var(--arena); border-color: var(--musgo); }
+
+/* ── Pie ── */
+.pie { background: #1d2a22; color: rgba(255, 252, 243, 0.78); padding: 3.5rem 0 1.5rem; }
+.contenedor { max-width: 1180px; margin: 0 auto; padding: 0 max(4vw, 1.2rem); }
+.pie-columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 2rem; }
+.pie h4 { color: var(--sol); font-size: 1.2rem; margin-bottom: 0.8rem; }
+.pie p, .pie li { font-size: 1rem; line-height: 1.6; }
+.pie ul { list-style: none; display: grid; gap: 0.45rem; }
+.pie li { display: flex; align-items: flex-start; gap: 0.5rem; }
+.pie li svg { width: 1rem; height: 1rem; flex-shrink: 0; margin-top: 0.3rem; color: var(--sol); }
+.pie a { color: inherit; text-decoration: none; }
+.pie a:hover { color: var(--sol); }
+.redes { display: flex; gap: 0.6rem; margin-top: 1rem; }
+.redes a { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid rgba(201, 154, 95, 0.45); }
+.redes svg { width: 1.1rem; height: 1.1rem; }
+.pie-derechos { text-align: center; font-size: 0.9rem; margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid rgba(255, 252, 243, 0.12); }
+
+@media (max-width: 900px) {
+    .claro { grid-template-columns: minmax(0, 1fr); }
+    .portada { grid-template-columns: minmax(0, 1fr); }
+    .portada-texto { padding-bottom: 0; }
+    .arbol { max-width: 340px; }
+}
+@media (max-width: 640px) {
+    body { font-size: 1.12rem; }
+    .parada ul { grid-template-columns: minmax(0, 1fr); }
+    .camino { padding-left: 3.6rem; }
+    .camino::before { left: 1rem; width: 10px; }
+    .parada-piedra { left: -3.6rem; width: 2.6rem; height: 2.3rem; }
+    .claro-buscar, .claro-lectura { padding: 1.3rem; }
+}
