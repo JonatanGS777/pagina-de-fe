@@ -6,6 +6,7 @@ import { Escuelas, ICONO } from './Escuelas'
 import { Cronologia } from './Cronologia'
 import { Comparativa } from './Comparativa'
 import { Texto } from './Marcado'
+import { Correo } from '@/compartido/Correo'
 
 const OTROS = [
   { id: 'cronologia', texto: 'Cronología', Icono: History },
@@ -328,7 +329,7 @@ export function Pagina() {
                 <Phone aria-hidden /> +1 787-345-6940
               </li>
               <li>
-                <Mail aria-hidden /> ministeriolagloriaesdelsenor7@gmail.com
+                <Mail aria-hidden /> <Correo />
               </li>
             </ul>
           </div>

@@ -5,6 +5,7 @@ import { Altar } from './Altar'
 import type { EstadoReveal } from './estado'
 import { Indice } from './Indice'
 import { UnaVez } from './UnaVez'
+import { Correo } from '@/compartido/Correo'
 
 export function Contenido({ p }: { p: EstadoReveal }) {
   return (
@@ -900,7 +901,7 @@ export function Contenido({ p }: { p: EstadoReveal }) {
                 <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
                 <rect x="2" y="4" width="20" height="16" rx="2" />
               </svg>
-              {" "}ministeriolagloriaesdelsenor7@gmail.com
+              {" "}<Correo />
             </p>
             <p>
               <svg className="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

@@ -1,4 +1,5 @@
 import { Mail, MapPin, Phone } from 'lucide-react'
+import { Correo } from './Correo'
 
 const ENLACES = [
   { texto: 'Figuras bíblicas', href: '/page/Figuras Bíblicas/at-a-nt.html' },
@@ -105,7 +106,7 @@ export function PieContenido() {
               <Phone aria-hidden /> +1 787-345-6940
             </li>
             <li>
-              <Mail aria-hidden /> ministeriolagloriaesdelsenor7@gmail.com
+              <Mail aria-hidden /> <Correo />
             </li>
           </ul>
         </div>

@@ -4,6 +4,7 @@
 import { Confluencia } from './Confluencia'
 import { Enlaces } from './Enlaces'
 import { Rio } from './Rio'
+import { Correo } from '@/compartido/Correo'
 
 export function Contenido() {
   return (
@@ -159,7 +160,7 @@ export function Contenido() {
                     <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
                     <rect x="2" y="4" width="20" height="16" rx="2" />
                   </svg>
-                  {" "}ministeriolagloriaesdelsenor7@gmail.com
+                  {" "}<Correo />
                 </a>
               </li>
               <li>
