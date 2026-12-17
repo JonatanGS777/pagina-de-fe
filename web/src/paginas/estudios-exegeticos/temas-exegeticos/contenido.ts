@@ -89,7 +89,6 @@ export const INVITACION = {
   texto:
     'Te invitamos a unirte a nuestros estudios bíblicos donde examinamos la Palabra de Dios en sus idiomas originales para descubrir su verdadero significado y aplicarlo a nuestras vidas.',
   botones: [
-    { href: '/page/Estudios Exegéticos/meditacion-palabra.html', texto: 'Métodos de estudio' },
     { href: '/page/Estudios Exegéticos/lectura-anual.html', texto: 'Plan de lectura' },
   ],
 }

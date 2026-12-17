@@ -43,7 +43,6 @@ export const MENU_SITIO: GrupoMenuSitio[] = [
       { texto: "Enlaces de Recursos", href: "/page/Estudios Exegéticos/enlaces-recursos.html" },
       { texto: "Diccionarios y Comentarios", href: "/page/Estudios Exegéticos/diccionarios-comentarios.html" },
       { texto: "Software Bíblico", href: "/page/Estudios Exegéticos/software-biblico.html" },
-      { texto: "Meditación en la Palabra", href: "/page/Estudios Exegéticos/meditacion-palabra.html" },
       { texto: "Lectura Anual", href: "/page/Estudios Exegéticos/lectura-anual.html" },
     ],
   },
