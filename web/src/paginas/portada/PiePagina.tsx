@@ -1,5 +1,6 @@
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { ENLACES_RAPIDOS } from './datos'
+import { Correo } from '@/compartido/Correo'
 
 // Lucide ya no trae logos de marcas: estos dos son los mismos SVG de antes.
 function Facebook() {
@@ -97,7 +98,7 @@ export function PiePagina({ alAbrirAdmin }: { alAbrirAdmin: () => void }) {
                 <Phone aria-hidden /> +1 787-345-6940
               </li>
               <li>
-                <Mail aria-hidden /> ministeriolagloriaesdelsenor7@gmail.com
+                <Mail aria-hidden /> <Correo />
               </li>
             </ul>
           </div>
