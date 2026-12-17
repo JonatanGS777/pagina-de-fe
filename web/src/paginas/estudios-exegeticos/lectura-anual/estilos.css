@@ -1,0 +1,227 @@
+/* Lectura anual: «Cuatro caminos». La portada es un cruce de cuatro sendas, una por plan, que salen del mismo
+   punto; cada plan tiene una tarjeta con una miniatura de su propio diseño (la tabla de 90 casillas, el friso
+   cronológico, la hoja rayada del devocional y los cajones del temático) y, si ya empezaste, tu avance.
+   Besley para títulos y Public Sans para el texto. */
+
+:root {
+    --noche: #1b2026;
+    --noche-2: #262d35;
+    --hoja: #f1f2ef;
+    --blanco: #fbfbf9;
+    --tinta: #1b2026;
+    --tinta-suave: #575f69;
+    --filete: rgba(27, 32, 38, 0.14);
+    --acento: #d7b46a;
+    --c-cronologico: #8fcab8;
+    --c-tematico: #c49a4f;
+    --c-devocional: #8fa8e0;
+    --c-acelerado: #e0a948;
+    --etapa-1: #b8842f; --etapa-2: #a5533b; --etapa-3: #7b5181; --etapa-4: #42598f; --etapa-5: #9d3443; --etapa-6: #2f6f60;
+    --periodo-1: oklch(0.55 0.12 75); --periodo-2: oklch(0.55 0.12 35); --periodo-3: oklch(0.55 0.12 5); --periodo-4: oklch(0.55 0.12 330);
+    --periodo-5: oklch(0.55 0.12 295); --periodo-6: oklch(0.62 0.02 250); --periodo-7: oklch(0.55 0.12 160); --periodo-8: oklch(0.55 0.12 195);
+    --periodo-9: oklch(0.55 0.12 235); --periodo-10: oklch(0.55 0.12 270);
+    --franja-acento: var(--acento);
+    --cifras: 'Public Sans', Arial, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body { font-family: 'Public Sans', Arial, sans-serif; font-size: 1.06rem; line-height: 1.65; color: var(--tinta); background: var(--hoja); }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+h1, h2, h3, .etiqueta, blockquote { font-family: 'Besley', Georgia, serif; }
+.container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+h1, h2, h3, h4 { line-height: 1.2; font-weight: 600; }
+header nav a { white-space: nowrap; font-size: 0.93rem; }
+header .logo-text { margin-right: 1.2rem; }
+header .logo-text { white-space: nowrap; }
+
+/* Encabezado del sitio */
+header {
+    background: var(--noche); /* sin backdrop-filter: encerraría el menú fijo del celular */
+    border-bottom: 1px solid rgba(214, 178, 106, 0.25); padding: 0.9rem 0;
+    position: sticky; top: 0; z-index: 1000;
+}
+.header-content { display: flex; justify-content: space-between; align-items: center; }
+.logo { display: flex; align-items: center; gap: 1rem; text-decoration: none; }
+.logo img { height: 46px; border-radius: 50%; border: 2px solid rgba(214, 178, 106, 0.5); }
+.logo-text { font-weight: 600; font-size: 0.9rem; line-height: 1.3; color: var(--hoja); }
+.logo-text span { display: block; font-weight: 400; font-style: italic; color: rgba(244, 239, 230, 0.6); font-size: 0.75rem; }
+.nav-toggle { display: none; background: none; border: 1px solid rgba(214, 178, 106, 0.4); color: var(--hoja); cursor: pointer; padding: 0.4rem 0.7rem; border-radius: 4px; }
+nav ul { display: flex; list-style: none; gap: 1.4rem; }
+nav a { color: rgba(244, 239, 230, 0.8); text-decoration: none; font-size: 1rem; display: block; padding: 0.4rem 0; position: relative; transition: color 0.2s ease; }
+nav a:hover { color: var(--acento); }
+nav a::after { content: ''; position: absolute; width: 0; height: 1px; bottom: 0; left: 0; background: var(--acento); transition: width 0.25s ease; }
+nav a:hover::after { width: 100%; }
+.menu-item-has-children { position: relative; }
+.menu-item-has-children > a { display: flex; align-items: center; gap: 0.35rem; }
+.menu-item-has-children > a::before { content: '▾'; font-size: 0.6rem; color: rgba(244, 239, 230, 0.4); }
+.menu-item-has-children > a::after { display: none !important; }
+.sub-menu {
+    position: absolute; top: 100%; left: 0; width: 240px; background: var(--noche);
+    border: 1px solid rgba(214, 178, 106, 0.25); border-top: 2px solid var(--acento); padding: 0.5rem 0; display: none; z-index: 100;
+}
+.sub-menu a { padding: 0.6rem 1.1rem; font-size: 0.95rem; }
+.sub-menu a::after { display: none; }
+.sub-menu a:hover, .sub-menu a.active { background: rgba(214, 178, 106, 0.1); color: var(--acento); }
+.menu-item-has-children:hover .sub-menu { display: block; }
+.nav-backdrop { position: fixed; inset: 0; background: rgba(24, 14, 8, 0.6); z-index: 2400; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; }
+.nav-backdrop.active { opacity: 1; visibility: visible; }
+/* El menú de siete grupos no cabe en una línea por debajo de 1240 px: desde ahí se pliega en el botón. */
+@media (max-width: 1240px) {
+    nav { visibility: hidden; transition: clip-path 0.3s ease, visibility 0.3s; }
+    nav.active { visibility: visible; }
+    .nav-toggle { display: block; }
+    nav {
+        position: fixed; top: 0; right: 0; width: 280px; height: 100vh; overflow-y: auto; padding: 2rem;
+        background: var(--noche); z-index: 2500; clip-path: inset(0 0 0 100%); transition: clip-path 0.3s ease;
+    }
+    nav.active { clip-path: inset(0); }
+    nav ul { flex-direction: column; gap: 0; }
+    nav a { padding: 0.9rem 0; border-bottom: 1px solid rgba(214, 178, 106, 0.1); }
+    nav a::after { display: none; }
+    .menu-item-has-children > a { justify-content: space-between; }
+    .menu-item-has-children > a::before { display: none; }
+    .sub-menu { position: static; width: 100%; border: none; background: rgba(255, 255, 255, 0.04); padding-left: 1rem; display: none; }
+    .menu-item-has-children:hover .sub-menu { display: none; }
+    .menu-item-has-children.active .sub-menu { display: block; }
+}
+
+
+/* ── Botones ── */
+.boton {
+    display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem; border: 1.5px solid var(--tinta);
+    border-radius: 3px; background: var(--tinta); color: var(--blanco); font-weight: 600; font-size: 1rem; text-decoration: none;
+}
+.boton svg { width: 1.05rem; height: 1.05rem; }
+.boton-claro { background: var(--acento); border-color: var(--acento); color: var(--noche); }
+
+/* ── Portada: el cruce de caminos ── */
+.portada {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: center;
+    padding: 4.5rem max(5vw, 1.2rem) 3.5rem; background: var(--noche); color: var(--hoja); overflow: hidden;
+}
+.portada-texto { max-width: 34rem; }
+.etiqueta { color: var(--acento); font-size: 1.05rem; margin-bottom: 0.9rem; }
+.portada h1 { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 600; line-height: 1.05; margin-bottom: 1.2rem; }
+.portada-lead { font-size: 1.15rem; color: rgba(241, 242, 239, 0.8); margin-bottom: 1.8rem; }
+.senderos { width: 100%; height: auto; max-height: 22rem; }
+.senderos path { fill: none; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 900; stroke-dashoffset: 900; animation: senda 1.6s ease-out forwards; }
+.senderos path:nth-child(2) { animation-delay: 0.15s; }
+.senderos path:nth-child(3) { animation-delay: 0.3s; }
+.senderos path:nth-child(4) { animation-delay: 0.45s; }
+.senderos circle { fill: var(--hoja); }
+@keyframes senda { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .senderos path { stroke-dashoffset: 0; } }
+
+/* ── Secciones ── */
+.seccion { padding: 4.5rem max(5vw, 1.2rem); }
+.seccion > * { max-width: 78rem; margin-left: auto; margin-right: auto; }
+.seccion h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); font-weight: 600; line-height: 1.15; margin-bottom: 0.5rem; }
+.seccion-cabeza { margin-bottom: 2.2rem; }
+.seccion-cabeza p { color: var(--tinta-suave); max-width: 44rem; }
+
+/* Los cuatro caminos */
+.caminos-lista { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem; }
+.camino { display: flex; flex-direction: column; background: var(--blanco); border: 1px solid var(--filete); border-radius: 4px; overflow: hidden; }
+.camino-cuerpo { display: flex; flex-direction: column; flex: 1; padding: 1.3rem 1.3rem 1.4rem; border-top: 5px solid var(--color); }
+.camino h3 { font-size: 1.4rem; font-weight: 600; }
+.camino-sub { color: var(--tinta-suave); margin-bottom: 0.8rem; }
+.camino ul { list-style: none; display: grid; gap: 0.4rem; font-size: 0.97rem; margin-bottom: 1rem; }
+.camino li { padding-left: 1rem; position: relative; }
+.camino li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--color); }
+.camino-avance { font-weight: 600; margin-bottom: 0.8rem; }
+.camino .boton { margin-top: auto; align-self: flex-start; }
+.camino-plan-cronologico { --color: #3f8f78; --fondo: #1c2827; }
+.camino-plan-tematico { --color: #a8823c; --fondo: #3d2b1f; }
+.camino-plan-devocional { --color: #2c4a86; --fondo: #1f2b45; }
+.camino-plan-acelerado { --color: #b8842f; --fondo: #18212c; }
+
+.mini { height: 8.5rem; background: var(--fondo); padding: 1.2rem; display: grid; align-content: center; }
+.mini-acelerado { gap: 3px; }
+.mini-fila { display: grid; grid-template-columns: repeat(15, 1fr); gap: 3px; }
+.mini-fila span { aspect-ratio: 1; border: 1px solid color-mix(in srgb, var(--etapa) 70%, transparent); border-radius: 1px; }
+.mini-fila span[data-lleno] { background: var(--etapa); }
+.mini-cronologico { gap: 0.6rem; }
+.mini-friso { display: flex; gap: 2px; height: 2.2rem; }
+.mini-friso span { flex-basis: 0; min-width: 2px; opacity: 0.75; }
+.mini-friso-avance { height: 4px; background: rgba(255, 255, 255, 0.15); }
+.mini-friso-avance span { display: block; height: 100%; background: #8fcab8; }
+.mini-devocional { place-items: center; }
+.mini-hoja {
+    width: 80%; height: 6.1rem; background: #fdfcf9; position: relative; display: grid; align-content: space-evenly; padding: 0.6rem 0.8rem 0.6rem 1.8rem;
+    background-image: linear-gradient(to right, transparent 1.1rem, #d88d86 1.1rem, #d88d86 calc(1.1rem + 2px), transparent calc(1.1rem + 2px));
+}
+.mini-hoja span { height: 1px; background: #cdd9e8; }
+.mini-tematico { grid-template-columns: repeat(4, 1fr); gap: 0.4rem; }
+.mini-cajon { position: relative; height: 2.6rem; background: #6b4a30; border: 2px solid #241810; border-radius: 2px; }
+.mini-cajon::before { content: ''; position: absolute; left: 50%; top: 0.35rem; width: 45%; height: 0.55rem; transform: translateX(-50%); background: #f0e6cc; }
+.mini-cajon::after { content: ''; position: absolute; left: 50%; bottom: 0.35rem; width: 0.9rem; height: 0.3rem; transform: translateX(-50%); border-radius: 0 0 6px 6px; background: #a8823c; }
+
+/* Por qué y jornada */
+.por-que { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 4rem; background: var(--blanco); }
+.por-que > * { margin: 0; }
+.por-que ul { margin: 0.8rem 0 0.9rem 1.2rem; display: grid; gap: 0.35rem; }
+.jornada-sub { color: var(--tinta-suave); margin-bottom: 0.8rem; }
+.versiculo { grid-column: 1 / -1; max-width: 46rem; justify-self: center; text-align: center; font-size: 1.35rem; line-height: 1.5; }
+.versiculo cite { display: block; margin-top: 0.6rem; font-family: 'Public Sans', sans-serif; font-style: normal; font-weight: 600; font-size: 1rem; color: var(--tinta-suave); }
+
+/* Consejos */
+.consejos-lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 3rem; }
+.consejo svg { width: 1.6rem; height: 1.6rem; color: #6b4a2b; margin-bottom: 0.5rem; }
+.consejo h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.3rem; }
+.consejo p { color: var(--tinta-suave); }
+
+/* Ministros */
+.ministros { background: var(--noche); color: var(--hoja); }
+.ministros .seccion-cabeza p { color: rgba(241, 242, 239, 0.7); }
+.citas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; }
+.cita { display: flex; flex-direction: column; gap: 1.2rem; }
+.cita blockquote { font-size: 1.2rem; line-height: 1.6; }
+.cita figcaption { display: flex; gap: 1rem; align-items: flex-start; margin-top: auto; }
+.cita img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid var(--acento); flex-shrink: 0; }
+.cita figcaption > span { display: grid; gap: 0.1rem; }
+.cita-cargo { color: rgba(241, 242, 239, 0.7); }
+.cita-fuente { font-size: 0.9rem; color: rgba(241, 242, 239, 0.55); }
+
+/* Recursos */
+.recursos-lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
+.recurso { display: grid; gap: 0.4rem; padding: 1.4rem; background: var(--blanco); border: 1px solid var(--filete); border-radius: 4px; color: inherit; text-decoration: none; }
+.recurso:hover { border-color: var(--tinta); }
+.recurso svg { width: 1.5rem; height: 1.5rem; color: #6b4a2b; }
+.recurso-titulo { font-family: 'Besley', Georgia, serif; font-size: 1.25rem; font-weight: 600; }
+.recurso-texto { color: var(--tinta-suave); }
+.recurso-ir { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600; margin-top: 0.3rem; }
+.recurso-ir svg { width: 1rem; height: 1rem; color: inherit; }
+
+.cierre { background: var(--blanco); border-top: 1px solid var(--filete); }
+.cierre blockquote { max-width: 48rem; text-align: center; font-size: 1.4rem; line-height: 1.5; }
+.cierre cite { display: block; margin-top: 0.7rem; font-family: 'Public Sans', sans-serif; font-style: normal; font-weight: 600; font-size: 1rem; color: var(--tinta-suave); }
+/* ── Pie ── */
+.pie { background: var(--noche); color: rgba(255, 252, 243, 0.78); padding: 3.5rem 0 1.5rem; }
+.contenedor { max-width: 1180px; margin: 0 auto; padding: 0 max(4vw, 1.2rem); }
+.pie-columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 2rem; }
+.pie h4 { color: var(--acento); font-size: 1.2rem; margin-bottom: 0.8rem; }
+.pie p, .pie li { font-size: 1rem; line-height: 1.6; }
+.pie ul { list-style: none; display: grid; gap: 0.45rem; }
+.pie li { display: flex; align-items: flex-start; gap: 0.5rem; }
+.pie li svg { width: 1rem; height: 1rem; flex-shrink: 0; margin-top: 0.3rem; color: var(--acento); }
+.pie a { color: inherit; text-decoration: none; }
+.pie a:hover { color: var(--acento); }
+.redes { display: flex; gap: 0.6rem; margin-top: 1rem; }
+.redes a { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid rgba(201, 154, 95, 0.45); }
+.redes svg { width: 1.1rem; height: 1.1rem; }
+.pie-derechos { text-align: center; font-size: 0.9rem; margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid rgba(255, 252, 243, 0.12); }
+
+@media (max-width: 1100px) {
+    .caminos-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+    .portada { grid-template-columns: minmax(0, 1fr); }
+    .senderos { max-height: 12rem; }
+    .por-que, .citas { grid-template-columns: minmax(0, 1fr); }
+    .consejos-lista, .recursos-lista { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+}
+@media (max-width: 600px) {
+    .caminos-lista { grid-template-columns: minmax(0, 1fr); }
+}
