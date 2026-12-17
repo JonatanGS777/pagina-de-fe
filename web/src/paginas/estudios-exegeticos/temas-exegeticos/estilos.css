@@ -1,0 +1,235 @@
+/* Temas exegéticos: «Estante del canon». Los 66 libros como lomos en dos tablas de madera;
+   el alto de cada lomo sigue sus capítulos y los libros que tienen un estudio llevan marcador.
+   Instrument Serif para títulos, Libre Caslon Text para la lectura. */
+
+:root {
+    --madera: #4a3020;
+    --madera-honda: #22150c;
+    --papel: #f5efe3;
+    --papel-2: #ebe2d1;
+    --tinta: #22180f;
+    --tinta-suave: #66574a;
+    --dorado: #c8a45a;
+    --dorado-claro: #e6cd8f;
+    --raya: rgba(34, 24, 15, 0.14);
+    --franja-acento: var(--dorado);
+    --titulos: 'Instrument Serif', Georgia, serif;
+    /* Tonos de cuero para los lomos (se reparten por turno). */
+    --cuero-0: #5b2a26; --cuero-1: #2e4a3c; --cuero-2: #2b3a52; --cuero-3: #6e5233; --cuero-4: #3b2f2a; --cuero-5: #4f2f3d;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body { font-family: 'Libre Caslon Text', Georgia, serif; font-size: 1.12rem; line-height: 1.7; color: var(--tinta); background: var(--papel); }
+button { font: inherit; color: inherit; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--dorado); outline-offset: 3px; }
+.container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+h1, h2 { font-family: var(--titulos); font-weight: 400; line-height: 1.05; }
+header nav a { white-space: nowrap; font-size: 0.88rem; }
+header .logo-text { white-space: nowrap; }
+
+/* Encabezado del sitio */
+header {
+    background: var(--madera-honda); /* sin backdrop-filter: encerraría el menú fijo del celular */
+    border-bottom: 1px solid rgba(200, 164, 90, 0.25); padding: 0.9rem 0;
+    position: sticky; top: 0; z-index: 1000;
+}
+.header-content { display: flex; justify-content: space-between; align-items: center; }
+.logo { display: flex; align-items: center; gap: 1rem; text-decoration: none; }
+.logo img { height: 46px; border-radius: 50%; border: 2px solid rgba(200, 164, 90, 0.5); }
+.logo-text { font-weight: 600; font-size: 0.9rem; line-height: 1.3; color: var(--papel); }
+.logo-text span { display: block; font-weight: 400; font-style: italic; color: rgba(244, 239, 230, 0.6); font-size: 0.75rem; }
+.nav-toggle { display: none; background: none; border: 1px solid rgba(200, 164, 90, 0.4); color: var(--papel); cursor: pointer; padding: 0.4rem 0.7rem; border-radius: 4px; }
+nav ul { display: flex; list-style: none; gap: 1.4rem; }
+nav a { color: rgba(244, 239, 230, 0.8); text-decoration: none; font-size: 1rem; display: block; padding: 0.4rem 0; position: relative; transition: color 0.2s ease; }
+nav a:hover { color: var(--dorado); }
+nav a::after { content: ''; position: absolute; width: 0; height: 1px; bottom: 0; left: 0; background: var(--dorado); transition: width 0.25s ease; }
+nav a:hover::after { width: 100%; }
+.menu-item-has-children { position: relative; }
+.menu-item-has-children > a { display: flex; align-items: center; gap: 0.35rem; }
+.menu-item-has-children > a::before { content: '▾'; font-size: 0.6rem; color: rgba(244, 239, 230, 0.4); }
+.menu-item-has-children > a::after { display: none !important; }
+.sub-menu {
+    position: absolute; top: 100%; left: 0; width: 240px; background: var(--madera-honda);
+    border: 1px solid rgba(200, 164, 90, 0.25); border-top: 2px solid var(--dorado); padding: 0.5rem 0; display: none; z-index: 100;
+}
+.sub-menu a { padding: 0.6rem 1.1rem; font-size: 0.95rem; }
+.sub-menu a::after { display: none; }
+.sub-menu a:hover, .sub-menu a.active { background: rgba(200, 164, 90, 0.1); color: var(--dorado); }
+.menu-item-has-children:hover .sub-menu { display: block; }
+.nav-backdrop { position: fixed; inset: 0; background: rgba(20, 12, 7, 0.6); z-index: 2400; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; }
+.nav-backdrop.active { opacity: 1; visibility: visible; }
+@media (max-width: 768px) {
+    .nav-toggle { display: block; }
+    nav {
+        position: fixed; top: 0; right: 0; width: 280px; height: 100vh; overflow-y: auto; padding: 2rem;
+        background: var(--madera-honda); z-index: 2500; clip-path: inset(0 0 0 100%); transition: clip-path 0.3s ease;
+    }
+    nav.active { clip-path: inset(0); }
+    nav ul { flex-direction: column; gap: 0; }
+    nav a { padding: 0.9rem 0; border-bottom: 1px solid rgba(200, 164, 90, 0.1); }
+    nav a::after { display: none; }
+    .menu-item-has-children > a { justify-content: space-between; }
+    .menu-item-has-children > a::before { display: none; }
+    .sub-menu { position: static; width: 100%; border: none; background: rgba(255, 255, 255, 0.04); padding-left: 1rem; display: none; }
+    .menu-item-has-children:hover .sub-menu { display: none; }
+    .menu-item-has-children.active .sub-menu { display: block; }
+}
+
+/* ── Portada: la mesa de estudio con la vela ── */
+.portada {
+    min-height: min(70vh, 600px); display: flex; align-items: center; padding: 6rem max(6vw, 1.2rem) 5rem; color: var(--papel);
+    background:
+        linear-gradient(90deg, rgba(20, 12, 7, 0.94) 0%, rgba(20, 12, 7, 0.7) 42%, rgba(20, 12, 7, 0.05) 100%),
+        url('/page/Estudios Exegéticos/images/hero-temas-exegeticos.webp') right center / cover no-repeat var(--madera-honda);
+}
+.portada-texto { max-width: 40rem; }
+.portada-seccion { color: var(--dorado-claro); font-style: italic; margin-bottom: 0.6rem; }
+.portada h1 { font-size: clamp(3.4rem, 9vw, 7rem); }
+.portada-lema { font-size: clamp(1.15rem, 2vw, 1.35rem); margin-top: 1.2rem; max-width: 32rem; color: rgba(245, 239, 227, 0.88); }
+
+/* ── Introducción ── */
+.intro { max-width: 46rem; margin: 0 auto; padding: clamp(3.5rem, 8vw, 5.5rem) 1.2rem 1rem; }
+.intro h2 { font-size: clamp(2.2rem, 4.5vw, 3.2rem); margin-bottom: 1rem; }
+
+/* ── Biblioteca: filtros, estantes y ficha ── */
+.biblioteca { max-width: 1240px; margin: 0 auto; padding: 2.5rem max(4vw, 1.2rem) 4rem; }
+.filtros { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+.filtros button {
+    display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 1rem; border-radius: 999px; cursor: pointer;
+    background: transparent; border: 1.5px solid var(--tinta); font-size: 0.98rem;
+}
+.filtros button[aria-pressed='true'] { background: var(--madera-honda); color: var(--papel); border-color: var(--madera-honda); }
+.filtros-cuenta { font-size: 0.8rem; min-width: 1.4rem; padding: 0 0.35rem; border-radius: 999px; background: rgba(34, 24, 15, 0.1); text-align: center; }
+.filtros button[aria-pressed='true'] .filtros-cuenta { background: var(--dorado); color: var(--madera-honda); }
+.ayuda { font-style: italic; color: var(--tinta-suave); margin: 1.2rem 0 1.6rem; }
+
+.estante { margin-bottom: 2.4rem; }
+.estante-nombre { font-family: var(--titulos); font-size: 1.6rem; margin-bottom: 0.4rem; }
+.tabla-fila { display: flex; align-items: flex-end; gap: 1.5rem; }
+.tabla {
+    list-style: none; display: flex; align-items: flex-end; gap: 2px; padding: 0 6px;
+    /* La tabla de madera bajo los libros. */
+    border-bottom: 14px solid var(--madera);
+    overflow-x: auto; overflow-y: visible; scrollbar-width: thin; padding-top: 2.2rem;
+}
+.tabla-at { width: 100%; }
+.lomo {
+    --h: calc(5.2rem + var(--alto) * 12rem);
+    flex: 1 0 26px; max-width: 34px; height: var(--h); position: relative;
+    border-radius: 3px 3px 0 0; color: rgba(245, 239, 227, 0.55);
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.28), transparent 30%, rgba(255, 255, 255, 0.08) 55%, rgba(0, 0, 0, 0.3)), var(--cuero);
+    filter: saturate(0.55) brightness(0.88);
+}
+.lomo-nombre {
+    position: absolute; inset: 0.6rem 0 0.6rem; writing-mode: vertical-rl; transform: rotate(180deg);
+    display: flex; align-items: center; justify-content: flex-start; font-size: 0.74rem; line-height: 1; white-space: nowrap; overflow: hidden;
+}
+/* Los libros con estudio: sin apagar, con bandas de oro y marcador. */
+.lomo-estudio { filter: none; flex-basis: 34px; max-width: 40px; }
+.lomo-estudio button {
+    position: absolute; inset: 0; width: 100%; border: 0; cursor: pointer; color: var(--dorado-claro); border-radius: inherit;
+    background:
+        linear-gradient(var(--dorado), var(--dorado)) 0 0.9rem / 100% 2px no-repeat,
+        linear-gradient(var(--dorado), var(--dorado)) 0 calc(100% - 0.9rem) / 100% 2px no-repeat,
+        transparent;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.lomo-estudio button .lomo-nombre { inset: 1.4rem 0; font-weight: 700; font-size: 0.8rem; justify-content: center; }
+.lomo-estudio button:hover:not(:disabled) { transform: translateY(-6px); }
+.lomo-estudio button[aria-pressed='true'] { transform: translateY(-10px); box-shadow: 0 0 0 2px var(--dorado), 0 10px 18px rgba(200, 164, 90, 0.45); }
+.lomo-estudio button:disabled { cursor: default; color: rgba(245, 239, 227, 0.5); background: transparent; }
+.lomo-estudio:has(button:disabled) { filter: saturate(0.5) brightness(0.8); }
+/* Marcador: una cinta con el número de capítulo que asoma por arriba. */
+.lomo-capitulo {
+    position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); min-width: 1.5rem; padding: 0.15rem 0.2rem 0.35rem;
+    background: var(--dorado); color: var(--madera-honda); font-size: 0.75rem; font-weight: 700; text-align: center;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+}
+.lomo-estudio button:disabled .lomo-capitulo { background: var(--papel-2); color: var(--tinta-suave); }
+.lomo-marca { position: absolute; left: 3px; right: 3px; top: calc(var(--marca) * 100%); height: 2px; background: var(--dorado-claro); opacity: 0.7; }
+
+/* El tomo aparte (historia bíblica): un volumen acostado al final del estante. */
+.tomo-aparte {
+    flex-shrink: 0; display: inline-flex; align-items: center; gap: 0.6rem; height: 3.4rem; padding: 0 1.2rem; margin-bottom: 14px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 40%, rgba(0, 0, 0, 0.25)), var(--cuero-3);
+    color: var(--dorado-claro); border: 0; border-radius: 3px; cursor: pointer; font-weight: 700;
+    box-shadow: inset 0.5rem 0 0 rgba(0, 0, 0, 0.2), 0 6px 10px -4px rgba(34, 21, 12, 0.5);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.tomo-aparte svg { width: 1.2rem; height: 1.2rem; }
+.tomo-aparte:hover:not(:disabled) { transform: translateY(-4px); }
+.tomo-aparte[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--dorado), 0 10px 18px rgba(200, 164, 90, 0.45); transform: translateY(-6px); }
+.tomo-aparte:disabled { cursor: default; filter: saturate(0.4) brightness(0.75); }
+
+.ficha {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: 1rem; background: #fffdf8;
+    border: 1px solid var(--raya); border-radius: 6px; overflow: hidden; box-shadow: 0 18px 40px -24px rgba(34, 21, 12, 0.5);
+    animation: abrir 0.35s ease;
+}
+@keyframes abrir { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.ficha-foto { width: 100%; height: 100%; min-height: 320px; object-fit: cover; }
+.ficha-texto { padding: clamp(1.6rem, 3.5vw, 2.8rem); display: flex; flex-direction: column; }
+.ficha-etiqueta { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; font-style: italic; color: var(--madera); }
+.ficha-referencia { font-style: normal; font-weight: 700; color: var(--tinta); }
+.ficha h2 { font-size: clamp(2rem, 3.6vw, 2.8rem); margin: 0.4rem 0 0.9rem; }
+.ficha-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: auto; padding-top: 1.4rem; border-top: 1px solid var(--raya); }
+.ficha-lectura { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--tinta-suave); font-size: 1rem; }
+.ficha-lectura svg { width: 1.05rem; height: 1.05rem; color: var(--dorado); }
+.boton {
+    display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.4rem; border-radius: 999px; text-decoration: none; font-weight: 700;
+    background: var(--madera-honda); color: var(--papel); transition: background 0.2s ease;
+}
+.boton svg { width: 1.1rem; height: 1.1rem; }
+.boton:hover { background: var(--madera); }
+
+/* ── 2 Timoteo 2:15 ── */
+.versiculo { max-width: 52rem; margin: 0 auto; padding: clamp(2rem, 6vw, 4rem) 1.2rem clamp(4rem, 8vw, 6rem); text-align: center; }
+.versiculo blockquote { font-family: var(--titulos); font-style: italic; font-size: clamp(1.7rem, 3.6vw, 2.6rem); line-height: 1.3; }
+.versiculo figcaption { margin-top: 1rem; color: var(--madera); font-weight: 700; }
+
+/* ── Invitación ── */
+.invitacion { background: var(--madera-honda); color: var(--papel); text-align: center; padding: clamp(3.5rem, 8vw, 5.5rem) 1.2rem; }
+.invitacion > * { max-width: 40rem; margin-left: auto; margin-right: auto; }
+.invitacion h2 { font-size: clamp(2.1rem, 4.5vw, 3rem); color: var(--dorado-claro); }
+.invitacion p { margin-top: 1rem; color: rgba(245, 239, 227, 0.82); }
+.invitacion-botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-top: 2rem; }
+.boton-claro { background: var(--dorado); color: var(--madera-honda); }
+.boton-claro:hover { background: var(--dorado-claro); }
+.boton-borde { background: transparent; color: var(--dorado-claro); border: 1.5px solid var(--dorado); }
+.boton-borde:hover { background: rgba(200, 164, 90, 0.15); }
+
+/* ── Pie ── */
+.pie { background: #150d07; color: rgba(245, 239, 227, 0.78); padding: 3.5rem 0 1.5rem; }
+.contenedor { max-width: 1180px; margin: 0 auto; padding: 0 max(4vw, 1.2rem); }
+.pie-columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 2rem; }
+.pie h4 { font-family: var(--titulos); font-weight: 400; color: var(--dorado); font-size: 1.4rem; margin-bottom: 0.8rem; }
+.pie p, .pie li { font-size: 0.98rem; line-height: 1.6; }
+.pie ul { list-style: none; display: grid; gap: 0.45rem; }
+.pie li { display: flex; align-items: flex-start; gap: 0.5rem; }
+.pie li svg { width: 1rem; height: 1rem; flex-shrink: 0; margin-top: 0.3rem; color: var(--dorado); }
+.pie a { color: inherit; text-decoration: none; }
+.pie a:hover { color: var(--dorado); }
+.redes { display: flex; gap: 0.6rem; margin-top: 1rem; }
+.redes a { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid rgba(200, 164, 90, 0.45); }
+.redes svg { width: 1.1rem; height: 1.1rem; }
+.pie-derechos { text-align: center; font-size: 0.88rem; margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid rgba(245, 239, 227, 0.12); }
+
+/* ── Tablet y celular: los estantes se deslizan de lado ── */
+@media (max-width: 1000px) {
+    .tabla-fila { flex-direction: column; align-items: flex-start; }
+    .tabla-nt { width: 100%; }
+    .tomo-aparte { margin-bottom: 0; }
+    .ficha { grid-template-columns: minmax(0, 1fr); }
+    .ficha-foto { min-height: 0; aspect-ratio: 16 / 9; }
+}
+@media (max-width: 640px) {
+    body { font-size: 1.06rem; }
+    .portada { min-height: 64vh; background:
+        linear-gradient(0deg, rgba(20, 12, 7, 0.96) 0%, rgba(20, 12, 7, 0.75) 60%, rgba(20, 12, 7, 0.3) 100%),
+        url('/page/Estudios Exegéticos/images/hero-temas-exegeticos.webp') 70% center / cover no-repeat var(--madera-honda); align-items: flex-end; }
+    .lomo { --h: calc(4.6rem + var(--alto) * 9rem); flex-basis: 24px; }
+    .lomo-estudio { flex-basis: 32px; }
+}
