@@ -1,6 +1,8 @@
 /*
  * Texto de la página Temas exegéticos, copiado tal cual de la página original
  * (page/Estudios Exegéticos/temas-exegeticos.html), sin añadir ni cambiar nada.
+ * El estudio de Cantar de los Cantares 3 se quitó a pedido del usuario: repetía lo de
+ * Tipología de Cantares en Figuras Bíblicas.
  */
 
 export const PORTADA = {
@@ -24,20 +26,8 @@ export const FILTROS = [
   { id: 'historia', nombre: 'Historia Bíblica' },
 ]
 
-/** imagen: /images/{imagen}.webp; id: el archivo del estudio (cantarcantares → cantarcantares.html). */
+/** imagen: /images/{imagen}.webp; id: el archivo del estudio (hebreos7 → hebreos7.html). */
 export const ESTUDIOS = [
-  {
-    id: 'cantarcantares',
-    categorias: ['antiguo-testamento'],
-    etiqueta: 'Antiguo Testamento',
-    imagen: 'cantares-exegesis',
-    alt: 'Cantar de los Cantares',
-    titulo: 'Exégesis del Cantar de los Cantares',
-    texto:
-      'Un análisis detallado del capítulo 3 de este poema hebreo, explorando sus imágenes del amor y su significado en las tradiciones judía y cristiana.',
-    lectura: '25 min. de lectura',
-    enlace: 'Leer estudio',
-  },
   {
     id: 'hebreos7',
     categorias: ['nuevo-testamento', 'epistolas'],

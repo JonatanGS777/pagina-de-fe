@@ -35,7 +35,6 @@ export const MENU_SITIO: GrupoMenuSitio[] = [
     titulo: "Estudios Exegéticos",
     enlaces: [
       { texto: "Temas Exegéticos", href: "/page/Estudios Exegéticos/temas-exegeticos.html" },
-      { texto: "Cantar de los Cantares", href: "/page/Estudios Exegéticos/cantarcantares.html" },
       { texto: "Hebreos 7", href: "/page/Estudios Exegéticos/hebreos7.html" },
       { texto: "Mateo 24", href: "/page/Estudios Exegéticos/mateo24.html" },
       { texto: "Romanos 11", href: "/page/Estudios Exegéticos/romanos11.html" },

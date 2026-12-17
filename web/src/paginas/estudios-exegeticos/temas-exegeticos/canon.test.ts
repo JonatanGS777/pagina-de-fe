@@ -80,14 +80,14 @@ describe('canon', () => {
 
   it('filtra igual que la página vieja', () => {
     const ids = (f: string) => ESTUDIOS.filter((e) => coincide(e, f)).map((e) => e.id)
-    expect(ids('all')).toHaveLength(5)
+    expect(ids('all')).toHaveLength(4)
     expect(ids('epistolas')).toEqual(['hebreos7', 'romanos11'])
-    expect(ids('antiguo-testamento')).toEqual(['cantarcantares', 'templo'])
+    expect(ids('antiguo-testamento')).toEqual(['templo'])
     for (const f of FILTROS) expect(ids(f.id).length).toBeGreaterThan(0)
   })
 
   it('saca los minutos y elige un estudio por defecto', () => {
-    expect(ESTUDIOS.map(minutos)).toEqual([25, 30, 35, 28, 32])
-    expect(estudioPorId('nada').id).toBe('cantarcantares')
+    expect(ESTUDIOS.map(minutos)).toEqual([30, 35, 28, 32])
+    expect(estudioPorId('nada').id).toBe('hebreos7')
   })
 })
