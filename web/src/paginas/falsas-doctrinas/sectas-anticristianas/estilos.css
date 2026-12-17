@@ -1,0 +1,194 @@
+/* Sectas anticristianas: «Diccionario». Una obra de consulta impresa: entradas en orden
+   alfabético con su palabra guía, índice al lado, uñero con las letras al borde y un buscador.
+   EB Garamond para el texto, IBM Plex Sans para los rótulos de consulta. */
+
+:root {
+    --papel: #fbf8f1;
+    --papel-2: #f1ebdd;
+    --tinta: #1c1a17;
+    --tinta-suave: #635d54;
+    --lomo: #24524f;
+    --lomo-hondo: #12302e;
+    --dorado: #d6ba78;
+    --marca: #f6df8f;
+    --raya: rgba(28, 26, 23, 0.16);
+    --franja-acento: var(--dorado);
+    --sans: 'IBM Plex Sans', system-ui, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { font-family: 'EB Garamond', Georgia, serif; font-size: 1.25rem; line-height: 1.6; color: var(--tinta); background: var(--papel); }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--lomo); outline-offset: 3px; }
+.container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+header .logo-text, header nav a { font-family: var(--sans); }
+
+/* Encabezado del sitio */
+header {
+    background: var(--lomo-hondo); /* sin backdrop-filter: encerraría el menú fijo del celular */
+    border-bottom: 1px solid rgba(214, 186, 120, 0.25); padding: 0.9rem 0;
+    position: sticky; top: 0; z-index: 1000;
+}
+.header-content { display: flex; justify-content: space-between; align-items: center; }
+.logo { display: flex; align-items: center; gap: 1rem; text-decoration: none; }
+.logo img { height: 46px; border-radius: 50%; border: 2px solid rgba(214, 186, 120, 0.5); }
+.logo-text { font-weight: 600; font-size: 0.9rem; line-height: 1.3; color: var(--papel); }
+.logo-text span { display: block; font-weight: 400; font-style: italic; color: rgba(251, 248, 241, 0.6); font-size: 0.75rem; }
+.nav-toggle { display: none; background: none; border: 1px solid rgba(214, 186, 120, 0.4); color: var(--papel); cursor: pointer; padding: 0.4rem 0.7rem; border-radius: 4px; }
+nav ul { display: flex; list-style: none; gap: 1.4rem; }
+nav a { color: rgba(251, 248, 241, 0.8); text-decoration: none; font-size: 1rem; display: block; padding: 0.4rem 0; position: relative; transition: color 0.2s ease; }
+nav a:hover { color: var(--dorado); }
+nav a::after { content: ''; position: absolute; width: 0; height: 1px; bottom: 0; left: 0; background: var(--dorado); transition: width 0.25s ease; }
+nav a:hover::after { width: 100%; }
+.menu-item-has-children { position: relative; }
+.menu-item-has-children > a { display: flex; align-items: center; gap: 0.35rem; }
+.menu-item-has-children > a::before { content: '▾'; font-size: 0.6rem; color: rgba(251, 248, 241, 0.4); }
+.menu-item-has-children > a::after { display: none !important; }
+.sub-menu {
+    position: absolute; top: 100%; left: 0; width: 240px; background: var(--lomo-hondo);
+    border: 1px solid rgba(214, 186, 120, 0.25); border-top: 2px solid var(--dorado); padding: 0.5rem 0; display: none; z-index: 100;
+}
+.sub-menu a { padding: 0.6rem 1.1rem; font-size: 0.95rem; }
+.sub-menu a::after { display: none; }
+.sub-menu a:hover, .sub-menu a.active { background: rgba(214, 186, 120, 0.1); color: var(--dorado); }
+.menu-item-has-children:hover .sub-menu { display: block; }
+.nav-backdrop { position: fixed; inset: 0; background: rgba(10, 22, 21, 0.6); z-index: 2400; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; }
+.nav-backdrop.active { opacity: 1; visibility: visible; }
+@media (max-width: 768px) {
+    .nav-toggle { display: block; }
+    nav {
+        position: fixed; top: 0; right: 0; width: 280px; height: 100vh; overflow-y: auto; padding: 2rem;
+        background: var(--lomo-hondo); z-index: 2500; clip-path: inset(0 0 0 100%); transition: clip-path 0.3s ease;
+    }
+    nav.active { clip-path: inset(0); }
+    nav ul { flex-direction: column; gap: 0; }
+    nav a { padding: 0.9rem 0; border-bottom: 1px solid rgba(214, 186, 120, 0.1); }
+    nav a::after { display: none; }
+    .menu-item-has-children > a { justify-content: space-between; }
+    .menu-item-has-children > a::before { display: none; }
+    .sub-menu { position: static; width: 100%; border: none; background: rgba(255, 255, 255, 0.04); padding-left: 1rem; display: none; }
+    .menu-item-has-children:hover .sub-menu { display: none; }
+    .menu-item-has-children.active .sub-menu { display: block; }
+}
+
+/* ── Portada: la página del título ── */
+.portada {
+    max-width: 1180px; margin: 0 auto; padding: clamp(3.5rem, 9vh, 6rem) max(5vw, 1.2rem) 2.5rem;
+    border-bottom: 3px double var(--tinta);
+}
+.portada-seccion { font-family: var(--sans); font-size: 0.95rem; color: var(--lomo); margin-bottom: 0.5rem; }
+.portada h1 { font-weight: 600; font-size: clamp(3rem, 9vw, 6.4rem); line-height: 0.95; letter-spacing: -0.01em; }
+.portada-lema { font-size: clamp(1.3rem, 2.4vw, 1.6rem); font-style: italic; max-width: 40rem; margin-top: 1rem; }
+.portada-aviso { font-size: 1.05rem; color: var(--tinta-suave); max-width: 40rem; margin-top: 1rem; }
+
+/* ── Buscador ── */
+.consulta { max-width: 1180px; margin: 0 auto; padding: 2rem max(5vw, 1.2rem) 4rem; }
+.buscador { max-width: 46rem; margin: 0 0 2.5rem 270px; }
+.buscador-etiqueta { display: block; font-family: var(--sans); font-size: 0.95rem; font-weight: 600; margin-bottom: 0.5rem; }
+.buscador-caja { position: relative; display: flex; align-items: center; }
+.buscador-caja > svg { position: absolute; left: 1rem; width: 1.25rem; height: 1.25rem; color: var(--tinta-suave); pointer-events: none; }
+.buscador input {
+    width: 100%; padding: 0.85rem 3rem 0.85rem 3rem; font-family: var(--sans); font-size: 1.05rem;
+    background: #fff; border: 2px solid var(--tinta); border-radius: 6px;
+}
+.buscador input::-webkit-search-cancel-button { display: none; }
+.buscador input:focus { outline: none; border-color: var(--lomo); box-shadow: 0 0 0 4px rgba(36, 82, 79, 0.2); }
+.buscador-borrar { position: absolute; right: 0.6rem; display: grid; place-items: center; width: 2rem; height: 2rem; border: 0; border-radius: 50%; background: var(--papel-2); cursor: pointer; }
+.buscador-borrar svg { width: 1rem; height: 1rem; }
+.buscador-cuenta { font-family: var(--sans); font-size: 0.9rem; color: var(--tinta-suave); margin-top: 0.5rem; }
+
+/* ── La obra: índice, entradas y uñero ── */
+.obra { display: grid; grid-template-columns: 230px minmax(0, 46rem) 1fr; gap: 0 40px; align-items: start; }
+.indice { position: sticky; top: 100px; max-height: calc(100vh - 120px); overflow-y: auto; font-family: var(--sans); padding-right: 0.5rem; }
+.indice h2 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.6rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--raya); }
+.indice ol { list-style: none; display: grid; gap: 0.1rem; }
+.indice a { display: block; padding: 0.3rem 0; font-size: 0.92rem; line-height: 1.35; color: var(--tinta-suave); text-decoration: none; }
+.indice a:hover { color: var(--lomo); text-decoration: underline; }
+
+.abrir-todas {
+    font-family: var(--sans); font-size: 0.92rem; font-weight: 600; color: var(--lomo); background: none;
+    border: 1.5px solid var(--lomo); border-radius: 999px; padding: 0.4rem 1rem; cursor: pointer; margin-bottom: 1.5rem;
+}
+.abrir-todas:hover { background: var(--lomo); color: var(--papel); }
+
+.entrada { padding: 1.6rem 0 1.4rem; border-bottom: 1px solid var(--raya); }
+.entrada-letra {
+    font-weight: 600; font-size: 4.5rem; line-height: 1; color: var(--lomo);
+    padding-bottom: 0.6rem; margin-bottom: 0.8rem; border-bottom: 3px double var(--tinta);
+}
+.entrada-nombre { font-size: clamp(1.6rem, 3vw, 2rem); font-weight: 700; line-height: 1.15; }
+.entrada-puntos { margin: 0.8rem 0 0.6rem 1.6rem; }
+.entrada-puntos li { padding-left: 0.3rem; margin-bottom: 0.3rem; }
+.entrada-puntos li::marker { font-family: var(--sans); font-weight: 600; color: var(--lomo); font-size: 0.95rem; }
+.entrada details { margin-top: 0.4rem; }
+.entrada summary {
+    display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer; list-style: none;
+    font-family: var(--sans); font-size: 0.92rem; font-weight: 600; color: var(--lomo); padding: 0.25rem 0;
+}
+.entrada summary::-webkit-details-marker { display: none; }
+.entrada summary svg { width: 1.05rem; height: 1.05rem; transition: transform 0.2s ease; }
+.entrada details[open] summary svg { transform: rotate(180deg); }
+.entrada details p { margin-top: 0.5rem; padding: 0.9rem 1.1rem; background: var(--papel-2); border-left: 3px solid var(--lomo); font-size: 1.15rem; }
+mark { background: var(--marca); color: inherit; padding: 0 0.08em; border-radius: 2px; }
+.sin-resultados { font-size: 1.2rem; padding: 1rem 0 2rem; }
+.sin-resultados button { background: none; border: 0; color: var(--lomo); text-decoration: underline; cursor: pointer; padding: 0; }
+
+/* Uñero: pestañas con las letras pegadas al borde, como los cortes de un diccionario. */
+.unero { position: sticky; top: 100px; justify-self: end; display: grid; gap: 4px; }
+.unero a, .unero span {
+    display: grid; place-items: center; width: 44px; height: 40px; font-family: var(--sans); font-weight: 700; font-size: 1rem;
+    border-radius: 8px 0 0 8px; text-decoration: none; margin-right: calc(-1 * max(5vw, 1.2rem));
+}
+.unero a { background: var(--lomo); color: var(--papel); transition: transform 0.15s ease, background 0.15s ease; }
+.unero a:hover { background: var(--lomo-hondo); transform: translateX(-4px); }
+.unero span { background: var(--papel-2); color: rgba(28, 26, 23, 0.3); }
+
+/* ── Observaciones: las cinco solas ── */
+.observaciones { background: var(--lomo-hondo); color: var(--papel); padding: 4rem max(5vw, 1.2rem); }
+.observaciones > * { max-width: 60rem; margin-left: auto; margin-right: auto; }
+.observaciones h2 { font-size: clamp(2rem, 4vw, 2.6rem); font-weight: 600; margin-bottom: 1.6rem; }
+.solas { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border: 1px solid rgba(214, 186, 120, 0.5); margin-bottom: 2rem; }
+.solas li { padding: 1.1rem 0.6rem; text-align: center; font-style: italic; font-size: 1.25rem; color: var(--dorado); }
+.solas li + li { border-left: 1px solid rgba(214, 186, 120, 0.5); }
+.observaciones-puntos { display: grid; gap: 1rem; padding-left: 1.3rem; font-size: 1.25rem; }
+.observaciones-puntos strong { color: var(--dorado); font-weight: 600; }
+
+/* ── Pie ── */
+.pie { background: #0c1f1e; color: rgba(251, 248, 241, 0.78); font-family: var(--sans); padding: 3.5rem 0 1.5rem; }
+.contenedor { max-width: 1180px; margin: 0 auto; padding: 0 max(4vw, 1.2rem); }
+.pie-columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 2rem; }
+.pie h4 { color: var(--dorado); font-size: 1.05rem; margin-bottom: 0.8rem; }
+.pie p, .pie li { font-size: 0.95rem; line-height: 1.6; }
+.pie ul { list-style: none; display: grid; gap: 0.45rem; }
+.pie li { display: flex; align-items: flex-start; gap: 0.5rem; }
+.pie li svg { width: 1rem; height: 1rem; flex-shrink: 0; margin-top: 0.25rem; color: var(--dorado); }
+.pie a { color: inherit; text-decoration: none; }
+.pie a:hover { color: var(--dorado); }
+.redes { display: flex; gap: 0.6rem; margin-top: 1rem; }
+.redes a { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid rgba(214, 186, 120, 0.45); }
+.redes svg { width: 1.1rem; height: 1.1rem; }
+.pie-derechos { text-align: center; font-size: 0.85rem; margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid rgba(251, 248, 241, 0.12); }
+
+/* ── Tablet y celular: sin índice lateral; el uñero se acuesta bajo el encabezado ── */
+@media (max-width: 980px) {
+    .buscador { margin-left: 0; }
+    .obra { grid-template-columns: minmax(0, 1fr); }
+    .indice { display: none; }
+    .unero {
+        grid-row: 1; position: sticky; top: 74px; z-index: 800; justify-self: stretch;
+        display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
+        background: var(--papel); padding: 0.5rem 0; margin-bottom: 0.5rem; border-bottom: 1px solid var(--raya);
+    }
+    .unero::-webkit-scrollbar { display: none; }
+    .unero a, .unero span { flex: 1 0 36px; width: auto; height: 38px; margin-right: 0; border-radius: 6px; }
+    .unero a:hover { transform: none; }
+    html { scroll-padding-top: 150px; }
+    .solas { grid-template-columns: minmax(0, 1fr); }
+    .solas li + li { border-left: 0; border-top: 1px solid rgba(214, 186, 120, 0.5); }
+}
+@media (max-width: 640px) {
+    body { font-size: 1.15rem; }
+    .entrada-letra { font-size: 3.4rem; }
+}
