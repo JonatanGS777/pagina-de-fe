@@ -1,0 +1,281 @@
+/* Plan cronológico: «Friso cronológico». El año del plan aparece de punta a punta como una banda: cada
+   período ocupa el ancho de los días que se le dedican y se rellena al marcar lo leído. Los colores de los
+   períodos avanzan en el tiempo, de tierra (los orígenes) a añil (el Apocalipsis), y se repiten en el
+   margen de cada capítulo. Petrona para el texto y Barlow Semi Condensed para fechas y cifras. */
+
+:root {
+    --noche: #1c2827;
+    --noche-2: #253331;
+    --hoja: #e9ebe6;
+    --blanco: #f8f9f6;
+    --tinta: #1e2526;
+    --tinta-suave: #56605d;
+    --filete: rgba(30, 37, 38, 0.15);
+    --acento: #8fcab8;
+    --periodo-1: oklch(0.55 0.12 75);
+    --periodo-2: oklch(0.55 0.12 35);
+    --periodo-3: oklch(0.55 0.12 5);
+    --periodo-4: oklch(0.55 0.12 330);
+    --periodo-5: oklch(0.55 0.12 295);
+    --periodo-6: oklch(0.62 0.02 250);
+    --periodo-7: oklch(0.55 0.12 160);
+    --periodo-8: oklch(0.55 0.12 195);
+    --periodo-9: oklch(0.55 0.12 235);
+    --periodo-10: oklch(0.55 0.12 270);
+    --franja-acento: var(--acento);
+    --cifras: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body { font-family: 'Petrona', Georgia, serif; font-size: 1.12rem; line-height: 1.65; color: var(--tinta); background: var(--hoja); }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+.container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+h1, h2, h3, h4 { line-height: 1.2; font-weight: 600; }
+header nav a { white-space: nowrap; font-size: 0.93rem; }
+header .logo-text { margin-right: 1.2rem; }
+header .logo-text { white-space: nowrap; }
+
+/* Encabezado del sitio */
+header {
+    background: var(--noche); /* sin backdrop-filter: encerraría el menú fijo del celular */
+    border-bottom: 1px solid rgba(214, 178, 106, 0.25); padding: 0.9rem 0;
+    position: sticky; top: 0; z-index: 1000;
+}
+.header-content { display: flex; justify-content: space-between; align-items: center; }
+.logo { display: flex; align-items: center; gap: 1rem; text-decoration: none; }
+.logo img { height: 46px; border-radius: 50%; border: 2px solid rgba(214, 178, 106, 0.5); }
+.logo-text { font-weight: 600; font-size: 0.9rem; line-height: 1.3; color: var(--hoja); }
+.logo-text span { display: block; font-weight: 400; font-style: italic; color: rgba(244, 239, 230, 0.6); font-size: 0.75rem; }
+.nav-toggle { display: none; background: none; border: 1px solid rgba(214, 178, 106, 0.4); color: var(--hoja); cursor: pointer; padding: 0.4rem 0.7rem; border-radius: 4px; }
+nav ul { display: flex; list-style: none; gap: 1.4rem; }
+nav a { color: rgba(244, 239, 230, 0.8); text-decoration: none; font-size: 1rem; display: block; padding: 0.4rem 0; position: relative; transition: color 0.2s ease; }
+nav a:hover { color: var(--acento); }
+nav a::after { content: ''; position: absolute; width: 0; height: 1px; bottom: 0; left: 0; background: var(--acento); transition: width 0.25s ease; }
+nav a:hover::after { width: 100%; }
+.menu-item-has-children { position: relative; }
+.menu-item-has-children > a { display: flex; align-items: center; gap: 0.35rem; }
+.menu-item-has-children > a::before { content: '▾'; font-size: 0.6rem; color: rgba(244, 239, 230, 0.4); }
+.menu-item-has-children > a::after { display: none !important; }
+.sub-menu {
+    position: absolute; top: 100%; left: 0; width: 240px; background: var(--noche);
+    border: 1px solid rgba(214, 178, 106, 0.25); border-top: 2px solid var(--acento); padding: 0.5rem 0; display: none; z-index: 100;
+}
+.sub-menu a { padding: 0.6rem 1.1rem; font-size: 0.95rem; }
+.sub-menu a::after { display: none; }
+.sub-menu a:hover, .sub-menu a.active { background: rgba(214, 178, 106, 0.1); color: var(--acento); }
+.menu-item-has-children:hover .sub-menu { display: block; }
+.nav-backdrop { position: fixed; inset: 0; background: rgba(24, 14, 8, 0.6); z-index: 2400; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; }
+.nav-backdrop.active { opacity: 1; visibility: visible; }
+/* El menú de siete grupos no cabe en una línea por debajo de 1240 px: desde ahí se pliega en el botón. */
+@media (max-width: 1240px) {
+    nav { visibility: hidden; transition: clip-path 0.3s ease, visibility 0.3s; }
+    nav.active { visibility: visible; }
+    .nav-toggle { display: block; }
+    nav {
+        position: fixed; top: 0; right: 0; width: 280px; height: 100vh; overflow-y: auto; padding: 2rem;
+        background: var(--noche); z-index: 2500; clip-path: inset(0 0 0 100%); transition: clip-path 0.3s ease;
+    }
+    nav.active { clip-path: inset(0); }
+    nav ul { flex-direction: column; gap: 0; }
+    nav a { padding: 0.9rem 0; border-bottom: 1px solid rgba(214, 178, 106, 0.1); }
+    nav a::after { display: none; }
+    .menu-item-has-children > a { justify-content: space-between; }
+    .menu-item-has-children > a::before { display: none; }
+    .sub-menu { position: static; width: 100%; border: none; background: rgba(255, 255, 255, 0.04); padding-left: 1rem; display: none; }
+    .menu-item-has-children:hover .sub-menu { display: none; }
+    .menu-item-has-children.active .sub-menu { display: block; }
+}
+
+
+/* ── Botones ── */
+.boton {
+    display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1.2rem; border: 1.5px solid var(--tinta);
+    border-radius: 3px; background: var(--tinta); color: var(--blanco); font-family: var(--cifras); font-size: 1.05rem;
+    font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.boton svg { width: 1.1rem; height: 1.1rem; }
+.boton-borde { background: none; color: var(--tinta); }
+.boton-claro { background: none; border-color: rgba(233, 235, 230, 0.5); color: var(--hoja); }
+.enlace { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: 0.97rem; }
+
+/* ── Portada: título, ficha de la lectura y el friso ── */
+.portada {
+    background: var(--noche); color: var(--hoja);
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); gap: 2.5rem 4rem; align-items: center;
+    padding: 4rem max(5vw, 1.2rem) 3rem;
+}
+.portada > * { max-width: 100%; }
+.portada-texto { max-width: 36rem; }
+.etiqueta { font-family: var(--cifras); font-size: 1.05rem; color: var(--acento); margin-bottom: 0.8rem; }
+.portada h1 { font-size: clamp(2.3rem, 4.8vw, 3.8rem); font-weight: 500; line-height: 1.08; margin-bottom: 1.2rem; }
+.portada-lead { font-size: 1.2rem; color: rgba(233, 235, 230, 0.8); }
+
+.ficha { background: var(--noche-2); border-left: 4px solid var(--periodo); padding: 1.4rem 1.5rem; border-radius: 2px; }
+.ficha-dia { font-family: var(--cifras); font-size: 1rem; color: rgba(233, 235, 230, 0.65); }
+.ficha-dia strong { color: var(--acento); font-weight: 600; }
+.ficha-titulo { font-size: 1.75rem; font-weight: 500; margin: 0.2rem 0 0.3rem; }
+.ficha-nota { color: rgba(233, 235, 230, 0.82); }
+.ficha-datos { display: flex; align-items: center; gap: 0.4rem; font-family: var(--cifras); color: rgba(233, 235, 230, 0.65); margin: 0.5rem 0 0.9rem; }
+.ficha-datos svg { width: 1rem; height: 1rem; }
+.ficha .marcar { border-color: rgba(233, 235, 230, 0.5); color: var(--hoja); }
+.ficha .marcar-hecho { background: var(--acento); border-color: var(--acento); color: var(--noche); }
+.ficha-pie { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid rgba(233, 235, 230, 0.14); font-size: 0.98rem; color: rgba(233, 235, 230, 0.78); }
+.ficha-pie p + p, .ficha-pie p + .ficha-enlaces, .ficha-pie p + form { margin-top: 0.7rem; }
+.ficha-enlaces { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; }
+.ficha .enlace { color: rgba(233, 235, 230, 0.85); }
+.ficha .enlace:hover { color: var(--blanco); }
+.ficha-fecha { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.ficha-fecha label { font-weight: 600; color: var(--hoja); }
+.ficha-fecha input { padding: 0.4rem 0.6rem; border: 1.5px solid rgba(233, 235, 230, 0.3); border-radius: 3px; background: var(--noche); color: var(--hoja); color-scheme: dark; }
+.ficha-fecha .boton:not(.boton-claro) { background: var(--acento); border-color: var(--acento); color: var(--noche); }
+
+.marcar {
+    display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.45rem 1rem; border: 1.5px solid var(--tinta);
+    border-radius: 3px; background: none; font-family: var(--cifras); font-weight: 600; font-size: 1.02rem; cursor: pointer;
+}
+.marcar svg { width: 1rem; height: 1rem; }
+
+/* El friso */
+.friso { grid-column: 1 / -1; }
+.friso-cabeza { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-family: var(--cifras); margin-bottom: 0.6rem; }
+.friso-total { font-size: 1.1rem; color: rgba(233, 235, 230, 0.75); }
+.friso-total .cifra { font-size: 2.2rem; font-weight: 600; color: var(--hoja); margin-right: 0.15rem; }
+.friso-hoy-texto { color: var(--acento); font-size: 1.05rem; }
+.friso-banda { position: relative; display: flex; gap: 2px; height: 2.6rem; }
+.friso-tramo { position: relative; flex-basis: 0; min-width: 4px; background: color-mix(in oklch, var(--periodo) 55%, var(--noche)); overflow: hidden; }
+.friso-lleno { position: absolute; inset: 0 auto 0 0; background: var(--periodo); filter: brightness(1.45) saturate(1.15); transition: width 0.4s ease; }
+.friso-marca { position: absolute; top: -0.45rem; bottom: -0.45rem; width: 3px; margin-left: -1.5px; background: var(--acento); border-radius: 2px; }
+.friso-regla { position: relative; height: 1.5rem; font-family: var(--cifras); font-size: 0.85rem; color: rgba(233, 235, 230, 0.5); }
+.friso-regla span { position: absolute; top: 0.25rem; transform: translateX(-50%); }
+.friso-regla span:first-child { transform: none; }
+.friso-regla span:last-child { transform: translateX(-100%); }
+.friso-periodos { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.4rem 1.5rem; margin-top: 0.8rem; }
+.friso-periodos a {
+    display: grid; grid-template-columns: auto 1fr; gap: 0 0.6rem; padding: 0.45rem 0 0.45rem 0.7rem;
+    border-left: 4px solid var(--periodo); text-decoration: none; color: var(--hoja); font-family: var(--cifras); line-height: 1.25;
+}
+.friso-periodos a:hover .friso-nombre { text-decoration: underline; }
+.friso-nombre { grid-column: 1 / -1; font-size: 1.08rem; font-weight: 600; }
+.friso-fechas, .friso-dias { font-size: 0.92rem; color: rgba(233, 235, 230, 0.6); }
+.friso-dias { text-align: right; }
+
+/* ── Secciones ── */
+.seccion { padding: 4.5rem max(5vw, 1.2rem); }
+.seccion h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); font-weight: 500; margin-bottom: 1rem; }
+
+.intro { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3rem 5rem; max-width: 76rem; margin: 0 auto; }
+.intro-texto p + p, .intro-texto ul + p { margin-top: 0.9rem; }
+.intro-texto ul { margin: 0.7rem 0 0 1.2rem; }
+.intro-texto li { margin-top: 0.35rem; }
+.beneficios { display: grid; gap: 1.6rem; align-content: start; padding-top: 0.5rem; }
+.beneficio { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 0.2rem 0.9rem; }
+.beneficio svg { width: 1.6rem; height: 1.6rem; color: var(--periodo-7); grid-row: 1 / 3; margin-top: 0.2rem; }
+.beneficio h3 { font-size: 1.25rem; font-weight: 600; }
+.beneficio p { color: var(--tinta-suave); }
+
+/* ── El plan, período por período ── */
+.plan { background: var(--blanco); border-top: 1px solid var(--filete); }
+.plan-cabeza { max-width: 76rem; margin: 0 auto 2.5rem; }
+.plan-cabeza > p { max-width: 46rem; }
+.plan-encabezado { margin-top: 0.7rem; color: var(--tinta-suave); }
+.acciones { margin-top: 1.6rem; }
+.acciones-botones { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+.acciones-nota { margin-top: 0.7rem; font-size: 0.97rem; color: var(--tinta-suave); }
+.confirmar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; margin-top: 0.9rem; padding: 0.9rem 1.1rem; background: var(--hoja); border-left: 4px solid #9b2d2d; }
+.confirmar p { flex-basis: 100%; }
+.confirmar .boton:not(.boton-borde) { background: #9b2d2d; border-color: #9b2d2d; }
+
+.periodo {
+    display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 2.5rem; max-width: 76rem; margin: 0 auto;
+    padding: 2.8rem 0; border-top: 1px solid var(--filete);
+}
+.periodo-margen { position: sticky; top: 6rem; align-self: start; border-top: 6px solid var(--periodo); padding-top: 0.8rem; font-family: var(--cifras); }
+.periodo-fechas { font-size: 1.9rem; font-weight: 600; line-height: 1.1; color: var(--periodo); }
+.periodo-dias { margin-top: 0.4rem; color: var(--tinta-suave); font-size: 1.05rem; }
+.periodo h3 { font-size: 1.9rem; font-weight: 500; }
+.periodo-texto { margin-top: 0.4rem; max-width: 46rem; }
+.grupo { margin-top: 1.8rem; }
+.grupo h4 { font-size: 1.2rem; font-weight: 600; color: var(--periodo); }
+.grupo-texto { margin-top: 0.3rem; max-width: 46rem; color: var(--tinta-suave); font-size: 1.04rem; }
+.lecturas { list-style: none; margin-top: 0.9rem; border-top: 1px solid var(--filete); }
+.lectura { display: grid; grid-template-columns: auto 7.5rem minmax(0, 1fr); gap: 0.2rem 1rem; align-items: start; padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--filete); }
+.lectura[data-hoy] { background: color-mix(in oklch, var(--acento) 22%, transparent); }
+.lectura .marcar { width: 1.9rem; height: 1.9rem; padding: 0; justify-content: center; border-color: color-mix(in oklch, var(--periodo) 60%, transparent); }
+.lectura .marcar svg { opacity: 0; }
+.lectura .marcar-hecho { background: var(--periodo); border-color: var(--periodo); color: #fff; }
+.lectura .marcar-hecho svg { opacity: 1; }
+.lectura-dias { font-family: var(--cifras); color: var(--tinta-suave); padding-top: 0.2rem; }
+.lectura-texto { display: flex; flex-wrap: wrap; gap: 0 0.8rem; align-items: baseline; }
+.lectura-ref { background: none; border: 0; padding: 0; font-weight: 600; font-size: 1.1rem; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; }
+.lectura-ref:hover { text-decoration-color: currentColor; }
+.lectura-nota { color: var(--tinta-suave); font-size: 1rem; }
+.lectura[data-leida] .lectura-ref { color: var(--tinta-suave); }
+
+/* ── Notas y cierre ── */
+.notas { max-width: 76rem; margin: 0 auto; }
+.notas dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem 3.5rem; margin-top: 1.2rem; }
+.notas dt { font-size: 1.2rem; font-weight: 600; }
+.notas dd { margin-top: 0.3rem; color: var(--tinta-suave); }
+.cierre { background: var(--noche); color: var(--hoja); text-align: center; }
+.cierre p { max-width: 40rem; margin: 0 auto; color: rgba(233, 235, 230, 0.8); }
+.cierre-botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-top: 1.8rem; }
+.cierre .boton:not(.boton-borde) { background: var(--acento); border-color: var(--acento); color: var(--noche); }
+.cierre .boton-borde { border-color: rgba(233, 235, 230, 0.5); color: var(--hoja); }
+
+.impresion { display: none; }
+/* ── Pie ── */
+.pie { background: var(--noche); color: rgba(255, 252, 243, 0.78); padding: 3.5rem 0 1.5rem; }
+.contenedor { max-width: 1180px; margin: 0 auto; padding: 0 max(4vw, 1.2rem); }
+.pie-columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 2rem; }
+.pie h4 { color: var(--acento); font-size: 1.2rem; margin-bottom: 0.8rem; }
+.pie p, .pie li { font-size: 1rem; line-height: 1.6; }
+.pie ul { list-style: none; display: grid; gap: 0.45rem; }
+.pie li { display: flex; align-items: flex-start; gap: 0.5rem; }
+.pie li svg { width: 1rem; height: 1rem; flex-shrink: 0; margin-top: 0.3rem; color: var(--acento); }
+.pie a { color: inherit; text-decoration: none; }
+.pie a:hover { color: var(--acento); }
+.redes { display: flex; gap: 0.6rem; margin-top: 1rem; }
+.redes a { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid rgba(201, 154, 95, 0.45); }
+.redes svg { width: 1.1rem; height: 1.1rem; }
+.pie-derechos { text-align: center; font-size: 0.9rem; margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid rgba(255, 252, 243, 0.12); }
+
+@media (max-width: 1000px) {
+    .portada { grid-template-columns: minmax(0, 1fr); }
+    .friso-periodos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .intro { grid-template-columns: minmax(0, 1fr); }
+    .periodo { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    .periodo-margen { position: static; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+    .periodo-dias { margin-top: 0; }
+}
+@media (max-width: 640px) {
+    body { font-size: 1.06rem; }
+    .portada { padding-top: 2.8rem; }
+    .friso-banda { height: 2rem; }
+    .friso-periodos { gap: 0.3rem 1rem; }
+    .periodo-fechas { font-size: 1.5rem; }
+    .lectura { grid-template-columns: auto minmax(0, 1fr); }
+    .lectura-dias { grid-column: 2; padding-top: 0; }
+    .lectura-texto { grid-column: 2; }
+    .lectura .marcar { grid-row: 1 / 3; }
+    .notas dl { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ── Al imprimir: el plan en tablas por período ── */
+@media print {
+    @page { margin: 1.3cm; }
+    body { background: #fff; font-size: 9pt; line-height: 1.25; }
+    #root > *:not(.impresion), header, footer, .franja-seccion { display: none !important; }
+    .impresion { display: block; color: #000; }
+    .impresion h1 { font-size: 15pt; }
+    .impresion > p { margin-bottom: 0.3cm; }
+    .impresion table { width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 0.3cm; }
+    .impresion caption { text-align: left; font-weight: 700; font-size: 10.5pt; padding: 0.12cm 0; break-after: avoid; }
+    .impresion tr { break-inside: avoid; }
+    .impresion td { border-bottom: 0.5pt solid #aaa; padding: 0.04cm 0.12cm; vertical-align: top; }
+    .i-casilla { width: 0.55cm; font-size: 11pt; line-height: 1; }
+    .i-dias { width: 2.1cm; white-space: nowrap; }
+    .i-ref { width: 32%; font-weight: 600; }
+}
