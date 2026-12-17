@@ -36,6 +36,10 @@ export const MENU_SITIO: GrupoMenuSitio[] = [
     enlaces: [
       { texto: "Temas Exegéticos", href: "/page/Estudios Exegéticos/temas-exegeticos.html" },
       { texto: "Cantar de los Cantares", href: "/page/Estudios Exegéticos/cantarcantares.html" },
+      { texto: "Hebreos 7", href: "/page/Estudios Exegéticos/hebreos7.html" },
+      { texto: "Mateo 24", href: "/page/Estudios Exegéticos/mateo24.html" },
+      { texto: "Romanos 11", href: "/page/Estudios Exegéticos/romanos11.html" },
+      { texto: "Templo, sacerdocio e historia", href: "/page/Estudios Exegéticos/templo.html" },
       { texto: "Hebreo, Arameo y Griego", href: "/page/Estudios Exegéticos/idiomas-biblia.html" },
       { texto: "Enlaces de Recursos", href: "/page/Estudios Exegéticos/enlaces-recursos.html" },
       { texto: "Diccionarios y Comentarios", href: "/page/Estudios Exegéticos/diccionarios-comentarios.html" },
