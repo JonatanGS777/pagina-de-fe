@@ -91,19 +91,19 @@ export const MENU: GrupoMenu[] = [
 export const TARJETAS = [
   {
     titulo: 'Figuras bíblicas',
-    imagen: '/images/figuras-biblicas.jpg',
+    imagen: '/images/figuras-biblicas.webp',
     texto: 'Explora el significado profundo de las figuras y personajes más importantes de la Biblia.',
     href: fb('Figuras Bíblicas', 'at-a-nt.html'),
   },
   {
     titulo: 'Estudios exegéticos',
-    imagen: '/images/estudios-exgeticos.jpg',
+    imagen: '/images/estudios-exgeticos.webp',
     texto: 'Descubre la profundidad de las Escrituras a través del análisis detallado de los textos originales.',
     href: fb('Estudios Exegéticos', 'temas-exegeticos.html'),
   },
   {
     titulo: 'Estudios bíblicos',
-    imagen: '/images/estudios-biblicos.jpg',
+    imagen: '/images/estudios-biblicos.webp',
     texto: 'Sumérgete en las enseñanzas fundamentales de la fe cristiana a través de estudios bíblicos profundos.',
     href: fb('Estudios Bíblicos', 'doctrina-basica.html'),
   },

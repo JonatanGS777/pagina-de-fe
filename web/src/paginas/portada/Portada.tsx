@@ -94,7 +94,7 @@ export function Portada() {
             <section className="umbral" aria-labelledby="titulo-portada">
               <img
                 className="umbral-cuadro"
-                src="/images/hero-escrituras-antiguas.jpg"
+                src="/images/hero-escrituras-antiguas.webp"
                 alt=""
                 fetchPriority="high"
               />

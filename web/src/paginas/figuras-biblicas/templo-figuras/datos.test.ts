@@ -1,3 +1,5 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { ELEMENTOS, LECTURAS, enMetros } from './datos'
 
@@ -7,7 +9,8 @@ describe('el templo', () => {
     expect(ELEMENTOS[0].id).toBe('court-inner')
     expect(ELEMENTOS.at(-1)?.id).toBe('debir')
     for (const e of ELEMENTOS) {
-      expect(e.imagen).toMatch(/^\/page\/Figuras Bíblicas\/images\/.+\.jpg$/)
+      expect(e.imagen).toMatch(/^\/page\/Figuras Bíblicas\/images\/.+\.(webp|jpg)$/)
+      expect(fs.existsSync(path.join(import.meta.dirname, '../../../../..', e.imagen))).toBe(true)
       expect(e.enlace3d).toContain(`part=${e.id}`)
     }
   })

@@ -28,7 +28,7 @@ export const ELEMENTOS: Elemento[] = [
       'Los relatos distinguen un atrio interior, construido con tres hileras de piedra labrada y una de vigas de cedro, y un atrio grande alrededor del conjunto. Allí se encontraban el altar, el Mar de bronce y las fuentes. Sus dimensiones completas no se especifican para el templo de Salomón.',
     lectura:
       'El atrio sitúa el culto dentro de la vida pública del pueblo: reunión, sacrificio y oración. No existe una equivalencia bíblica explícita entre cada zona del atrio y una etapa espiritual, por lo que esa aplicación debe presentarse como meditación y no como interpretación obligatoria.',
-    imagen: '/page/Figuras Bíblicas/images/atrio.jpg',
+    imagen: '/page/Figuras Bíblicas/images/atrio.webp',
     alt: 'Reconstrucción visual de los atrios del templo',
     lamina: 'Los atrios',
     enlace3d: '/page/Figuras Bíblicas/temple-3d.html?part=court-inner',
@@ -42,7 +42,7 @@ export const ELEMENTOS: Elemento[] = [
       'El altar de bronce medía 20 × 20 codos y 10 codos de alto. Crónicas no describe en este pasaje cuernos, rampa ni orientación; esos detalles del modelo son reconstrucciones comparativas y deben reconocerse como tales.',
     lectura:
       'El sistema sacrificial mostraba la gravedad del pecado y la necesidad de expiación. Hebreos contrasta sus ofrendas repetidas con el sacrificio único y suficiente de Cristo, sin exigir un significado separado para cada detalle arquitectónico.',
-    imagen: '/page/Figuras Bíblicas/images/altar-holocaustos-plate.jpg',
+    imagen: '/page/Figuras Bíblicas/images/altar-holocaustos-plate.webp',
     alt: 'Reconstrucción visual del altar de los holocaustos',
     lamina: 'Exterior',
     enlace3d: '/page/Figuras Bíblicas/temple-3d.html?part=altar',
@@ -56,7 +56,7 @@ export const ELEMENTOS: Elemento[] = [
       'La gran pila circular medía 10 codos de diámetro y 5 de alto. Descansaba sobre doce bueyes orientados hacia los cuatro puntos cardinales y servía para el lavamiento de los sacerdotes. Reyes y Crónicas conservan cifras distintas sobre su capacidad.',
     lectura:
       'Su función subraya la necesidad de limpieza para el servicio sacerdotal. Puede relacionarse temáticamente con la purificación que Dios concede, pero el texto no identifica expresamente los doce bueyes con las doce tribus ni convierte el Mar en una figura directa del bautismo.',
-    imagen: '/page/Figuras Bíblicas/images/mar-bronce-plate.jpg',
+    imagen: '/page/Figuras Bíblicas/images/mar-bronce-plate.webp',
     alt: 'Reconstrucción visual del Mar de bronce',
     lamina: 'Exterior',
     enlace3d: '/page/Figuras Bíblicas/temple-3d.html?part=sea',
@@ -70,7 +70,7 @@ export const ELEMENTOS: Elemento[] = [
       'Dos columnas de bronce se alzaban delante del pórtico. Sus capiteles incluían redes, cadenas, granadas y formas de lirio. La columna del sur fue llamada Jaquín (tradicionalmente, «Él establece») y la del norte, Boaz («En él hay fuerza»).',
     lectura:
       'Sus nombres permiten contemplar la estabilidad y la fuerza que proceden de Dios. La Escritura no las presenta como un código de «dos pilares de la fe»; esa formulación es una aplicación homilética posterior.',
-    imagen: '/page/Figuras Bíblicas/images/columnas-plate.jpg',
+    imagen: '/page/Figuras Bíblicas/images/columnas-plate.webp',
     alt: 'Columnas Jaquín y Boaz',
     lamina: 'Exterior',
     enlace3d: '/page/Figuras Bíblicas/temple-3d.html?part=pillars',
@@ -84,7 +84,7 @@ export const ELEMENTOS: Elemento[] = [
       'La primera cámara interior tenía 40 codos de largo. Sus revestimientos de cedro estaban tallados con flores y frutos, y el interior fue cubierto de oro. Allí estaban el altar de oro, los candelabros y las mesas vinculadas al pan de la Presencia.',
     lectura:
       'La luz, el pan y el incienso forman temas que el Nuevo Testamento relaciona con Cristo y con la oración del pueblo de Dios. La conexión es temática; el texto no asigna automáticamente un significado independiente a cada medida o adorno.',
-    imagen: '/page/Figuras Bíblicas/images/lugar-santo-plate.jpg',
+    imagen: '/page/Figuras Bíblicas/images/lugar-santo-plate.webp',
     alt: 'Reconstrucción visual del lugar santo del templo',
     lamina: 'Interior',
     enlace3d: '/page/Figuras Bíblicas/temple-3d.html?part=hekal',
@@ -98,7 +98,7 @@ export const ELEMENTOS: Elemento[] = [
       'Salomón hizo diez candelabros de oro y los colocó en el Hekal, cinco al sur y cinco al norte. Los relatos del templo no repiten para estas piezas la forma detallada de la menorá del tabernáculo; representarlas con siete brazos es una reconstrucción basada en continuidad cultual.',
     lectura:
       'La luz del santuario conduce temáticamente a Cristo, quien se presenta como la luz del mundo. La asociación automática de sus brazos con días, iglesias o «manifestaciones del Espíritu» no procede de los relatos de Reyes y Crónicas.',
-    imagen: '/page/Figuras Bíblicas/images/menora-plate.jpg',
+    imagen: '/page/Figuras Bíblicas/images/menora-plate.webp',
     alt: 'Reconstrucción visual de los candelabros de oro',
     lamina: 'Interior',
     enlace3d: '/page/Figuras Bíblicas/temple-3d.html?part=menorot',
@@ -112,7 +112,7 @@ export const ELEMENTOS: Elemento[] = [
       'Reyes menciona «la mesa» de oro sobre la cual estaba el pan de la Presencia, mientras Crónicas habla de diez mesas. Los relatos no atribuyen a las mesas del templo las dimensiones, argollas y varas especificadas para la mesa portátil del tabernáculo.',
     lectura:
       'El pan expresa la provisión y la comunión pactal de Dios con su pueblo. Juan 6 presenta a Cristo como el pan de vida; relacionar los panes con los apóstoles, en cambio, no es una conexión establecida por el texto.',
-    imagen: '/page/Figuras Bíblicas/images/mesa-pan-plate.jpg',
+    imagen: '/page/Figuras Bíblicas/images/mesa-pan-plate.webp',
     alt: 'Reconstrucción visual de una mesa para el pan de la Presencia',
     lamina: 'Interior',
     enlace3d: '/page/Figuras Bíblicas/temple-3d.html?part=table',
@@ -140,7 +140,7 @@ export const ELEMENTOS: Elemento[] = [
       'La cámara interior medía 20 codos por lado. Contenía el arca del pacto y dos grandes querubines de madera revestida de oro. Una división de cedro y un velo separaban este espacio del Hekal.',
     lectura:
       'El acceso restringido expresaba la santidad divina. La rasgadura del velo en la muerte de Jesús y Hebreos 10:19–22 anuncian entrada confiada a Dios por medio de Cristo, nuestro sumo sacerdote.',
-    imagen: '/page/Figuras Bíblicas/images/lugar-santisimo-plate.jpg',
+    imagen: '/page/Figuras Bíblicas/images/lugar-santisimo-plate.webp',
     alt: 'Reconstrucción visual del lugar santísimo del templo',
     lamina: 'Interior',
     enlace3d: '/page/Figuras Bíblicas/temple-3d.html?part=debir',
