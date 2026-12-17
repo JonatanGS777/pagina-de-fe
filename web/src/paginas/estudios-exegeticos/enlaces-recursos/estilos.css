@@ -1,0 +1,199 @@
+/* Enlaces y recursos: «Tablón de la iglesia». Los canales son avisos clavados con chinchetas en el
+   corcho de la entrada, cada grupo con su color de chincheta; el mensaje profético es la hoja principal.
+   La portada es el letrero de letras blancas sobre fieltro negro. Young Serif para títulos,
+   Bitter para lectura, Kalam solo para lo escrito a mano en los avisos. */
+
+:root {
+    --nogal: #5a3a22;
+    --nogal-hondo: #2a1a0f;
+    --corcho: #b98a5a;
+    --papel: #fbf7ee;
+    --tinta: #2b241c;
+    --tinta-suave: #62584b;
+    --oro: #d9b26b;
+    --rojo: #b5372e;
+    --azul: #2f5f9a;
+    --verde: #3d7a4e;
+    --franja-acento: var(--oro);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body { font-family: 'Bitter', Georgia, serif; font-size: 1.12rem; line-height: 1.65; color: var(--tinta); background: var(--nogal-hondo); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+h1, h2, h3, h4 { font-family: 'Young Serif', Georgia, serif; font-weight: 400; line-height: 1.2; }
+header nav a { white-space: nowrap; font-size: 0.95rem; }
+header .logo-text { white-space: nowrap; }
+
+/* Encabezado del sitio */
+header {
+    background: var(--nogal-hondo); /* sin backdrop-filter: encerraría el menú fijo del celular */
+    border-bottom: 1px solid rgba(214, 178, 106, 0.25); padding: 0.9rem 0;
+    position: sticky; top: 0; z-index: 1000;
+}
+.header-content { display: flex; justify-content: space-between; align-items: center; }
+.logo { display: flex; align-items: center; gap: 1rem; text-decoration: none; }
+.logo img { height: 46px; border-radius: 50%; border: 2px solid rgba(214, 178, 106, 0.5); }
+.logo-text { font-weight: 600; font-size: 0.9rem; line-height: 1.3; color: var(--papel); }
+.logo-text span { display: block; font-weight: 400; font-style: italic; color: rgba(244, 239, 230, 0.6); font-size: 0.75rem; }
+.nav-toggle { display: none; background: none; border: 1px solid rgba(214, 178, 106, 0.4); color: var(--papel); cursor: pointer; padding: 0.4rem 0.7rem; border-radius: 4px; }
+nav ul { display: flex; list-style: none; gap: 1.4rem; }
+nav a { color: rgba(244, 239, 230, 0.8); text-decoration: none; font-size: 1rem; display: block; padding: 0.4rem 0; position: relative; transition: color 0.2s ease; }
+nav a:hover { color: var(--oro); }
+nav a::after { content: ''; position: absolute; width: 0; height: 1px; bottom: 0; left: 0; background: var(--oro); transition: width 0.25s ease; }
+nav a:hover::after { width: 100%; }
+.menu-item-has-children { position: relative; }
+.menu-item-has-children > a { display: flex; align-items: center; gap: 0.35rem; }
+.menu-item-has-children > a::before { content: '▾'; font-size: 0.6rem; color: rgba(244, 239, 230, 0.4); }
+.menu-item-has-children > a::after { display: none !important; }
+.sub-menu {
+    position: absolute; top: 100%; left: 0; width: 240px; background: var(--nogal-hondo);
+    border: 1px solid rgba(214, 178, 106, 0.25); border-top: 2px solid var(--oro); padding: 0.5rem 0; display: none; z-index: 100;
+}
+.sub-menu a { padding: 0.6rem 1.1rem; font-size: 0.95rem; }
+.sub-menu a::after { display: none; }
+.sub-menu a:hover, .sub-menu a.active { background: rgba(214, 178, 106, 0.1); color: var(--oro); }
+.menu-item-has-children:hover .sub-menu { display: block; }
+.nav-backdrop { position: fixed; inset: 0; background: rgba(24, 14, 8, 0.6); z-index: 2400; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; }
+.nav-backdrop.active { opacity: 1; visibility: visible; }
+@media (max-width: 768px) {
+    .nav-toggle { display: block; }
+    nav {
+        position: fixed; top: 0; right: 0; width: 280px; height: 100vh; overflow-y: auto; padding: 2rem;
+        background: var(--nogal-hondo); z-index: 2500; clip-path: inset(0 0 0 100%); transition: clip-path 0.3s ease;
+    }
+    nav.active { clip-path: inset(0); }
+    nav ul { flex-direction: column; gap: 0; }
+    nav a { padding: 0.9rem 0; border-bottom: 1px solid rgba(214, 178, 106, 0.1); }
+    nav a::after { display: none; }
+    .menu-item-has-children > a { justify-content: space-between; }
+    .menu-item-has-children > a::before { display: none; }
+    .sub-menu { position: static; width: 100%; border: none; background: rgba(255, 255, 255, 0.04); padding-left: 1rem; display: none; }
+    .menu-item-has-children:hover .sub-menu { display: none; }
+    .menu-item-has-children.active .sub-menu { display: block; }
+}
+
+/* ── Portada: letrero de fieltro ── */
+.portada { text-align: center; color: var(--papel); padding: 4.5rem max(5vw, 1.2rem) 3.5rem; background: linear-gradient(180deg, #3a2516, var(--nogal-hondo)); }
+.portada h1 { font-size: clamp(2.4rem, 5.6vw, 4.2rem); }
+.portada-intro { max-width: 38rem; margin: 1rem auto 0; color: rgba(251, 247, 238, 0.8); }
+.letrero {
+    max-width: 46rem; margin: 2.4rem auto 0; padding: 1.6rem clamp(1.2rem, 4vw, 2.6rem); border-radius: 4px;
+    border: 10px solid #6b4528; box-shadow: inset 0 0 0 2px #3a2516, 0 18px 30px -18px rgba(0, 0, 0, 0.7);
+    /* Fieltro negro con sus surcos horizontales, donde se encajan las letras. */
+    background: repeating-linear-gradient(180deg, #1b1b1b 0 7px, #121212 7px 9px);
+}
+.letrero blockquote { font-family: 'Bitter', sans-serif; font-weight: 600; letter-spacing: 0.04em; font-size: clamp(1.05rem, 2.3vw, 1.35rem); line-height: 1.7; color: #f4f1ea; }
+.letrero figcaption { margin-top: 0.8rem; color: var(--oro); font-weight: 600; letter-spacing: 0.06em; }
+
+/* ── El tablón ── */
+.marco { padding: 0 max(3vw, 0.6rem) clamp(2.5rem, 6vw, 4rem); }
+.corcho {
+    max-width: 1220px; margin: 0 auto; padding: clamp(1.6rem, 5vw, 3.5rem) clamp(1rem, 4vw, 3rem);
+    border: 14px solid var(--nogal); border-radius: 6px;
+    box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.25), inset 0 6px 18px rgba(0, 0, 0, 0.3), 0 24px 40px -24px rgba(0, 0, 0, 0.8);
+    /* Corcho: granos claros y oscuros sobre el tono base. */
+    background:
+        radial-gradient(circle at 20% 30%, rgba(255, 230, 190, 0.25) 0 1px, transparent 2px) 0 0 / 11px 13px,
+        radial-gradient(circle at 70% 60%, rgba(70, 40, 15, 0.35) 0 1px, transparent 2px) 0 0 / 9px 7px,
+        radial-gradient(circle at 40% 80%, rgba(90, 55, 25, 0.25) 0 1.5px, transparent 2.5px) 0 0 / 17px 15px,
+        var(--corcho);
+}
+
+.chincheta {
+    position: absolute; top: -9px; left: 50%; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; z-index: 2;
+    background: radial-gradient(circle at 35% 35%, #ffffffaa 0 2px, transparent 3px), var(--rojo);
+    box-shadow: 0 3px 4px rgba(0, 0, 0, 0.45);
+}
+.chincheta-izq { left: 1.6rem; margin-left: 0; background-color: var(--oro); }
+.chincheta-der { left: auto; right: 1.6rem; margin-left: 0; background-color: var(--oro); }
+
+.hoja-principal {
+    position: relative; max-width: 50rem; margin: 0 auto 3rem; padding: clamp(1.8rem, 4vw, 2.8rem); background: var(--papel);
+    box-shadow: 0 14px 24px -14px rgba(0, 0, 0, 0.6);
+}
+.hoja-principal h2 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); color: var(--nogal); text-align: center; }
+.hoja-texto { margin-top: 1.2rem; font-size: 1.15rem; line-height: 1.8; font-style: italic; }
+.ficha-versiculo { margin: 1.6rem auto 0; max-width: 32rem; padding: 1rem 1.3rem; background: #f3e7c8; rotate: -0.8deg; box-shadow: 0 6px 10px -6px rgba(0, 0, 0, 0.4); }
+.ficha-versiculo blockquote { font-size: 1.05rem; }
+.ficha-versiculo figcaption { margin-top: 0.4rem; color: var(--rojo); font-weight: 600; }
+
+.hoja-telegram { position: relative; max-width: 50rem; margin: 0 auto 2.2rem; padding: clamp(1.6rem, 4vw, 2.4rem); background: var(--papel); rotate: 0.4deg; box-shadow: 0 14px 24px -14px rgba(0, 0, 0, 0.6); }
+.hoja-telegram .chincheta { background-color: var(--azul); }
+.hoja-telegram h2 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); color: var(--nogal); }
+.telegram-intro { color: var(--tinta-suave); margin: 0.4rem 0 1.2rem; }
+.hoja-telegram h3 { font-size: 1.35rem; margin-bottom: 0.5rem; }
+.hoja-telegram p + p { margin-top: 0.6rem; }
+.telegram-rasgos { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1.5rem; margin-top: 1.2rem; }
+.telegram-rasgos li { display: flex; align-items: center; gap: 0.55rem; font-weight: 600; font-size: 1rem; }
+.telegram-rasgos svg { width: 1.15rem; height: 1.15rem; color: var(--azul); flex-shrink: 0; }
+
+/* Filtros: tiras de papel */
+.filtros { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-bottom: 2rem; }
+.filtros button {
+    display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 1rem; border: 0; border-radius: 2px; cursor: pointer;
+    background: rgba(251, 247, 238, 0.78); font-size: 1rem; box-shadow: 0 3px 6px -3px rgba(0, 0, 0, 0.5);
+}
+.filtros button svg { width: 1.05rem; height: 1.05rem; }
+.filtros button[aria-pressed='true'] { background: var(--papel); box-shadow: 0 0 0 2px var(--nogal), 0 3px 6px -3px rgba(0, 0, 0, 0.5); font-weight: 700; }
+.punto { width: 0.8rem; height: 0.8rem; border-radius: 50%; }
+.filtro-biblias .punto { background: var(--rojo); }
+.filtro-libros .punto { background: var(--azul); }
+.filtro-comunidades .punto { background: var(--verde); }
+.cuenta { font-size: 0.85rem; color: var(--tinta-suave); }
+
+/* Grupos y avisos */
+.grupo { margin-bottom: 2.6rem; }
+.grupo-titulo { display: table; margin: 0 auto 1.8rem; padding: 0.35rem 1.2rem; background: var(--nogal-hondo); color: var(--papel); font-size: 1.35rem; rotate: -0.6deg; }
+.grupo-biblias { border-bottom: 4px solid var(--rojo); }
+.grupo-libros { border-bottom: 4px solid var(--azul); }
+.grupo-comunidades { border-bottom: 4px solid var(--verde); }
+.avisos { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.2rem 1.6rem; }
+.aviso { position: relative; display: flex; flex-direction: column; padding: 1.6rem 1.4rem 1.3rem; background: var(--papel); box-shadow: 0 12px 20px -12px rgba(0, 0, 0, 0.65); transition: rotate 0.2s ease, translate 0.2s ease; }
+.aviso:hover, .aviso:focus-within { rotate: 0deg !important; translate: 0 -3px; }
+.aviso-libros { background: #f5f1e4; }
+.aviso-comunidades { background: #f8f3e9; }
+.aviso-biblias .chincheta { background-color: var(--rojo); }
+.aviso-libros .chincheta { background-color: var(--azul); }
+.aviso-comunidades .chincheta { background-color: var(--verde); }
+.aviso h4 { font-size: 1.35rem; color: var(--nogal); }
+.aviso > p { margin-top: 0.5rem; font-size: 1rem; color: #3d352b; }
+.aviso-datos { list-style: none; display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0.9rem 0 1.1rem; font-family: 'Kalam', cursive; font-size: 1.05rem; color: var(--azul); }
+.aviso-unirse {
+    margin-top: auto; display: inline-flex; align-items: center; gap: 0.5rem; align-self: flex-start; padding: 0.5rem 1rem; border-radius: 3px;
+    background: var(--nogal); color: var(--papel); text-decoration: none; font-weight: 600; font-size: 0.98rem;
+}
+.aviso-unirse svg { width: 1rem; height: 1rem; flex-shrink: 0; }
+.aviso-unirse:hover { background: var(--rojo); }
+.aviso-pronto { margin-top: auto !important; display: inline-flex; align-items: center; gap: 0.45rem; align-self: flex-start; padding: 0.35rem 0.9rem; border: 2px dashed var(--tinta-suave); color: var(--tinta-suave) !important; font-weight: 600; rotate: -2deg; }
+.aviso-pronto svg { width: 1rem; height: 1rem; }
+
+/* ── Pie ── */
+.pie { background: #1f150e; color: rgba(255, 252, 243, 0.78); padding: 3.5rem 0 1.5rem; }
+.contenedor { max-width: 1180px; margin: 0 auto; padding: 0 max(4vw, 1.2rem); }
+.pie-columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 2rem; }
+.pie h4 { color: var(--oro); font-size: 1.2rem; margin-bottom: 0.8rem; }
+.pie p, .pie li { font-size: 1rem; line-height: 1.6; }
+.pie ul { list-style: none; display: grid; gap: 0.45rem; }
+.pie li { display: flex; align-items: flex-start; gap: 0.5rem; }
+.pie li svg { width: 1rem; height: 1rem; flex-shrink: 0; margin-top: 0.3rem; color: var(--oro); }
+.pie a { color: inherit; text-decoration: none; }
+.pie a:hover { color: var(--oro); }
+.redes { display: flex; gap: 0.6rem; margin-top: 1rem; }
+.redes a { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid rgba(201, 154, 95, 0.45); }
+.redes svg { width: 1.1rem; height: 1.1rem; }
+.pie-derechos { text-align: center; font-size: 0.9rem; margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid rgba(255, 252, 243, 0.12); }
+
+@media (max-width: 960px) {
+    .avisos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+    body { font-size: 1.06rem; }
+    .avisos, .telegram-rasgos { grid-template-columns: minmax(0, 1fr); }
+    .corcho { border-width: 8px; }
+    .letrero { border-width: 7px; }
+}
