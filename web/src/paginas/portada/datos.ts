@@ -50,7 +50,6 @@ export const MENU: GrupoMenu[] = [
       { texto: 'Enlaces de recursos', href: fb('Estudios Exegéticos', 'enlaces-recursos.html') },
       { texto: 'Diccionarios y comentarios', href: fb('Estudios Exegéticos', 'diccionarios-comentarios.html') },
       { texto: 'Software bíblico', href: fb('Estudios Exegéticos', 'software-biblico.html') },
-      { texto: 'Meditación en la Palabra', href: fb('Estudios Exegéticos', 'meditacion-palabra.html') },
       { texto: 'Lectura anual', href: fb('Estudios Exegéticos', 'lectura-anual.html') },
     ],
   },
