@@ -93,7 +93,7 @@ El propósito es construir una plataforma moderna, eficiente, innovadora, sólid
 
 ## Historial de cambios operacionales
 
-### 2026-12-18: Tiempo del Fin en React, introducción «Las cuatro vigilias» base profética «Hilo de grana» y retorno de Cristo «Con las nubes»
+### 2026-12-18: Tiempo del Fin en React, introducción «Las cuatro vigilias» base profética «Hilo de grana» retorno de Cristo «Con las nubes» y plan divino «Carta de las edades»
 
 - **Introducción** en React (PR #47), en `web/src/paginas/tiempo-del-fin/introduccion/`. Marcos 13:35 divide la página en cuatro partes (al anochecer, a la medianoche, al canto del gallo, a la mañana); sus palabras en la portada son enlaces a cada parte y un reloj fijo al costado marca la vigilia actual. El cielo pasa del crepúsculo a la noche y al alba. Texto copiado sin cambios por un extractor y comprobado por prueba.
 - **Mejoras aprobadas por el usuario:** mapa de la sección con las 15 páginas restantes (antes no se llegaba a las 6 de análisis escatológico desde la entrada); recursos marcados como PDF o Video; cada pregunta frecuente con su enlace propio (`#fecha`, `#rapto`, `#vida-diaria`, `#milenio`, `#falsas-ensenanzas`) que la abre; las citas 1 Tesalonicenses 4:16-17, Hechos 17:11 y Apocalipsis 20 (se muestra 20:4-6) se tocan para leer el versículo en Reina-Valera 1960, copiado de Bible Gateway, con el aviso de derechos de las Sociedades Bíblicas Unidas.
@@ -104,6 +104,8 @@ El propósito es construir una plataforma moderna, eficiente, innovadora, sólid
 - **El retorno de Cristo** en React, «Con las nubes» (PR #49), en `web/src/paginas/tiempo-del-fin/retorno-cristo/`. La página baja del cielo azul al amanecer dorado; cada sección es una capa de nubes y, al cargar, dos bancos de nubes se abren detrás del título. Texto copiado sin cambios por un extractor y comprobado por prueba.
 - **Mejoras aprobadas por el usuario:** 46 citas que abren el versículo en RVR1960 (también las compuestas, como «Mateo 24:30-31, 25:31-46»); barra de la tribulación con el momento del rapto de cada postura, con las palabras de su propia descripción; preguntas con enlace propio (`#rapto`, `#fecha`, `#dos-venidas`, `#juicio-y-misericordia`); primera y segunda venida lado a lado. Solo 1 Juan 2:28 pasó a RVR1960; las citas cortas dentro de los párrafos quedan como estaban.
 - El código que abre los versículos pasó a `web/src/paginas/tiempo-del-fin/Citas.tsx`, compartido por la sección.
+- **El plan divino** en React, «Carta de las edades» (PR #50), en `web/src/paginas/tiempo-del-fin/plan-divino/`. Cuadro de las edades grabado en tinta: las seis fases son arcos sobre las siete dispensaciones en una misma línea y la encarnación es el punto rojo entre Ley y Gracia; en el celular la carta se pone de pie. Texto copiado sin cambios por un extractor y comprobado por prueba. Con esta página quedan los tres fundamentos en React.
+- **Mejoras aprobadas por el usuario:** 17 citas que abren el versículo en RVR1960; fases y dispensaciones juntas en la carta, cada fase sobre los períodos que su texto describe; índice fijo de las fases que marca la actual. 1 Corintios 15:28 y Apocalipsis 21:1 pasaron a RVR1960.
 - Sigue el resto de Tiempo del Fin, página a página, y luego Estudios Bíblicos.
 
 ### 2026-12-17: Estudios Exegéticos en React (planes de lectura) y menú de la sección
