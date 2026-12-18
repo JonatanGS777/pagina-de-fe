@@ -1,7 +1,8 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowUp, Crown, ExternalLink, X } from 'lucide-react'
+import { ArrowLeft, Crown, ExternalLink, X } from 'lucide-react'
 import { EncabezadoSitio } from '@/compartido/EncabezadoSitio'
 import { PieContenido } from '@/compartido/PieContenido'
+import { BarraDeLectura } from '../BarraDeLectura'
 import { conNegritas } from '../Citas'
 import { BLOQUES, PORTADA, REFERENCIAS } from './contenido'
 import { CARPETA_IMAGENES, corregir, IMAGENES } from './datos'
@@ -15,48 +16,6 @@ const conCursiva = (texto: string) =>
   texto.split('*').map((t, i) => (i % 2 === 1 ? <em key={i}>{t}</em> : <Fragment key={i}>{t}</Fragment>))
 
 const ROMANOS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII']
-
-/** La barra fina de arriba: cuánto del artículo llevas leído. */
-function BarraDeLectura() {
-  const [avance, setAvance] = useState(0)
-  const [arriba, setArriba] = useState(true)
-  useEffect(() => {
-    const medir = () => {
-      const h = document.documentElement.scrollHeight - window.innerHeight
-      setAvance(h > 0 ? Math.min(1, window.scrollY / h) : 0)
-      setArriba(window.scrollY < 400)
-    }
-    medir()
-    window.addEventListener('scroll', medir, { passive: true })
-    window.addEventListener('resize', medir)
-    return () => {
-      window.removeEventListener('scroll', medir)
-      window.removeEventListener('resize', medir)
-    }
-  }, [])
-  return (
-    <>
-      <div
-        className="lectura"
-        role="progressbar"
-        aria-label="Avance de la lectura"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={Math.round(avance * 100)}
-        style={{ transform: `scaleX(${avance})` }}
-      />
-      <button
-        type="button"
-        className={`a-arriba${arriba ? '' : ' visible'}`}
-        aria-label="Volver arriba"
-        tabIndex={arriba ? -1 : 0}
-        onClick={() => window.scrollTo({ top: 0 })}
-      >
-        <ArrowUp aria-hidden="true" size={20} />
-      </button>
-    </>
-  )
-}
 
 /** La imagen en grande, dentro de la página. */
 function Visor({ numero, cerrar }: { numero: number | null; cerrar: () => void }) {
