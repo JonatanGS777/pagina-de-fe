@@ -20,8 +20,7 @@ export const VIGILIAS: { id: IdVigilia; nombre: string }[] = [
   { id: 'manana', nombre: 'a la mañana' },
 ]
 
-export const DERECHOS_RVR1960 =
-  'Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988. Utilizado con permiso.'
+export { DERECHOS_RVR1960 } from '../rvr1960'
 
 /**
  * Citas de las preguntas frecuentes cuyo texto no está escrito en la página. La clave es la cita tal como
