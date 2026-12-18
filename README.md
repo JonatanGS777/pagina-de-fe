@@ -93,6 +93,13 @@ El propósito es construir una plataforma moderna, eficiente, innovadora, sólid
 
 ## Historial de cambios operacionales
 
+### 2026-12-18: Tiempo del Fin en React, introducción «Las cuatro vigilias»
+
+- **Introducción** en React (PR #47), en `web/src/paginas/tiempo-del-fin/introduccion/`. Marcos 13:35 divide la página en cuatro partes (al anochecer, a la medianoche, al canto del gallo, a la mañana); sus palabras en la portada son enlaces a cada parte y un reloj fijo al costado marca la vigilia actual. El cielo pasa del crepúsculo a la noche y al alba. Texto copiado sin cambios por un extractor y comprobado por prueba.
+- **Mejoras aprobadas por el usuario:** mapa de la sección con las 15 páginas restantes (antes no se llegaba a las 6 de análisis escatológico desde la entrada); recursos marcados como PDF o Video; cada pregunta frecuente con su enlace propio (`#fecha`, `#rapto`, `#vida-diaria`, `#milenio`, `#falsas-ensenanzas`) que la abre; las citas 1 Tesalonicenses 4:16-17, Hechos 17:11 y Apocalipsis 20 (se muestra 20:4-6) se tocan para leer el versículo en Reina-Valera 1960, copiado de Bible Gateway, con el aviso de derechos de las Sociedades Bíblicas Unidas.
+- **Quitados con permiso:** la tarjeta «Conferencias proféticas (próximamente)», sin enlace, y «Daniel y los últimos días», cuyo PDF retiró archive.org (403).
+- Sigue el resto de Tiempo del Fin, página a página, y luego Estudios Bíblicos.
+
 ### 2026-12-17: Estudios Exegéticos en React (planes de lectura) y menú de la sección
 
 - **Meditación en la Palabra** se hizo en React (PR #38) y luego se quitó de los menús por decisión del usuario, «la veo muy elemental» (PR #39). Su código y la página vieja se conservan.

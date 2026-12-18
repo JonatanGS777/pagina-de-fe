@@ -1,0 +1,309 @@
+/* Introducción al tiempo del fin: «Las cuatro vigilias». Marcos 13:35 divide la página en cuatro partes: al anochecer
+   (fundamentos), a la medianoche (las señales, en la muralla del vigía), al canto del gallo (el llamado, el mapa de
+   la sección y los recursos) y a la mañana (las preguntas). El cielo pasa del crepúsculo a la noche cerrada y al alba
+   mientras se baja; un reloj fijo al costado marca la vigilia en que se está.
+   Della Respira para los títulos; Brygada 1918 para el texto. */
+
+:root {
+    --noche: #0a1020;
+    --hoja: #eef0f4;
+    --crepusculo: #3a2d58;
+    --crepusculo-2: #6a3f5f;
+    --horizonte: #e8a24a;
+    --medianoche: #0a1020;
+    --piedra: #182032;
+    --piedra-borde: #2d3852;
+    --gallo: #1d2a42;
+    --gallo-2: #56688a;
+    --alba: #eaeef3;
+    --alba-sol: #f1c66e;
+    --tinta: #1b2333;
+    --tinta-suave: #4a5468;
+    --luz: #efe9dd;
+    --luz-suave: rgba(239, 233, 221, 0.72);
+    --acento: #e8b45a;
+    --franja-acento: var(--acento);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body { font-family: 'Brygada 1918', Georgia, serif; font-size: 1.12rem; line-height: 1.65; color: var(--luz); background: var(--noche); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+.container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+h1, h2, h3, h4 { line-height: 1.2; font-weight: 600; }
+header nav a { white-space: nowrap; font-size: 0.93rem; }
+header .logo-text { margin-right: 1.2rem; }
+header .logo-text { white-space: nowrap; }
+
+/* Encabezado del sitio */
+header {
+    background: var(--noche); /* sin backdrop-filter: encerraría el menú fijo del celular */
+    border-bottom: 1px solid rgba(214, 178, 106, 0.25); padding: 0.9rem 0;
+    position: sticky; top: 0; z-index: 1000;
+}
+.header-content { display: flex; justify-content: space-between; align-items: center; }
+.logo { display: flex; align-items: center; gap: 1rem; text-decoration: none; }
+.logo img { height: 46px; border-radius: 50%; border: 2px solid rgba(214, 178, 106, 0.5); }
+.logo-text { font-weight: 600; font-size: 0.9rem; line-height: 1.3; color: var(--hoja); }
+.logo-text span { display: block; font-weight: 400; font-style: italic; color: rgba(244, 239, 230, 0.6); font-size: 0.75rem; }
+.nav-toggle { display: none; background: none; border: 1px solid rgba(214, 178, 106, 0.4); color: var(--hoja); cursor: pointer; padding: 0.4rem 0.7rem; border-radius: 4px; }
+nav ul { display: flex; list-style: none; gap: 1.4rem; }
+nav a { color: rgba(244, 239, 230, 0.8); text-decoration: none; font-size: 1rem; display: block; padding: 0.4rem 0; position: relative; transition: color 0.2s ease; }
+nav a:hover { color: var(--acento); }
+nav a::after { content: ''; position: absolute; width: 0; height: 1px; bottom: 0; left: 0; background: var(--acento); transition: width 0.25s ease; }
+nav a:hover::after { width: 100%; }
+.menu-item-has-children { position: relative; }
+.menu-item-has-children > a { display: flex; align-items: center; gap: 0.35rem; }
+.menu-item-has-children > a::before { content: '▾'; font-size: 0.6rem; color: rgba(244, 239, 230, 0.4); }
+.menu-item-has-children > a::after { display: none !important; }
+.sub-menu {
+    position: absolute; top: 100%; left: 0; width: 240px; background: var(--noche);
+    border: 1px solid rgba(214, 178, 106, 0.25); border-top: 2px solid var(--acento); padding: 0.5rem 0; display: none; z-index: 100;
+}
+.sub-menu a { padding: 0.6rem 1.1rem; font-size: 0.95rem; }
+.sub-menu a::after { display: none; }
+.sub-menu a:hover, .sub-menu a.active { background: rgba(214, 178, 106, 0.1); color: var(--acento); }
+.menu-item-has-children:hover .sub-menu { display: block; }
+.nav-backdrop { position: fixed; inset: 0; background: rgba(24, 14, 8, 0.6); z-index: 2400; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; }
+.nav-backdrop.active { opacity: 1; visibility: visible; }
+/* El menú de siete grupos no cabe en una línea por debajo de 1240 px: desde ahí se pliega en el botón. */
+@media (max-width: 1240px) {
+    nav { visibility: hidden; transition: clip-path 0.3s ease, visibility 0.3s; }
+    nav.active { visibility: visible; }
+    .nav-toggle { display: block; }
+    nav {
+        position: fixed; top: 0; right: 0; width: 280px; height: 100vh; overflow-y: auto; padding: 2rem;
+        background: var(--noche); z-index: 2500; clip-path: inset(0 0 0 100%); transition: clip-path 0.3s ease;
+    }
+    nav.active { clip-path: inset(0); }
+    nav ul { flex-direction: column; gap: 0; }
+    nav a { padding: 0.9rem 0; border-bottom: 1px solid rgba(214, 178, 106, 0.1); }
+    nav a::after { display: none; }
+    .menu-item-has-children > a { justify-content: space-between; }
+    .menu-item-has-children > a::before { display: none; }
+    .sub-menu { position: static; width: 100%; border: none; background: rgba(255, 255, 255, 0.04); padding-left: 1rem; display: none; }
+    .menu-item-has-children:hover .sub-menu { display: none; }
+    .menu-item-has-children.active .sub-menu { display: block; }
+}
+
+h1, h2, h3, .etiqueta, .marca-vigilia, .reloj span { font-family: 'Della Respira', Georgia, serif; font-weight: 400; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.contenedor { max-width: 1180px; margin: 0 auto; padding: 0 max(4vw, 1.2rem); }
+.pie-columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 2rem; }
+.pie h4 { color: var(--acento); font-size: 1.2rem; margin-bottom: 0.8rem; }
+.pie p, .pie li { font-size: 1rem; line-height: 1.6; }
+.pie ul { list-style: none; display: grid; gap: 0.45rem; }
+.pie li { display: flex; align-items: flex-start; gap: 0.5rem; }
+.pie li svg { width: 1rem; height: 1rem; flex-shrink: 0; margin-top: 0.3rem; color: var(--acento); }
+.pie a { color: inherit; text-decoration: none; }
+.pie a:hover { color: var(--acento); }
+.redes { display: flex; gap: 0.6rem; margin-top: 1rem; }
+.redes a { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid rgba(201, 154, 95, 0.45); }
+.redes svg { width: 1.1rem; height: 1.1rem; }
+.pie-derechos { text-align: center; font-size: 0.9rem; margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid rgba(255, 252, 243, 0.12); }
+
+
+/* ── Piezas comunes ── */
+.contenedor { max-width: 1120px; margin: 0 auto; padding: 0 max(4vw, 1.2rem); position: relative; }
+.etiqueta { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--acento); font-size: 1.05rem; letter-spacing: 0.02em; }
+.etiqueta svg { width: 1.1rem; height: 1.1rem; }
+h2 { font-size: clamp(1.9rem, 1.3rem + 2vw, 2.7rem); line-height: 1.15; font-weight: 400; }
+h3 { font-weight: 400; line-height: 1.25; }
+.titulo-seccion { max-width: 40rem; margin-bottom: 2.4rem; }
+.titulo-seccion h2 { margin: 0.35rem 0 0.6rem; }
+.titulo-seccion > p:last-child { color: var(--luz-suave); }
+.botones { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.boton {
+    display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.65rem 1.25rem; border-radius: 999px;
+    border: 1.5px solid var(--acento); font-weight: 600; font-size: 1rem; text-decoration: none; transition: background 0.2s, color 0.2s;
+}
+.boton svg { width: 1.1rem; height: 1.1rem; }
+.boton-lleno { background: var(--acento); color: #1a1408; }
+.boton-lleno:hover { background: #f3c878; }
+.boton-borde { color: var(--luz); }
+.boton-borde:hover { background: rgba(232, 180, 90, 0.14); }
+
+/* ── Portada: el crepúsculo ── */
+.portada {
+    position: relative; overflow: hidden; padding: clamp(4rem, 9vw, 7rem) 0 0;
+    background: linear-gradient(180deg, #171a33 0%, var(--crepusculo) 45%, var(--crepusculo-2) 78%, #b8664a 100%);
+}
+.portada-texto { max-width: 1120px; padding-bottom: clamp(7rem, 14vw, 10rem); }
+.portada h1 { font-size: clamp(2.6rem, 1.6rem + 4.4vw, 5rem); line-height: 1.04; max-width: 13ch; margin: 0.8rem 0 1.2rem; }
+.portada-lema { max-width: 36rem; color: var(--luz-suave); font-size: 1.15rem; margin-bottom: 1.8rem; }
+.verso-vigilias { margin-top: clamp(3rem, 7vw, 4.5rem); max-width: 44rem; border-left: 2px solid var(--acento); padding-left: 1.2rem; }
+.verso-vigilias blockquote { font-style: italic; font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem); line-height: 1.55; }
+.verso-vigilias a {
+    font-style: normal; color: var(--acento); text-decoration: underline; text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em; white-space: nowrap;
+}
+.verso-vigilias a:hover { text-decoration-thickness: 2px; }
+.verso-vigilias figcaption { margin-top: 0.5rem; color: var(--luz-suave); font-size: 0.98rem; }
+/* El sol que se pone: medio disco detrás de la línea del horizonte. */
+.horizonte {
+    position: absolute; left: 0; right: 0; bottom: 0; height: clamp(5rem, 11vw, 8rem);
+    background:
+        radial-gradient(ellipse 22% 120% at 72% 100%, rgba(255, 196, 110, 0.95) 0 38%, rgba(232, 162, 74, 0.45) 55%, transparent 72%),
+        linear-gradient(180deg, transparent, rgba(23, 20, 40, 0.0));
+}
+.horizonte::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2.2rem;
+    background: #1d1a34; clip-path: polygon(0 60%, 9% 35%, 17% 55%, 28% 20%, 39% 50%, 51% 30%, 63% 58%, 76% 28%, 88% 52%, 100% 32%, 100% 100%, 0 100%);
+}
+
+/* ── Las vigilias ── */
+.vigilia { position: relative; padding: clamp(4rem, 8vw, 6.5rem) 0; }
+.marca-vigilia { display: flex; align-items: center; gap: 0.7rem; color: var(--acento); font-size: 1.25rem; margin-bottom: 1.6rem; }
+.marca-vigilia svg { width: 1.6rem; height: 1.6rem; }
+.marca-vigilia::after { content: ''; flex: 1; max-width: 10rem; height: 1px; background: currentColor; opacity: 0.4; }
+
+.vigilia-anochecer { background: linear-gradient(180deg, #1d1a34 0%, #131630 60%, var(--medianoche) 100%); }
+.fundamentos { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.4rem; }
+.fundamento {
+    display: flex; flex-direction: column; gap: 0.8rem; padding: 1.6rem 1.5rem; border-radius: 6px;
+    background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(232, 180, 90, 0.22);
+}
+.fundamento h3 { font-size: 1.5rem; color: var(--luz); }
+.fundamento p { color: var(--luz-suave); flex: 1; }
+.fundamento a { color: var(--acento); font-weight: 600; text-decoration: none; align-self: flex-start; border-bottom: 1px solid rgba(232, 180, 90, 0.5); }
+.fundamento a:hover { border-bottom-color: var(--acento); }
+.cita-grande { margin: clamp(3rem, 7vw, 4.5rem) auto 0; max-width: 46rem; text-align: center; }
+.cita-grande blockquote { font-family: 'Della Respira', Georgia, serif; font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem); line-height: 1.45; }
+.cita-grande figcaption { margin-top: 0.9rem; color: var(--acento); }
+
+/* A la medianoche: cielo estrellado y la muralla del vigía. */
+.vigilia-medianoche { background: var(--medianoche); overflow: hidden; }
+.estrellas {
+    position: absolute; inset: 0; opacity: 0.75; pointer-events: none;
+    background-image:
+        radial-gradient(1px 1px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 27% 8%, #fff 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 41% 22%, #ffe9c2 50%, transparent 51%), radial-gradient(1px 1px at 58% 12%, #fff 50%, transparent 51%),
+        radial-gradient(1px 1px at 69% 30%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 83% 9%, #fff 50%, transparent 51%),
+        radial-gradient(1px 1px at 92% 24%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 6% 40%, #fff 50%, transparent 51%),
+        radial-gradient(1px 1px at 35% 38%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 77% 44%, #ffe9c2 50%, transparent 51%);
+    background-size: 100% 520px;
+}
+.muralla {
+    list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.6rem 0.6rem;
+    margin-top: 1rem; padding-top: 2.2rem;
+}
+.almena {
+    grid-column: span 2; position: relative; display: flex; flex-direction: column; gap: 0.55rem; padding: 2.6rem 1.15rem 1.6rem;
+    background:
+        linear-gradient(180deg, rgba(232, 162, 74, 0.1), transparent 6rem),
+        repeating-linear-gradient(180deg, transparent 0 3.4rem, rgba(0, 0, 0, 0.25) 3.4rem 3.5rem),
+        var(--piedra);
+    border: 1px solid var(--piedra-borde); border-top: 0;
+    /* Una almena: el bloque de piedra con su diente arriba. */
+    clip-path: polygon(0 1.2rem, 30% 1.2rem, 30% 0, 70% 0, 70% 1.2rem, 100% 1.2rem, 100% 100%, 0 100%);
+}
+.fuego {
+    position: absolute; top: -1.9rem; left: 50%; transform: translateX(-50%); display: grid; place-items: center;
+    width: 3rem; height: 3rem; border-radius: 50%; color: #2a1806;
+    background: radial-gradient(circle, #ffd58a 0 45%, #e8a24a 70%); box-shadow: 0 0 1.8rem 0.5rem rgba(232, 162, 74, 0.45);
+}
+.fuego svg { width: 1.35rem; height: 1.35rem; }
+.almena .fuego { top: 1.5rem; }
+.almena { padding-top: 5.4rem; }
+.almena:nth-child(4) { grid-column: 2 / span 2; }
+.almena-etiqueta { color: var(--acento); font-size: 0.98rem; letter-spacing: 0.03em; }
+.almena h3 { font-size: 1.3rem; color: var(--luz); }
+.almena p:last-child { color: var(--luz-suave); font-size: 1.02rem; }
+
+/* Al canto del gallo: el cielo empieza a aclarar. */
+.vigilia-gallo { background: linear-gradient(180deg, var(--medianoche) 0%, var(--gallo) 30%, #34476a 75%, var(--gallo-2) 100%); }
+.llamado { max-width: 42rem; margin-bottom: clamp(3.5rem, 8vw, 5rem); }
+.llamado h2 { margin-bottom: 0.8rem; }
+.llamado p { color: var(--luz-suave); margin-bottom: 1.5rem; }
+.mapa { margin-bottom: clamp(3.5rem, 8vw, 5rem); padding: 1.8rem; border-radius: 8px; background: rgba(10, 16, 32, 0.45); border: 1px solid rgba(239, 233, 221, 0.14); }
+.mapa h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); margin-bottom: 1.4rem; }
+.mapa-grupos { display: grid; grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); gap: 1.6rem 2rem; }
+.mapa-grupo h3 { color: var(--acento); font-size: 1.15rem; margin-bottom: 0.6rem; }
+.mapa-grupo ul { list-style: none; display: grid; gap: 0.15rem; }
+.mapa-grupo a { display: block; padding: 0.35rem 0; color: var(--luz); text-decoration: none; border-bottom: 1px solid rgba(239, 233, 221, 0.1); line-height: 1.35; }
+.mapa-grupo a:hover { color: var(--acento); }
+.recursos { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; }
+.recurso { display: flex; flex-direction: column; gap: 0.7rem; padding: 1.3rem 1.3rem 1.2rem; border-radius: 6px; background: rgba(239, 233, 221, 0.07); border: 1px solid rgba(239, 233, 221, 0.16); }
+.recurso h3 { font-size: 1.25rem; flex: 1; }
+.recurso a { align-self: flex-start; color: var(--acento); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(232, 180, 90, 0.5); }
+.recurso-tipo { align-self: flex-start; display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.92rem; padding: 0.15rem 0.6rem; border-radius: 999px; }
+.recurso-tipo svg { width: 1rem; height: 1rem; }
+.tipo-pdf { background: rgba(239, 233, 221, 0.14); color: var(--luz); }
+.tipo-video { background: rgba(232, 180, 90, 0.2); color: #f6d9a2; }
+
+/* A la mañana: la luz llega y el texto pasa a tinta. */
+.vigilia-manana {
+    color: var(--tinta);
+    background:
+        radial-gradient(ellipse 60% 40% at 50% 0%, rgba(241, 198, 110, 0.55), transparent 70%),
+        linear-gradient(180deg, var(--gallo-2) 0%, #b7c3d3 14%, #dfe5ec 32%, var(--alba) 100%);
+}
+.vigilia-manana .marca-vigilia, .vigilia-manana .etiqueta { color: #8a5a12; }
+.vigilia-manana .titulo-seccion > p:last-child { color: var(--tinta-suave); }
+.preguntas { display: grid; gap: 0.7rem; max-width: 52rem; }
+.pregunta { background: #fff; border-radius: 6px; border: 1px solid rgba(27, 35, 51, 0.12); scroll-margin-top: 96px; }
+.pregunta h3 { font-family: inherit; font-size: 1.12rem; font-weight: 600; }
+.pregunta h3 button {
+    width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 1rem; text-align: left;
+    padding: 1rem 1.2rem; background: none; border: 0; cursor: pointer; color: var(--tinta);
+}
+.pregunta h3 svg { width: 1.2rem; height: 1.2rem; flex-shrink: 0; transition: transform 0.2s; color: #8a5a12; }
+.pregunta.abierta h3 svg { transform: rotate(180deg); }
+.respuesta { padding: 0 1.2rem 1.1rem; color: var(--tinta-suave); }
+.respuesta > p { margin-bottom: 0.8rem; }
+.cita-tocable {
+    display: inline; padding: 0 0.1rem; background: none; border: 0; cursor: pointer; color: #7a4d0b; font-weight: 600;
+    text-decoration: underline dotted; text-underline-offset: 0.2em;
+}
+.cita-tocable[aria-expanded='true'] { background: rgba(241, 198, 110, 0.35); text-decoration-style: solid; }
+.versiculo { margin: 0 0 0.9rem; padding: 0.8rem 1rem; border-left: 3px solid var(--alba-sol); background: #fbf6ea; color: var(--tinta); border-radius: 0 4px 4px 0; }
+.versiculo p { font-style: italic; }
+.versiculo sup { font-style: normal; font-size: 0.7em; color: #8a5a12; }
+.versiculo-cita { margin-top: 0.35rem; font-size: 0.92rem; color: var(--tinta-suave); }
+.copiar-enlace {
+    display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.7rem; font-size: 0.92rem; cursor: pointer;
+    background: none; border: 1px solid rgba(27, 35, 51, 0.2); border-radius: 999px; color: var(--tinta-suave);
+}
+.copiar-enlace svg { width: 0.95rem; height: 0.95rem; }
+.copiar-enlace:hover { border-color: var(--tinta); color: var(--tinta); }
+.derechos-biblia { margin-top: 2rem; max-width: 52rem; font-size: 0.88rem; color: var(--tinta-suave); }
+.vigilia-manana :focus-visible { outline-color: #8a5a12; }
+
+/* Cierre a pleno día. */
+.cierre { background: var(--alba); color: var(--tinta); text-align: center; padding: 1rem 0 clamp(4rem, 8vw, 5.5rem); }
+.cierre .etiqueta { color: #8a5a12; }
+.cierre h2 { margin: 0.4rem 0 0.7rem; }
+.cierre p:not(.etiqueta) { max-width: 38rem; margin: 0 auto 1.4rem; color: var(--tinta-suave); }
+.cierre-enlaces { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+.cierre-enlaces a { display: inline-block; padding: 0.45rem 1rem; border-radius: 999px; border: 1px solid rgba(27, 35, 51, 0.25); color: var(--tinta); text-decoration: none; }
+.cierre-enlaces a:hover { border-color: #8a5a12; color: #8a5a12; }
+
+/* ── El reloj de las vigilias, fijo al costado en pantallas anchas ── */
+.reloj { display: none; }
+@media (min-width: 1300px) {
+    .reloj {
+        position: fixed; left: 1.2rem; top: 50%; transform: translateY(-50%); z-index: 50; display: grid; gap: 0.3rem;
+        padding: 0.6rem; border-radius: 999px; background: rgba(10, 16, 32, 0.72); border: 1px solid rgba(232, 180, 90, 0.3);
+    }
+    .reloj a { position: relative; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; color: var(--luz-suave); }
+    .reloj a svg { width: 1.2rem; height: 1.2rem; }
+    .reloj a[aria-current='true'] { background: var(--acento); color: #1a1408; }
+    .reloj span {
+        position: absolute; left: calc(100% + 0.6rem); white-space: nowrap; padding: 0.2rem 0.7rem; border-radius: 4px;
+        background: var(--noche); color: var(--luz); font-size: 0.95rem; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    }
+    .reloj a:hover span, .reloj a:focus-visible span { opacity: 1; }
+}
+
+@media (max-width: 1000px) {
+    .muralla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .almena, .almena:nth-child(4) { grid-column: auto; }
+    .almena:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+    .muralla { grid-template-columns: minmax(0, 1fr); }
+    .mapa { padding: 1.3rem 1.1rem; }
+    .verso-vigilias a { white-space: normal; }
+}
