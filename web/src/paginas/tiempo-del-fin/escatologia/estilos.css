@@ -1,0 +1,215 @@
+/* Escatología protestante: «Árbol del linaje». La página es una lámina de herbario: papel gris verdoso, tinta verde
+   oscura y una sola tinta ocre para lo que se toca. Arriba, el árbol dibujado a pluma lleva de Agustín a las cinco
+   corrientes; abajo, la historia corre por un tallo y cada corriente es una rama numerada.
+   Castoro para los títulos; Gelasio para el texto. */
+
+:root {
+    --noche: #1d2a22;
+    --hoja: #e8e7dc;
+    --papel: #e8e7dc;
+    --papel-claro: #f1f0e7;
+    --tinta: #1f3327;
+    --sepia: #5d5a49;
+    --ocre: #9a6a1f;
+    --acento: #c9a04f;
+    --franja-acento: var(--acento);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+:focus-visible { outline: 3px solid var(--ocre); outline-offset: 2px; }
+body { font-family: 'Gelasio', Georgia, serif; font-size: 1.06rem; line-height: 1.72; color: var(--tinta); background: var(--papel); }
+h1, h2, h3, h4 { line-height: 1.2; font-weight: 400; }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+.container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+h1, h2, h3, h4 { line-height: 1.2; font-weight: 600; }
+header nav a { white-space: nowrap; font-size: 0.93rem; }
+header .logo-text { margin-right: 1.2rem; }
+header .logo-text { white-space: nowrap; }
+
+/* Encabezado del sitio */
+header {
+    background: var(--noche); /* sin backdrop-filter: encerraría el menú fijo del celular */
+    border-bottom: 1px solid rgba(214, 178, 106, 0.25); padding: 0.9rem 0;
+    position: sticky; top: 0; z-index: 1000;
+}
+.header-content { display: flex; justify-content: space-between; align-items: center; }
+.logo { display: flex; align-items: center; gap: 1rem; text-decoration: none; }
+.logo img { height: 46px; border-radius: 50%; border: 2px solid rgba(214, 178, 106, 0.5); }
+.logo-text { font-weight: 600; font-size: 0.9rem; line-height: 1.3; color: var(--hoja); }
+.logo-text span { display: block; font-weight: 400; font-style: italic; color: rgba(244, 239, 230, 0.6); font-size: 0.75rem; }
+.nav-toggle { display: none; background: none; border: 1px solid rgba(214, 178, 106, 0.4); color: var(--hoja); cursor: pointer; padding: 0.4rem 0.7rem; border-radius: 4px; }
+nav ul { display: flex; list-style: none; gap: 1.4rem; }
+nav a { color: rgba(244, 239, 230, 0.8); text-decoration: none; font-size: 1rem; display: block; padding: 0.4rem 0; position: relative; transition: color 0.2s ease; }
+nav a:hover { color: var(--acento); }
+nav a::after { content: ''; position: absolute; width: 0; height: 1px; bottom: 0; left: 0; background: var(--acento); transition: width 0.25s ease; }
+nav a:hover::after { width: 100%; }
+.menu-item-has-children { position: relative; }
+.menu-item-has-children > a { display: flex; align-items: center; gap: 0.35rem; }
+.menu-item-has-children > a::before { content: '▾'; font-size: 0.6rem; color: rgba(244, 239, 230, 0.4); }
+.menu-item-has-children > a::after { display: none !important; }
+.sub-menu {
+    position: absolute; top: 100%; left: 0; width: 240px; background: var(--noche);
+    border: 1px solid rgba(214, 178, 106, 0.25); border-top: 2px solid var(--acento); padding: 0.5rem 0; display: none; z-index: 100;
+}
+.sub-menu a { padding: 0.6rem 1.1rem; font-size: 0.95rem; }
+.sub-menu a::after { display: none; }
+.sub-menu a:hover, .sub-menu a.active { background: rgba(214, 178, 106, 0.1); color: var(--acento); }
+.menu-item-has-children:hover .sub-menu { display: block; }
+.nav-backdrop { position: fixed; inset: 0; background: rgba(24, 14, 8, 0.6); z-index: 2400; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; }
+.nav-backdrop.active { opacity: 1; visibility: visible; }
+/* El menú de siete grupos no cabe en una línea por debajo de 1240 px: desde ahí se pliega en el botón. */
+@media (max-width: 1240px) {
+    nav { visibility: hidden; transition: clip-path 0.3s ease, visibility 0.3s; }
+    nav.active { visibility: visible; }
+    .nav-toggle { display: block; }
+    nav {
+        position: fixed; top: 0; right: 0; width: 280px; height: 100vh; overflow-y: auto; padding: 2rem;
+        background: var(--noche); z-index: 2500; clip-path: inset(0 0 0 100%); transition: clip-path 0.3s ease;
+    }
+    nav.active { clip-path: inset(0); }
+    nav ul { flex-direction: column; gap: 0; }
+    nav a { padding: 0.9rem 0; border-bottom: 1px solid rgba(214, 178, 106, 0.1); }
+    nav a::after { display: none; }
+    .menu-item-has-children > a { justify-content: space-between; }
+    .menu-item-has-children > a::before { display: none; }
+    .sub-menu { position: static; width: 100%; border: none; background: rgba(255, 255, 255, 0.04); padding-left: 1rem; display: none; }
+    .menu-item-has-children:hover .sub-menu { display: none; }
+    .menu-item-has-children.active .sub-menu { display: block; }
+}
+
+
+.pie { background: var(--noche); color: rgba(255, 252, 243, 0.78); padding: 3.5rem 0 1.5rem; }
+.contenedor { max-width: 1180px; margin: 0 auto; padding: 0 max(4vw, 1.2rem); }
+.pie-columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 2rem; }
+.pie h4 { color: var(--acento); font-size: 1.2rem; margin-bottom: 0.8rem; }
+.pie p, .pie li { font-size: 1rem; line-height: 1.6; }
+.pie ul { list-style: none; display: grid; gap: 0.45rem; }
+.pie li { display: flex; align-items: flex-start; gap: 0.5rem; }
+.pie li svg { width: 1rem; height: 1rem; flex-shrink: 0; margin-top: 0.3rem; color: var(--acento); }
+.pie a { color: inherit; text-decoration: none; }
+.pie a:hover { color: var(--acento); }
+.redes { display: flex; gap: 0.6rem; margin-top: 1rem; }
+.redes a { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid rgba(201, 154, 95, 0.45); }
+.redes svg { width: 1.1rem; height: 1.1rem; }
+.pie-derechos { text-align: center; font-size: 0.9rem; margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid rgba(255, 252, 243, 0.12); }
+
+
+.es h1, .es h2, .es h3 { font-family: 'Castoro', Georgia, serif; }
+
+/* Portada: el título arriba y el árbol a lo ancho debajo. */
+.portada { max-width: 70rem; margin: 0 auto; padding: 3rem max(4vw, 1.2rem) 3.5rem; display: grid; gap: 2.6rem; }
+.portada-texto { max-width: 48rem; }
+.volver { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--tinta); text-decoration: none; font-size: 0.95rem; }
+.volver:hover { text-decoration: underline; }
+.etiqueta { margin-top: 1.8rem; color: var(--ocre); font-style: italic; }
+.portada h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); margin: 0.4rem 0 1rem; }
+.portada-lema { font-size: 1.15rem; font-style: italic; color: var(--sepia); max-width: 34em; }
+
+/* El árbol: una columna de siglos y cinco columnas de ramas. */
+.arbol { display: grid; grid-template-columns: 8rem repeat(5, minmax(0, 1fr)); grid-template-rows: auto repeat(5, 3.6rem); position: relative; }
+.arbol-puntas { list-style: none; display: contents; }
+.arbol-puntas li { grid-row: 1; grid-column: var(--columna); text-align: center; padding-bottom: 0.4rem; }
+.arbol-puntas a { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; color: var(--tinta); text-decoration: none; font-size: 0.95rem; overflow-wrap: anywhere; line-height: 1.25; padding: 0 0.2rem; }
+.arbol-puntas a:hover .arbol-nombre { text-decoration: underline; }
+.arbol-numero { font-family: 'Castoro', Georgia, serif; color: var(--ocre); }
+.arbol-puntas .arbol-numero {
+    display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%;
+    border: 1.5px solid var(--tinta); background: var(--papel-claro); font-size: 0.95rem;
+}
+.arbol-nivel { grid-column: 1 / -1; grid-row: var(--fila); align-self: stretch; display: flex; align-items: center; border-top: 1px dotted rgba(31, 51, 39, 0.35); font-size: 0.8rem; font-style: italic; color: var(--sepia); }
+.arbol-trazos { grid-column: 2 / -1; grid-row: 2 / -1; width: 100%; height: 100%; overflow: visible; z-index: 1; }
+.arbol-trazos path { fill: none; stroke: var(--tinta); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.arbol-trazos .arbol-tronco { stroke-width: 4; }
+.arbol-trazos .arbol-raices { stroke-width: 1.5; }
+.arbol-leyenda { display: none; }
+
+/* Cuerpo con el índice fijo */
+.cuerpo { max-width: 74rem; margin: 0 auto; padding: 1rem max(4vw, 1.2rem) 0; display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 3rem; align-items: start; border-top: 1px solid var(--tinta); }
+.indice { position: sticky; top: 100px; padding-top: 2.5rem; }
+.indice ol { list-style: none; border-left: 1.5px solid var(--tinta); }
+.indice a { display: block; padding: 0.3rem 0 0.3rem 0.85rem; margin-left: -1.5px; border-left: 3px solid transparent; color: var(--sepia); text-decoration: none; font-size: 0.86rem; line-height: 1.3; }
+.indice-rama a { padding-left: 1.7rem; font-style: italic; }
+.indice a:hover { color: var(--tinta); }
+.indice a[aria-current] { color: var(--ocre); border-left-color: var(--ocre); }
+.contenido { max-width: 46rem; }
+
+.seccion { padding: 2.5rem 0 1.5rem; scroll-margin-top: 80px; }
+.seccion h2 { font-size: clamp(1.75rem, 3.6vw, 2.35rem); margin-bottom: 1.1rem; }
+.seccion h3 { font-size: 1.4rem; margin: 1.8rem 0 0.6rem; }
+.seccion p { margin-bottom: 1rem; }
+.lista { margin: 0 0 1.2rem 1.2rem; display: grid; gap: 0.35rem; }
+.lista li::marker { color: var(--ocre); }
+.destacado { margin: 1.4rem 0; padding: 1rem 1.2rem; background: var(--papel-claro); border-left: 3px solid var(--tinta); }
+.nota { margin: 1.4rem 0; padding: 1rem 1.2rem; border: 1px solid rgba(31, 51, 39, 0.45); }
+.cita { margin: 1.6rem 0; padding: 0.4rem 0 0.4rem 1.6rem; font-style: italic; font-size: 1.1rem; position: relative; }
+.cita::before { content: '“'; position: absolute; left: 0; top: -0.3rem; font-family: 'Castoro', Georgia, serif; font-size: 2.6rem; color: var(--ocre); line-height: 1; }
+.destacado p:last-child, .nota p:last-child, .cita p:last-child { margin-bottom: 0; }
+
+/* La historia corre por un tallo, con una yema en cada etapa. */
+.seccion-historia .bloques { border-left: 2px solid var(--tinta); padding-left: 1.6rem; margin-left: 0.5rem; }
+.etapa { position: relative; margin: 2rem 0 0.4rem !important; font-family: 'Castoro', Georgia, serif; color: var(--ocre); font-size: 1.15rem; }
+.etapa:first-child { margin-top: 0 !important; }
+.etapa::before { content: ''; position: absolute; left: calc(-1.6rem - 7px); top: 0.45em; width: 12px; height: 12px; border-radius: 50%; background: var(--papel); border: 2px solid var(--tinta); }
+.seccion-historia h3 { margin-top: 0.8rem; }
+
+/* Cada corriente: una rama numerada. */
+.rama { padding: 1.6rem 0 0.6rem 3.4rem; position: relative; scroll-margin-top: 80px; border-top: 1px solid rgba(31, 51, 39, 0.25); margin-top: 1.4rem; }
+.rama-numero { position: absolute; left: 0; top: 1.5rem; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1.5px solid var(--tinta); font-family: 'Castoro', Georgia, serif; color: var(--ocre); margin: 0 !important; }
+.rama h3 { margin-top: 0.2rem; }
+
+/* Cuadro comparativo */
+.tabla-marco { margin: 1rem 0 1.4rem; border-top: 2px solid var(--tinta); border-bottom: 2px solid var(--tinta); }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; line-height: 1.45; }
+th, td { text-align: left; vertical-align: top; padding: 0.7rem 0.6rem; }
+thead th { font-family: 'Castoro', Georgia, serif; font-weight: 400; font-size: 0.98rem; border-bottom: 1px solid var(--tinta); }
+tbody tr + tr { border-top: 1px solid rgba(31, 51, 39, 0.25); }
+tbody th { font-family: 'Castoro', Georgia, serif; font-weight: 400; font-size: 1rem; }
+.comparador { display: none; }
+.comparador-elegir { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; margin: 1rem 0; }
+.comparador label { display: grid; gap: 0.25rem; font-size: 0.85rem; color: var(--sepia); }
+.comparador select { width: 100%; min-width: 0; font: inherit; font-size: 0.95rem; color: var(--tinta); background: var(--papel-claro); border: 1.5px solid var(--tinta); padding: 0.45rem 0.4rem; border-radius: 0; }
+.comparador dl { border-top: 2px solid var(--tinta); border-bottom: 2px solid var(--tinta); margin-bottom: 1.4rem; }
+.comparador-fila { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 0.9rem; padding: 0.8rem 0; }
+.comparador-fila + .comparador-fila { border-top: 1px solid rgba(31, 51, 39, 0.25); }
+.comparador dt { grid-column: 1 / -1; font-family: 'Castoro', Georgia, serif; font-size: 1.05rem; margin-bottom: 0.3rem; }
+.comparador dd { font-size: 0.9rem; line-height: 1.45; }
+.comparador-quien { display: block; font-size: 0.78rem; font-style: italic; color: var(--ocre); }
+
+.cita-tocable {
+    font: inherit; color: var(--ocre); background: none; border: none; padding: 0; cursor: pointer; text-align: left;
+    text-decoration: underline; text-decoration-style: dotted; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em;
+}
+.cita .cita-tocable { font-style: italic; }
+.cita-tocable:hover, .cita-tocable[aria-expanded='true'] { text-decoration-style: solid; }
+.versos { margin: 0.3rem 0 1.2rem; padding: 0.9rem 1.1rem; background: var(--papel-claro); border: 1px solid rgba(31, 51, 39, 0.35); font-size: 0.98rem; font-style: normal; white-space: pre-line; }
+.versos p { margin: 0 !important; }
+.versos sup { color: var(--ocre); font-weight: 700; font-size: 0.7em; }
+.versos-cita { margin-top: 0.5rem !important; font-size: 0.85rem; color: var(--sepia); white-space: normal; }
+
+.final { padding: 2rem 0 3.5rem; border-top: 1px solid var(--tinta); margin-top: 1rem; }
+.boton { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--tinta); color: var(--papel-claro); text-decoration: none; padding: 0.7rem 1.3rem; }
+.boton:hover { background: var(--ocre); }
+.derechos { margin-top: 2rem; font-size: 0.8rem; color: var(--sepia); }
+
+@media (max-width: 1100px) {
+    .cuerpo { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .indice { display: none; }
+    .contenido { margin: 0 auto; }
+}
+
+/* Celular: el cuadro se cambia por el comparador; el árbol muestra los números y una leyenda debajo. */
+@media (max-width: 760px) {
+    .tabla-marco { display: none; }
+    .comparador { display: block; }
+    .arbol { grid-template-columns: 4.6rem repeat(5, minmax(0, 1fr)); grid-template-rows: auto repeat(5, 2.8rem); }
+    .arbol-nombre { display: none; }
+    .arbol-nivel { font-size: 0.72rem; line-height: 1.2; }
+    .arbol-leyenda { display: grid; gap: 0.2rem; grid-column: 1 / -1; list-style: none; margin-top: 1rem; font-size: 0.95rem; }
+    .arbol-leyenda a { color: var(--tinta); }
+    .rama { padding-left: 3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}
