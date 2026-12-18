@@ -93,7 +93,7 @@ El propósito es construir una plataforma moderna, eficiente, innovadora, sólid
 
 ## Historial de cambios operacionales
 
-### 2026-12-18: Tiempo del Fin en React, introducción «Las cuatro vigilias» y base profética «Hilo de grana»
+### 2026-12-18: Tiempo del Fin en React, introducción «Las cuatro vigilias» base profética «Hilo de grana» y retorno de Cristo «Con las nubes»
 
 - **Introducción** en React (PR #47), en `web/src/paginas/tiempo-del-fin/introduccion/`. Marcos 13:35 divide la página en cuatro partes (al anochecer, a la medianoche, al canto del gallo, a la mañana); sus palabras en la portada son enlaces a cada parte y un reloj fijo al costado marca la vigilia actual. El cielo pasa del crepúsculo a la noche y al alba. Texto copiado sin cambios por un extractor y comprobado por prueba.
 - **Mejoras aprobadas por el usuario:** mapa de la sección con las 15 páginas restantes (antes no se llegaba a las 6 de análisis escatológico desde la entrada); recursos marcados como PDF o Video; cada pregunta frecuente con su enlace propio (`#fecha`, `#rapto`, `#vida-diaria`, `#milenio`, `#falsas-ensenanzas`) que la abre; las citas 1 Tesalonicenses 4:16-17, Hechos 17:11 y Apocalipsis 20 (se muestra 20:4-6) se tocan para leer el versículo en Reina-Valera 1960, copiado de Bible Gateway, con el aviso de derechos de las Sociedades Bíblicas Unidas.
@@ -101,6 +101,9 @@ El propósito es construir una plataforma moderna, eficiente, innovadora, sólid
 - **Base profética** en React, «Hilo de grana» (PR #48), en `web/src/paginas/tiempo-del-fin/base-profetica/`. Un hilo carmesí baja por la página de Génesis 3:15 a Apocalipsis y se tiñe hasta el punto que se lee; las siete secciones cuelgan de él con un nudo numerado. Texto copiado sin cambios por un extractor y comprobado por prueba.
 - **Mejoras aprobadas por el usuario:** 15 citas del texto se tocan para leer el versículo en Reina-Valera 1960; las siete promesas del Mesías (Génesis 12:3 a Daniel 7:13-14) como nudos en orden; libros proféticos en dos columnas, Antiguo y Nuevo Testamento, sin la raya larga; índice fijo que marca la sección actual.
 - **Citas corregidas con permiso:** 2 Pedro 1:20-21, 1 Juan 2:28 y 1 Tesalonicenses 4:18 no seguían la RVR1960 y ahora sí. La nota de derechos de la RVR1960 pasó a `web/src/paginas/tiempo-del-fin/rvr1960.ts`, compartida por la sección.
+- **El retorno de Cristo** en React, «Con las nubes» (PR #49), en `web/src/paginas/tiempo-del-fin/retorno-cristo/`. La página baja del cielo azul al amanecer dorado; cada sección es una capa de nubes y, al cargar, dos bancos de nubes se abren detrás del título. Texto copiado sin cambios por un extractor y comprobado por prueba.
+- **Mejoras aprobadas por el usuario:** 46 citas que abren el versículo en RVR1960 (también las compuestas, como «Mateo 24:30-31, 25:31-46»); barra de la tribulación con el momento del rapto de cada postura, con las palabras de su propia descripción; preguntas con enlace propio (`#rapto`, `#fecha`, `#dos-venidas`, `#juicio-y-misericordia`); primera y segunda venida lado a lado. Solo 1 Juan 2:28 pasó a RVR1960; las citas cortas dentro de los párrafos quedan como estaban.
+- El código que abre los versículos pasó a `web/src/paginas/tiempo-del-fin/Citas.tsx`, compartido por la sección.
 - Sigue el resto de Tiempo del Fin, página a página, y luego Estudios Bíblicos.
 
 ### 2026-12-17: Estudios Exegéticos en React (planes de lectura) y menú de la sección

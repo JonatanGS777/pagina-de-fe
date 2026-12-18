@@ -1,70 +1,15 @@
-import { Fragment, useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { ArrowLeft } from 'lucide-react'
 import { EncabezadoSitio } from '@/compartido/EncabezadoSitio'
 import { PieContenido } from '@/compartido/PieContenido'
-import { partirEnCitas, type Pasaje } from '../rvr1960'
+import { crearLectura, Versos } from '../Citas'
 import { CITA_INICIAL, PORTADA, SECCIONES } from './contenido'
 import { CORRECCIONES_RVR1960, DERECHOS_RVR1960, VERSICULOS } from './datos'
 import type { Bloque } from './tipos'
 
 const ACTUAL = '/page/Tiempo del Fin/fundamentos/base-profetica.html'
-const CLAVES = Object.keys(VERSICULOS)
 
-/** Las negritas del texto viejo vienen entre ** **. */
-function conNegritas(texto: string): ReactNode {
-  const partes = texto.split('**')
-  return partes.map((p, i) => (i % 2 === 1 ? <strong key={i}>{p}</strong> : <Fragment key={i}>{p}</Fragment>))
-}
-
-/** Texto con sus citas convertidas en botones; los versículos abiertos aparecen debajo. */
-function Lectura({ texto, como: Como = 'p' }: { texto: string; como?: 'p' | 'span' }) {
-  const id = useId()
-  const [abiertas, setAbiertas] = useState<string[]>([])
-  const trozos = partirEnCitas(texto, CLAVES)
-  const alternar = (c: string) => setAbiertas((a) => (a.includes(c) ? a.filter((x) => x !== c) : [...a, c]))
-  return (
-    <>
-      <Como>
-        {trozos.map((t, i) =>
-          t.tipo === 'texto' ? (
-            <Fragment key={i}>{conNegritas(t.valor)}</Fragment>
-          ) : (
-            <button
-              key={i}
-              type="button"
-              className="cita-tocable"
-              aria-expanded={abiertas.includes(t.valor)}
-              aria-controls={`${id}-${i}`}
-              onClick={() => alternar(t.valor)}
-            >
-              {t.valor}
-            </button>
-          ),
-        )}
-      </Como>
-      {trozos.map((t, i) =>
-        t.tipo === 'cita' && abiertas.includes(t.valor) ? (
-          <Versos key={i} id={`${id}-${i}`} pasaje={VERSICULOS[t.valor]} />
-        ) : null,
-      )}
-    </>
-  )
-}
-
-function Versos({ id, pasaje }: { id?: string; pasaje: Pasaje }) {
-  return (
-    <blockquote id={id} className="versos">
-      <p>
-        {pasaje.versos.map((v) => (
-          <Fragment key={v.n}>
-            <sup>{v.n}</sup> {v.texto}{' '}
-          </Fragment>
-        ))}
-      </p>
-      <p className="versos-cita">{pasaje.cita}, Reina-Valera 1960</p>
-    </blockquote>
-  )
-}
+const Lectura = crearLectura(VERSICULOS)
 
 /** Las siete promesas, de Génesis a Daniel, como nudos de un mismo hilo. */
 function Promesa({ pasos }: { pasos: { texto: string; cita: string }[] }) {
