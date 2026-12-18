@@ -1,0 +1,262 @@
+/* Base profética: «Hilo de grana». Un hilo carmesí baja por la página desde Génesis 3:15 hasta Apocalipsis; las siete
+   secciones cuelgan de él como nudos y el hilo se tiñe hasta el punto que se está leyendo. Fondo de lino.
+   IM Fell English para los títulos; Alegreya para el texto. */
+
+:root {
+    --noche: #2a1216;
+    --hoja: #f3eee4;
+    --lino: #e8e3d7;
+    --lino-claro: #f2eee5;
+    --lino-hondo: #d8cfbd;
+    --crudo: #c3b493;
+    --grana: #a3172f;
+    --grana-honda: #6e0e1f;
+    --tinta: #2b2520;
+    --piedra: #6c6258;
+    --acento: #e0a7ae;
+    --franja-acento: var(--acento);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+:focus-visible { outline: 3px solid var(--grana); outline-offset: 2px; }
+body { font-family: 'Alegreya', Georgia, serif; font-size: 1.16rem; line-height: 1.7; color: var(--tinta); background: var(--lino); }
+h1, h2, h3, h4 { line-height: 1.2; font-weight: 400; }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+.container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+h1, h2, h3, h4 { line-height: 1.2; font-weight: 600; }
+header nav a { white-space: nowrap; font-size: 0.93rem; }
+header .logo-text { margin-right: 1.2rem; }
+header .logo-text { white-space: nowrap; }
+
+/* Encabezado del sitio */
+header {
+    background: var(--noche); /* sin backdrop-filter: encerraría el menú fijo del celular */
+    border-bottom: 1px solid rgba(214, 178, 106, 0.25); padding: 0.9rem 0;
+    position: sticky; top: 0; z-index: 1000;
+}
+.header-content { display: flex; justify-content: space-between; align-items: center; }
+.logo { display: flex; align-items: center; gap: 1rem; text-decoration: none; }
+.logo img { height: 46px; border-radius: 50%; border: 2px solid rgba(214, 178, 106, 0.5); }
+.logo-text { font-weight: 600; font-size: 0.9rem; line-height: 1.3; color: var(--hoja); }
+.logo-text span { display: block; font-weight: 400; font-style: italic; color: rgba(244, 239, 230, 0.6); font-size: 0.75rem; }
+.nav-toggle { display: none; background: none; border: 1px solid rgba(214, 178, 106, 0.4); color: var(--hoja); cursor: pointer; padding: 0.4rem 0.7rem; border-radius: 4px; }
+nav ul { display: flex; list-style: none; gap: 1.4rem; }
+nav a { color: rgba(244, 239, 230, 0.8); text-decoration: none; font-size: 1rem; display: block; padding: 0.4rem 0; position: relative; transition: color 0.2s ease; }
+nav a:hover { color: var(--acento); }
+nav a::after { content: ''; position: absolute; width: 0; height: 1px; bottom: 0; left: 0; background: var(--acento); transition: width 0.25s ease; }
+nav a:hover::after { width: 100%; }
+.menu-item-has-children { position: relative; }
+.menu-item-has-children > a { display: flex; align-items: center; gap: 0.35rem; }
+.menu-item-has-children > a::before { content: '▾'; font-size: 0.6rem; color: rgba(244, 239, 230, 0.4); }
+.menu-item-has-children > a::after { display: none !important; }
+.sub-menu {
+    position: absolute; top: 100%; left: 0; width: 240px; background: var(--noche);
+    border: 1px solid rgba(214, 178, 106, 0.25); border-top: 2px solid var(--acento); padding: 0.5rem 0; display: none; z-index: 100;
+}
+.sub-menu a { padding: 0.6rem 1.1rem; font-size: 0.95rem; }
+.sub-menu a::after { display: none; }
+.sub-menu a:hover, .sub-menu a.active { background: rgba(214, 178, 106, 0.1); color: var(--acento); }
+.menu-item-has-children:hover .sub-menu { display: block; }
+.nav-backdrop { position: fixed; inset: 0; background: rgba(24, 14, 8, 0.6); z-index: 2400; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; }
+.nav-backdrop.active { opacity: 1; visibility: visible; }
+/* El menú de siete grupos no cabe en una línea por debajo de 1240 px: desde ahí se pliega en el botón. */
+@media (max-width: 1240px) {
+    nav { visibility: hidden; transition: clip-path 0.3s ease, visibility 0.3s; }
+    nav.active { visibility: visible; }
+    .nav-toggle { display: block; }
+    nav {
+        position: fixed; top: 0; right: 0; width: 280px; height: 100vh; overflow-y: auto; padding: 2rem;
+        background: var(--noche); z-index: 2500; clip-path: inset(0 0 0 100%); transition: clip-path 0.3s ease;
+    }
+    nav.active { clip-path: inset(0); }
+    nav ul { flex-direction: column; gap: 0; }
+    nav a { padding: 0.9rem 0; border-bottom: 1px solid rgba(214, 178, 106, 0.1); }
+    nav a::after { display: none; }
+    .menu-item-has-children > a { justify-content: space-between; }
+    .menu-item-has-children > a::before { display: none; }
+    .sub-menu { position: static; width: 100%; border: none; background: rgba(255, 255, 255, 0.04); padding-left: 1rem; display: none; }
+    .menu-item-has-children:hover .sub-menu { display: none; }
+    .menu-item-has-children.active .sub-menu { display: block; }
+}
+
+
+.pie { background: var(--noche); color: rgba(255, 252, 243, 0.78); padding: 3.5rem 0 1.5rem; }
+.contenedor { max-width: 1180px; margin: 0 auto; padding: 0 max(4vw, 1.2rem); }
+.pie-columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 2rem; }
+.pie h4 { color: var(--acento); font-size: 1.2rem; margin-bottom: 0.8rem; }
+.pie p, .pie li { font-size: 1rem; line-height: 1.6; }
+.pie ul { list-style: none; display: grid; gap: 0.45rem; }
+.pie li { display: flex; align-items: flex-start; gap: 0.5rem; }
+.pie li svg { width: 1rem; height: 1rem; flex-shrink: 0; margin-top: 0.3rem; color: var(--acento); }
+.pie a { color: inherit; text-decoration: none; }
+.pie a:hover { color: var(--acento); }
+.redes { display: flex; gap: 0.6rem; margin-top: 1rem; }
+.redes a { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid rgba(201, 154, 95, 0.45); }
+.redes svg { width: 1.1rem; height: 1.1rem; }
+.pie-derechos { text-align: center; font-size: 0.9rem; margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid rgba(255, 252, 243, 0.12); }
+
+
+/* Tejido de lino: dos tramas finas cruzadas. */
+.bp {
+    background-color: var(--lino);
+    background-image:
+        repeating-linear-gradient(0deg, rgba(120, 100, 70, 0.045) 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(90deg, rgba(120, 100, 70, 0.04) 0 1px, transparent 1px 5px);
+    padding-bottom: 5rem;
+}
+
+/* Portada */
+.portada { max-width: 62rem; margin: 0 auto; padding: 3.2rem max(5vw, 1.2rem) 2.6rem; }
+.volver { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--grana-honda); text-decoration: none; font-size: 1rem; }
+.volver:hover { text-decoration: underline; }
+.portada h1 {
+    font-family: 'IM Fell English', Georgia, serif; font-size: clamp(3rem, 8vw, 5.6rem); color: var(--grana-honda);
+    margin: 1.4rem 0 1rem; letter-spacing: -0.01em;
+}
+.portada-texto { font-style: italic; font-size: clamp(1.2rem, 2.4vw, 1.5rem); max-width: 34em; color: var(--piedra); line-height: 1.5; }
+
+/* Cuerpo: índice al costado y el recorrido del hilo */
+.cuerpo {
+    max-width: 72rem; margin: 0 auto; padding: 0 max(5vw, 1.2rem);
+    display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 3.5rem; align-items: start;
+}
+
+.indice { position: sticky; top: 100px; padding-top: 0.4rem; }
+.indice ol { list-style: none; display: grid; gap: 0.15rem; border-left: 2px dotted var(--crudo); padding-left: 0; }
+.indice a {
+    display: flex; gap: 0.7rem; align-items: baseline; padding: 0.35rem 0 0.35rem 0.9rem; margin-left: -0.45rem;
+    color: var(--piedra); text-decoration: none; font-size: 0.98rem; line-height: 1.35;
+}
+.indice a:hover { color: var(--grana-honda); }
+.indice .nudo { flex: none; width: 0.75rem; height: 0.75rem; border-radius: 50%; border: 2px solid var(--crudo); background: var(--lino); transform: translateY(0.05rem); }
+.indice li.tenida .nudo { border-color: var(--grana); background: var(--grana); }
+.indice a[aria-current] { color: var(--grana-honda); font-weight: 700; }
+.cita-inicial { margin-top: 2rem; font-size: 1rem; }
+
+/* El hilo: una cuerda torcida color crudo que se tiñe de grana de arriba abajo. */
+.recorrido { position: relative; padding-left: 3.6rem; --tenido: 0; }
+.hilo {
+    position: absolute; left: 0.9rem; top: 0.6rem; bottom: 0.6rem; width: 6px; border-radius: 3px;
+    background: var(--crudo) repeating-linear-gradient(160deg, rgba(60, 40, 20, 0.22) 0 2px, transparent 2px 6px);
+}
+.hilo-tenido {
+    position: absolute; inset: 0; border-radius: inherit; transform-origin: top; transform: scaleY(var(--tenido));
+    background: var(--grana) repeating-linear-gradient(160deg, rgba(40, 0, 10, 0.35) 0 2px, transparent 2px 6px);
+}
+.extremo {
+    position: relative; font-family: 'IM Fell English', Georgia, serif; font-style: italic; font-size: 1.05rem;
+    color: var(--grana-honda); margin-left: -0.2rem;
+}
+.extremo::before {
+    content: ''; position: absolute; left: -2.95rem; top: 50%; width: 1.1rem; height: 1.1rem; margin-top: -0.55rem;
+    border-radius: 50%; background: var(--grana); box-shadow: 0 0 0 4px var(--lino);
+}
+.extremo-inicio { margin-bottom: 2.4rem; }
+.extremo-fin { margin-top: 1rem; }
+
+/* Cada sección cuelga del hilo con un nudo numerado. */
+.seccion { position: relative; padding-bottom: 3.6rem; max-width: 44rem; }
+.nudo-seccion {
+    position: absolute; left: -3.6rem; top: 0.1rem; width: 2.4rem; height: 2.4rem; border-radius: 50%;
+    display: grid; place-items: center; font-family: 'IM Fell English', Georgia, serif; font-size: 1.15rem;
+    background: var(--lino-claro); color: var(--piedra); border: 2px solid var(--crudo); box-shadow: 0 0 0 5px var(--lino);
+    transition: background 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+}
+.seccion.tenida .nudo-seccion { background: var(--grana); border-color: var(--grana-honda); color: var(--lino-claro); }
+.seccion h2 { font-family: 'IM Fell English', Georgia, serif; font-size: clamp(1.8rem, 3.6vw, 2.5rem); color: var(--grana-honda); margin-bottom: 1.3rem; }
+.seccion p { margin-bottom: 1.05rem; }
+.subtitulo { font-family: 'IM Fell English', Georgia, serif; font-size: 1.45rem; color: var(--tinta); margin: 2rem 0 0.7rem; }
+
+.lista { list-style: none; margin: 0 0 1.2rem; display: grid; gap: 0.5rem; }
+.lista li { position: relative; padding-left: 1.4rem; }
+.lista li::before { content: ''; position: absolute; left: 0.15rem; top: 0.72em; width: 0.55rem; height: 2px; background: var(--grana); }
+
+.tarjeta { background: var(--lino-claro); border: 1px solid var(--lino-hondo); border-radius: 4px; padding: 1.5rem 1.6rem 0.6rem; margin-bottom: 1.6rem; }
+
+/* La caja va bordada: un punto de hilván alrededor. */
+.caja {
+    background: var(--lino-claro); padding: 1.3rem 1.5rem 0.4rem; margin: 0 0 1.6rem; border-radius: 4px;
+    outline: 2px dashed rgba(163, 23, 47, 0.55); outline-offset: -8px;
+}
+.caja-titulo { font-family: 'IM Fell English', Georgia, serif; font-size: 1.3rem; color: var(--grana-honda); margin: 0.3rem 0 0.7rem 0.3rem !important; }
+.caja .lista { padding: 0 0.3rem; }
+
+/* Versículos: una puntada de grana a la izquierda. Los dichos de autores van sin puntada. */
+.cita, .dicho { margin: 1.6rem 0 1.8rem; }
+.cita blockquote {
+    padding: 0.2rem 0 0.2rem 1.3rem; font-style: italic; font-size: 1.12em;
+    background: linear-gradient(var(--grana) 50%, transparent 50%) left top / 3px 14px repeat-y;
+}
+.cita blockquote p, .dicho blockquote p { margin: 0; }
+.cita figcaption { padding-left: 1.3rem; margin-top: 0.45rem; color: var(--grana-honda); font-weight: 500; font-size: 0.98rem; }
+.dicho blockquote { font-family: 'IM Fell English', Georgia, serif; font-size: 1.2rem; color: var(--piedra); padding: 0 1.4rem; text-align: center; }
+.dicho figcaption { text-align: center; margin-top: 0.5rem; font-size: 0.95rem; color: var(--piedra); }
+
+/* Citas que se abren */
+.cita-tocable {
+    font: inherit; color: var(--grana-honda); background: none; border: none; padding: 0; cursor: pointer;
+    text-decoration: underline; text-decoration-style: dotted; text-decoration-thickness: 2px; text-underline-offset: 0.2em;
+}
+.cita-tocable:hover, .cita-tocable[aria-expanded='true'] { text-decoration-style: solid; color: var(--grana); }
+.versos {
+    margin: 0.2rem 0 1.2rem; padding: 0.9rem 1.1rem; border-left: 3px solid var(--grana); background: var(--lino-claro);
+    font-size: 1.02rem; white-space: pre-line;
+}
+.versos p { margin: 0 !important; }
+.versos sup { color: var(--grana); font-weight: 700; font-size: 0.7em; }
+.versos-cita { margin-top: 0.5rem !important; font-size: 0.88rem; color: var(--piedra); white-space: normal; }
+.lista .versos { margin-top: 0.6rem; }
+
+/* La promesa del Mesías: siete nudos en un hilo horizontal. */
+.promesa { margin: 0.4rem 0 2rem; }
+.promesa ol { list-style: none; display: grid; gap: 0.9rem; position: relative; }
+.promesa li { position: relative; display: grid; gap: 0.25rem; padding-left: 1.9rem; }
+.promesa .nudo { position: absolute; left: 0.2rem; top: 0.42rem; width: 0.95rem; height: 0.95rem; border-radius: 50%; background: var(--grana); box-shadow: 0 0 0 3px var(--lino); z-index: 1; }
+.promesa ol::before { content: ''; position: absolute; left: 0.58rem; top: 0.8rem; bottom: 0.8rem; width: 3px; background: var(--grana); opacity: 0.55; }
+.promesa .cita-tocable { justify-self: start; text-align: left; font-size: 0.95rem; }
+.promesa li .versos { margin-top: 0.3rem; }
+.promesa-panel { display: none; }
+@media (min-width: 1180px) {
+    .seccion:has(.promesa) { max-width: none; }
+    .seccion:has(.promesa) > :not(.promesa) { max-width: 44rem; }
+    .promesa ol { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.8rem; padding-top: 1.6rem; }
+    .promesa ol::before { left: 0; right: 0; top: 0.45rem; bottom: auto; width: auto; height: 3px; }
+    .promesa li { padding-left: 0; align-content: start; font-size: 1rem; line-height: 1.4; }
+    .promesa .nudo { left: 0; top: -1.6rem; }
+    .promesa li .versos { display: none; }
+    .promesa-panel { display: block; margin-top: 1rem; }
+}
+
+/* Libros proféticos: una columna por Testamento. */
+.seccion:has(.testamentos) { max-width: none; }
+.testamentos { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 1.6rem 2.2rem; margin-bottom: 0.6rem; }
+.testamento-titulo { font-family: 'IM Fell English', Georgia, serif; font-style: italic; font-size: 1.35rem; color: var(--piedra); border-bottom: 2px dotted var(--crudo); padding-bottom: 0.4rem; margin-bottom: 1rem; }
+.libro { padding: 0 0 1.2rem; }
+.libro + .libro { border-top: 1px solid var(--lino-hondo); padding-top: 1.1rem; }
+.libro h4 { font-family: 'IM Fell English', Georgia, serif; font-size: 1.5rem; color: var(--grana-honda); }
+.libro-referencia { font-size: 0.95rem; color: var(--piedra); margin: 0.15rem 0 0.4rem !important; }
+.libro > p:not(.libro-referencia) { margin: 0.4rem 0 0.6rem; }
+.libro .lista { margin-bottom: 0; }
+
+.derechos { margin-top: 2.6rem; font-size: 0.85rem; color: var(--piedra); max-width: 44rem; }
+
+/* Tableta y celular: el índice pasa arriba y el hilo se acerca al borde. */
+@media (max-width: 1000px) {
+    .cuerpo { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    .indice { position: static; }
+    .cita-inicial { display: none; }
+}
+@media (max-width: 600px) {
+    body { font-size: 1.08rem; }
+    .recorrido { padding-left: 2.6rem; }
+    .hilo { left: 0.55rem; width: 5px; }
+    .nudo-seccion { left: -2.6rem; width: 1.9rem; height: 1.9rem; font-size: 1rem; box-shadow: 0 0 0 4px var(--lino); }
+    .extremo::before { left: -2.3rem; }
+    .tarjeta, .caja { padding-left: 1.1rem; padding-right: 1.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .nudo-seccion { transition: none; }
+}
