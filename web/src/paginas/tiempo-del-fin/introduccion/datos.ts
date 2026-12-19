@@ -118,7 +118,8 @@ export const MAPA: { grupo: string; paginas: { titulo: string; href: string }[] 
       { titulo: 'Ezequiel 34: los masones impíos gobernando Israel', href: `${TF}/analisisescatologico/eze34.html` },
       { titulo: 'Mapa de mártires', href: `${TF}/analisisescatologico/persecusion.html` },
       { titulo: 'La marca de la bestia', href: `${TF}/analisisescatologico/tecnologia.html` },
-      { titulo: 'El Tercer Templo', href: `${TF}/analisisescatologico/tercertemplo.html` },
+      // «El Tercer Templo» (analisisescatologico/tercertemplo.html) oculto desde el 19 de diciembre de 2026 a pedido del
+      // usuario, mientras se le busca lugar; el archivo sigue en el sitio.
     ],
   },
   {
