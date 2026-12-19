@@ -622,3 +622,9 @@ export const PALABRA_RVR1960 = {
   ahora: '"Y yo oí, mas no entendí.',
 }
 export const palabraRvr1960 = (texto: string) => texto.replace(PALABRA_RVR1960.antes, PALABRA_RVR1960.ahora)
+
+/**
+ * Análisis que no se muestran por ahora. «Los planos del Tercer Templo» se ocultó el 19 de diciembre de 2026 a pedido
+ * del usuario, mientras se le busca lugar en el sitio; su archivo sigue en analisisescatologico/tercertemplo.html.
+ */
+export const OCULTOS = ['analisisescatologico/tercertemplo.html']

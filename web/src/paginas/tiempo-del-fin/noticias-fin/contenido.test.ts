@@ -71,3 +71,11 @@ describe('Noticias del fin', () => {
     expect(palabraRvr1960(C.PALABRA.texto)).toBe(`"${rvr}"`)
   })
 })
+
+describe('Análisis ocultos por ahora', () => {
+  it('el Tercer templo sigue en el texto copiado pero no se muestra', async () => {
+    const { OCULTOS } = await import('./datos')
+    for (const o of OCULTOS) expect(C.ANALISIS.lista.map((a) => a.enlace)).toContain(o)
+    expect(C.ANALISIS.lista.filter((a) => !OCULTOS.includes(a.enlace))).toHaveLength(5)
+  })
+})

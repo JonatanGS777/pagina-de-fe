@@ -100,9 +100,10 @@ describe('datos', () => {
     expect(vivos.map((r) => tipoDeRecurso(r.href))).toEqual(['PDF', 'Video', 'PDF', 'Video'])
   })
 
-  it('el mapa lleva a las 15 páginas restantes de la sección, que existen', () => {
+  it('el mapa lleva a las 14 páginas restantes de la sección, que existen (Tercer templo oculto por ahora)', () => {
     const hrefs = MAPA.flatMap((g) => g.paginas.map((p) => p.href))
-    expect(hrefs).toHaveLength(15)
+    expect(hrefs).toHaveLength(14)
+    expect(hrefs.some((h) => h.includes('tercertemplo'))).toBe(false)
     for (const h of hrefs) expect(fs.existsSync(path.join(RAIZ, h)), h).toBe(true)
   })
 })

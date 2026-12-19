@@ -5,14 +5,16 @@ import { PieContenido } from '@/compartido/PieContenido'
 import { crearLectura } from '../Citas'
 import { DERECHOS_RVR1960 } from '../rvr1960'
 import { ANALISIS, MEDIOS, PALABRA, PORTADA, SIGUENOS } from './contenido'
-import { ancla, diaDe, EN_INGLES, GRUPOS_MEDIOS, medioAlDia, palabraRvr1960, TEMAS, VERSICULOS } from './datos'
+import { ancla, diaDe, EN_INGLES, GRUPOS_MEDIOS, medioAlDia, OCULTOS, palabraRvr1960, TEMAS, VERSICULOS } from './datos'
 
 const ACTUAL = '/page/Tiempo del Fin/noticias-fin.html'
 const INTRODUCCION = '/page/Tiempo%20del%20Fin/introduccion.html'
 const CARPETA = '/page/Tiempo%20del%20Fin/'
 
 const Lectura = crearLectura(VERSICULOS)
-const ENTRADAS = ANALISIS.lista.map((a) => ({ ...a, id: ancla(a.enlace), dia: diaDe(a.fecha) }))
+const ENTRADAS = ANALISIS.lista
+  .filter((a) => !OCULTOS.includes(a.enlace))
+  .map((a) => ({ ...a, id: ancla(a.enlace), dia: diaDe(a.fecha) }))
 type Entrada = (typeof ENTRADAS)[number]
 const PRIMER_DIA = Math.min(...ENTRADAS.map((e) => e.dia))
 const ULTIMO_DIA = Math.max(...ENTRADAS.map((e) => e.dia))
